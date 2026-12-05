@@ -1,22 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="UTF-8"><title>Spielekiste</title>
-<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101830}
-#msg{position:absolute;left:0;right:0;top:45%;text-align:center;color:#ffe48a;font:bold 48px sans-serif}
-iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;opacity:0}</style></head>
+<link rel="stylesheet" href="boot.css"></head>
 <body><div id="msg">Spielekiste lädt…</div><iframe id="f"></iframe>
-<script>
-(function(){
-  var ORIGIN='https://spielekiste-tv.vercel.app',f=document.getElementById('f'),ready=false;
-  function local(){location.replace('index.html')}
-  try{['MediaPlayPause','MediaPlay','MediaPause'].forEach(function(k){tizen.tvinputdevice.registerKey(k)})}catch(e){}
-  window.addEventListener('message',function(e){
-    if(e.origin!==ORIGIN||e.source!==f.contentWindow)return;
-    if(e.data==='sk_ready'){ready=true;clearTimeout(timer);f.style.opacity=1;document.getElementById('msg').style.display='none';f.focus();f.contentWindow.focus()}
-    if(e.data==='sk_exit'){try{tizen.application.getCurrentApplication().exit()}catch(x){}}
-  });
-  var timer=setTimeout(function(){if(!ready)local()},7000);
-  f.src=ORIGIN+'/index.html?t='+Date.now();
-})();
-</script>
+<script src="boot.js"></script>
 <script src="console.js"></script>
 </body></html>
