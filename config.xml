@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="http://kesik80.github.io/sternjaeger" version="1.1.1" viewmodes="maximized">
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="http://kesik80.github.io/sternjaeger" version="1.2.0" viewmodes="maximized">
   <tizen:application id="SjGame2026.Sternjaeger" package="SjGame2026" required_version="2.3"/>
-  <content src="index.html"/>
+  <content src="boot.html"/>
+  <access origin="*" subdomains="true"/>
+  <tizen:allow-navigation>spielekiste-tv.vercel.app</tizen:allow-navigation>
   <icon src="icon.png"/>
   <name>Spielekiste</name>
+  <tizen:privilege name="http://tizen.org/privilege/internet"/>
   <tizen:profile name="tv-samsung"/>
   <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
   <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable"/>

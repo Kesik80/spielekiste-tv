@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><title>Spielekiste</title>
+<style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#05060f;color:#ffe48a;font:bold 5vw sans-serif}</style></head>
+<body>Spielekiste lädt…
+<script>
+(function(){
+  var URL='https://spielekiste-tv.vercel.app/',done=false;
+  function go(u){if(done)return;done=true;location.replace(u)}
+  try{
+    var x=new XMLHttpRequest();
+    x.open('GET',URL+'?t='+Date.now());
+    x.timeout=5000;
+    x.onload=function(){go(x.status===200?URL:'index.html')};
+    x.onerror=x.ontimeout=function(){go('index.html')};
+    x.send();
+  }catch(e){go('index.html')}
+})();
+</script>
+<script src="console.js"></script>
+</body></html>
