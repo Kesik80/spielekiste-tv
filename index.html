@@ -24,8 +24,9 @@ function sel(n){i=(n+a.length)%a.length;a[i].focus();try{sessionStorage.setItem(
 document.addEventListener('keydown',function(e){var k=e.keyCode;
  if(k===37||k===39){e.preventDefault();sel(i+(k===39?1:-1))}
  else if(k===13){e.preventDefault();location.href=a[i].getAttribute('href')}
- else if(k===10009||k===27){try{tizen.application.getCurrentApplication().exit()}catch(x){}}});
+ else if(k===10009||k===27){try{tizen.application.getCurrentApplication().exit()}catch(x){parent.postMessage('sk_exit','*')}}});
 sel(i);
+if(parent!==window)parent.postMessage('sk_ready','*');
 </script>
 <script src="console.js"></script>
 </body></html>
