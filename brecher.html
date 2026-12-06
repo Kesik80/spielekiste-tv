@@ -45,22 +45,32 @@ function hit(br,dmg){br.hp-=dmg;combo++;var m=Math.min(5,1+Math.floor(combo/5));
 function hitBoss(){boss.hp--;combo++;score+=50;boom(boss.x,boss.y+40,'#f6f',8);if(boss.hp%6===0&&boss.hp>0)drop(boss.x,boss.y+60,true)}
 function over(){state='over';time=0;if(score>best){best=score;try{localStorage.setItem('sb_best',best)}catch(e){}}}
 function lose(){lives--;combo=0;fx.wide=fx.laser=fx.fire=fx.slow=0;items=[];shots=[];if(lives<=0)over();else balls=[newBall()]}
+function bounce(b,rx,ry,rw,rh){
+ var cx=Math.max(rx,Math.min(rx+rw,b.x)),cy=Math.max(ry,Math.min(ry+rh,b.y)),dx=b.x-cx,dy=b.y-cy,nx,ny;
+ if(dx*dx+dy*dy>=100)return false;
+ if(dx===0&&dy===0){var l=b.x-rx,r=rx+rw-b.x,t=b.y-ry,u=ry+rh-b.y,m=Math.min(l,r,t,u);
+  if(m===l){nx=-1;ny=0;b.x=rx-10.5}else if(m===r){nx=1;ny=0;b.x=rx+rw+10.5}else if(m===t){nx=0;ny=-1;b.y=ry-10.5}else{nx=0;ny=1;b.y=ry+rh+10.5}}
+ else{var d=Math.sqrt(dx*dx+dy*dy);nx=dx/d;ny=dy/d;b.x=cx+nx*10.5;b.y=cy+ny*10.5}
+ var dot=b.vx*nx+b.vy*ny;if(dot<0){b.vx-=2*dot*nx;b.vy-=2*dot*ny}
+ return true;
+}
 function moveBall(b,d){
  if(b.stuck){b.x=P.x;b.y=PY-20;b.t+=d;if(b.t>4)launch();return}
- var dist=speed()*d,n=Math.ceil(dist/6),s=dist/n;
+ var dist=speed()*d,n=Math.ceil(dist/5),s=dist/n;
  for(var i=0;i<n;i++){
   b.x+=b.vx*s;b.y+=b.vy*s;
   if(b.x<10){b.x=10;b.vx=Math.abs(b.vx)}if(b.x>W-10){b.x=W-10;b.vx=-Math.abs(b.vx)}
-  if(b.y<60){b.y=60;b.vy=Math.abs(b.vy)}
-  if(b.vy>0&&b.y>PY-18&&b.y<PY+6&&Math.abs(b.x-P.x)<P.w/2+10){var a=Math.max(-1,Math.min(1,(b.x-P.x)/(P.w/2)))*1.1;b.vx=Math.sin(a);b.vy=-Math.cos(a);b.y=PY-18;combo=0}
+  if(b.y<62){b.y=62;b.vy=Math.abs(b.vy)}
+  if(b.vy>0&&b.y<PY+4&&bounce({x:b.x,y:b.y,vx:0,vy:0},P.x-P.w/2,PY-8,P.w,18)){
+   var a=Math.max(-1,Math.min(1,(b.x-P.x)/(P.w/2)))*1.1;b.vx=Math.sin(a);b.vy=-Math.cos(a);b.y=PY-18.5;combo=0}
   for(var j=0;j<bricks.length;j++){var r=bricks[j];if(r.hp<=0)continue;
-   if(b.x>r.x-9&&b.x<r.x+r.w+9&&b.y>r.y-9&&b.y<r.y+r.h+9){
-    if(fx.fire>0)hit(r,9);else{hit(r,1);var ox=b.x-b.vx*s;if(ox<=r.x-9||ox>=r.x+r.w+9)b.vx=-b.vx;else b.vy=-b.vy;b.x-=b.vx<0?s*.2:-s*.2;b.y+=b.vy*s}
-    break}}
-  if(boss&&Math.abs(b.x-boss.x)<120&&Math.abs(b.y-boss.y)<55){hitBoss();if(Math.abs(b.x-boss.x)>108){b.vx=(b.x<boss.x?-1:1)*Math.abs(b.vx);b.x=boss.x+(b.x<boss.x?-122:122)}else{b.vy=(b.y<boss.y?-1:1)*Math.abs(b.vy);b.y=boss.y+(b.y<boss.y?-57:57)}}
+   if(fx.fire>0){if(b.x>r.x-10&&b.x<r.x+r.w+10&&b.y>r.y-10&&b.y<r.y+r.h+10)hit(r,9)}
+   else if(bounce(b,r.x,r.y,r.w,r.h)){hit(r,1);break}}
+  if(boss&&bounce(b,boss.x-120,boss.y-42,240,64))hitBoss();
   if(b.y>H+20){b.dead=true;return}
  }
- if(Math.abs(b.vy)<.25){b.vy=b.vy<0?-.25:.25;var l=Math.sqrt(b.vx*b.vx+b.vy*b.vy);b.vx/=l;b.vy/=l}
+ if(Math.abs(b.vy)<.3){b.vy=b.vy<0?-.3:.3}
+ var l=Math.sqrt(b.vx*b.vx+b.vy*b.vy);b.vx/=l;b.vy/=l;
 }
 function update(d){
  stars.forEach(function(s){s.y+=s.s*18*d;if(s.y>H){s.y=0;s.x=Math.random()*W}});

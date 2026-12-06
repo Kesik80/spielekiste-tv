@@ -24,7 +24,7 @@ function build(){
  respawn();say('LEVEL '+level);
 }
 function start(){score=0;lives=3;level=1;P={power:0};build();state='play';stack=[]}
-function respawn(){P.x=14*C;P.y=28*C;P.d=0;P.inv=3;P.cool=.5}
+function respawn(){P.x=14*C;P.y=28*C;P.d=0;P.inv=3;P.cool=0}
 function boom(x,y,c,n){for(var i=0;i<n;i++){var a=Math.random()*6.28,v=Math.random()*180+30;parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.5,c:c})}}
 function overlap(a,x,y){return Math.abs(a.x-x)<46&&Math.abs(a.y-y)<46}
 function free(t,x,y){
@@ -95,7 +95,6 @@ function update(d){
  msgT-=d;P.inv-=d;P.cool-=d;freeze-=d;
  if(fort>0){fort-=d;if(fort<=0)WALL.forEach(function(c){map[c[1]][c[0]]=4})}
  if(stack.length){turn(P,stack[stack.length-1]);move(P,160*d)}
- if(P.cool<=0){P.cool=P.power?.36:.55;fire(P,true)}
  spawnT-=d;if(spawnT<=0&&left>0&&foes.length<Math.min(6,3+Math.floor(level/2))){spawn();spawnT=2}
  foes.forEach(function(f){if(f.born>0){f.born-=d;return}if(freeze>0)return;f.t-=d;f.cool-=d;if(f.t<=0)think(f);if(!move(f,f.v*d)&&Math.random()<.06)think(f);if(f.cool<=0){f.cool=1+Math.random()*1.6;fire(f,false)}});
  shots.forEach(function(s){if(state==='play')bullet(s,d)});
@@ -114,7 +113,7 @@ function tank(t,a,b){
 }
 function draw(){
  box(0,0,1280,720,'#10131f');g.save();g.translate(OX,0);box(0,0,FW,H,'#05060f');
- if(state==='menu'){g.restore();text('PANZERWACHT',640,220,100,'#ffd24a');text('Pfeiltasten: fahren   •   Feuer: automatisch',640,330,32,'#cde');text('Beschütze deine Basis! Eigene Schüsse schaden ihr nicht.',640,385,30,'#9bd');text('S Schild • P Kanone • B Bombe • F Frost • H Stahlbasis • + Leben',640,440,28,'#8d8');text('OK drücken zum Starten',640,550,40,'#4cf');text('Rekord: '+best,640,620,28,'#ffd24a');return}
+ if(state==='menu'){g.restore();text('PANZERWACHT',640,220,100,'#ffd24a');text('Pfeiltasten: fahren   •   Feuer: OK',640,330,32,'#cde');text('Beschütze deine Basis! Eigene Schüsse schaden ihr nicht.',640,385,30,'#9bd');text('S Schild • P Kanone • B Bombe • F Frost • H Stahlbasis • + Leben',640,440,28,'#8d8');text('OK drücken zum Starten',640,550,40,'#4cf');text('Rekord: '+best,640,620,28,'#ffd24a');return}
  for(var y=0;y<ROWS;y++)for(var x=0;x<COLS;x++){var m=map[y][x],px=x*C,py=y*C;
   if(m===1||m===4){box(px,py,C,C,'#b84e2a');box(px,py+11,C,2,'#4a1c0c');box(px,py+22,C,2,'#4a1c0c');box(px+6,py,2,11,'#4a1c0c');box(px+17,py+13,2,9,'#4a1c0c')}
   if(m===2){box(px,py,C,C,'#9aa4b4');box(px+4,py+4,16,16,'#dde4ee')}
@@ -136,6 +135,7 @@ function draw(){
 function pause(){if(state==='play'){state='pause';stack=[]}else if(state==='pause')state='play'}
 document.addEventListener('keydown',function(e){var k=e.keyCode;
  if(k in KEY){e.preventDefault();if(stack.indexOf(KEY[k])<0)stack.push(KEY[k]);return}
+ if((k===13||k===32)&&state==='play'){e.preventDefault();if(P.cool<=0){P.cool=P.power?.28:.45;fire(P,true)}return}
  if((k===13||k===32)&&!e.repeat){e.preventDefault();if(state==='pause')state='play';else if(state==='menu'||(state==='over'&&time>1))start()}
  if(k===10252||k===415||k===19||k===80)pause();
  if(k===10009||k===27){e.preventDefault();if(state==='play')pause();else location.href='index.html'}});
