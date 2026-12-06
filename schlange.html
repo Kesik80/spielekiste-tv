@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sternenschlange</title>
+<style>html,body{margin:0;height:100%;background:#05060f;overflow:hidden}canvas{display:block;width:100vw;height:100vh;object-fit:contain}</style></head>
+<body><canvas id="c" width="1280" height="720"></canvas>
+<script>
+var cv=document.getElementById('c'),g=cv.getContext('2d'),N=30,CS=22,OX=310,OY=30,K={38:[0,-1],40:[0,1],37:[-1,0],39:[1,0]};
+var state='menu',mode=0,snake=[],dir,queue=[],food,gold,rocks=[],score=0,level=1,eaten,tick,step,parts=[],time=0,best=[0,0],last=0,msg,msgT=0;
+var MODES=['Klassisch','Mit Hindernissen'];
+try{best=JSON.parse(localStorage.getItem('sl_best'))||[0,0]}catch(e){}
+try{['MediaPlayPause','MediaPlay','MediaPause'].forEach(function(k){tizen.tvinputdevice.registerKey(k)})}catch(e){}
+function free(x,y){if(x<0||y<0||x>=N||y>=N)return false;if(rocks.some(function(r){return r[0]===x&&r[1]===y}))return false;return !snake.some(function(s){return s[0]===x&&s[1]===y})&&!(food&&food[0]===x&&food[1]===y)&&!(gold&&gold.x===x&&gold.y===y)}
+function spot(){var x,y,n=0;do{x=Math.floor(Math.random()*N);y=Math.floor(Math.random()*N);n++}while(!free(x,y)&&n<2000);return[x,y]}
+function start(){snake=[[15,15],[14,15],[13,15]];dir=[1,0];queue=[];rocks=[];gold=null;food=null;score=0;level=1;eaten=0;tick=0;parts=[];state='play';food=spot()}
+function speed(){return Math.max(.07,.17-(level-1)*.011)}
+function boom(x,y,c,n){for(var i=0;i<n;i++){var a=Math.random()*6.28,v=Math.random()*200+30;parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.5,c:c})}}
+function over(){state='over';time=0;if(score>best[mode]){best[mode]=score;try{localStorage.setItem('sl_best',JSON.stringify(best))}catch(e){}}}
+function move(){
+ if(queue.length){var d=queue.shift();if(d[0]+dir[0]!==0||d[1]+dir[1]!==0)dir=d}
+ var h=snake[0],nx=h[0]+dir[0],ny=h[1]+dir[1],eat=food&&nx===food[0]&&ny===food[1],tail=snake[snake.length-1];
+ var hitSelf=snake.some(function(s,i){return s[0]===nx&&s[1]===ny&&!(i===snake.length-1&&!eat)});
+ if(nx<0||ny<0||nx>=N||ny>=N||hitSelf||rocks.some(function(r){return r[0]===nx&&r[1]===ny})){boom(OX+nx*CS,OY+ny*CS,'#f55',40);over();return}
+ snake.unshift([nx,ny]);
+ if(gold&&nx===gold.x&&ny===gold.y){score+=50*level;msg='+'+50*level;msgT=1;boom(OX+nx*CS+11,OY+ny*CS+11,'#ffd24a',30);gold=null}
+ if(eat){score+=10*level;eaten++;boom(OX+nx*CS+11,OY+ny*CS+11,'#6f6',16);food=null;food=spot();
+  if(eaten%5===0){level++;msg='LEVEL '+level;msgT=1.6;if(mode===1){for(var i=0;i<3;i++){var r=spot();if(Math.abs(r[0]-nx)+Math.abs(r[1]-ny)>5)rocks.push(r)}}}
+  if(Math.random()<.2&&!gold){var q=spot();gold={x:q[0],y:q[1],l:7}}}
+ else snake.pop();
+}
+function update(d){
+ if(state==='over')time+=d;
+ parts.forEach(function(p){p.x+=p.vx*d;p.y+=p.vy*d;p.l-=d});parts=parts.filter(function(p){return p.l>0});
+ if(state!=='play')return;
+ msgT-=d;if(gold){gold.l-=d;if(gold.l<=0)gold=null}
+ tick+=d;var s=speed();while(tick>=s&&state==='play'){tick-=s;move()}
+}
+function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function dot(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,6.29);g.fill()}
+function text(s,x,y,z,c,a){g.font='bold '+z+'px sans-serif';g.fillStyle=c;g.textAlign=a||'center';g.fillText(s,x,y)}
+function draw(){
+ box(0,0,1280,720,'#05060f');
+ if(state==='menu'){text('STERNENSCHLANGE',640,200,90,'#6be06b');text('Pfeiltasten: Richtung ändern',640,300,32,'#cde');text('Rote Sterne fressen, goldene bringen Bonus.',640,350,30,'#9bd');
+  for(var i=0;i<2;i++)text((i===mode?'▶ ':'')+MODES[i],640,440+i*60,i===mode?46:36,i===mode?'#ffd24a':'#789');
+  text('↑ ↓ Modus wählen   •   OK: Start',640,610,32,'#4cf');text('Rekord: '+best[mode],640,665,28,'#ffd24a');return}
+ box(OX-4,OY-4,N*CS+8,N*CS+8,'#1b2750');box(OX,OY,N*CS,N*CS,'#0a0f22');
+ for(var x=0;x<N;x++)for(var y=0;y<N;y++)if((x+y)%2)box(OX+x*CS,OY+y*CS,CS,CS,'#0d1330');
+ rocks.forEach(function(r){box(OX+r[0]*CS+1,OY+r[1]*CS+1,CS-2,CS-2,'#8791a8');box(OX+r[0]*CS+5,OY+r[1]*CS+5,CS-10,CS-10,'#aab3c8')});
+ if(food){var p=1+Math.sin(Date.now()/150)*.12;g.save();g.translate(OX+food[0]*CS+11,OY+food[1]*CS+11);g.scale(p,p);g.fillStyle='#ff4a5e';g.beginPath();for(var i=0;i<10;i++){var rr=i%2?5:11,a=i*Math.PI/5-Math.PI/2;g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}g.fill();g.restore()}
+ if(gold&&(gold.l>2||Math.floor(gold.l*6)%2)){dot(OX+gold.x*CS+11,OY+gold.y*CS+11,10,'#ffd24a');dot(OX+gold.x*CS+11,OY+gold.y*CS+11,5,'#fff6c0')}
+ snake.forEach(function(s,i){var c=i?(i%2?'#4fc84f':'#3fb03f'):'#9dff9d';box(OX+s[0]*CS+1,OY+s[1]*CS+1,CS-2,CS-2,c)});
+ var h=snake[0];box(OX+h[0]*CS+4,OY+h[1]*CS+5,4,4,'#041');box(OX+h[0]*CS+14,OY+h[1]*CS+5,4,4,'#041');
+ parts.forEach(function(p){g.globalAlpha=Math.max(0,p.l/.5);box(p.x,p.y,4,4,p.c)});g.globalAlpha=1;
+ text('Level '+level,40,80,40,'#ffd24a','left');text('Punkte',40,170,26,'#89a','left');text(''+score,40,215,44,'#fff','left');text('Rekord',40,300,26,'#89a','left');text(''+Math.max(score,best[mode]),40,345,44,'#fff','left');text('Länge: '+snake.length,40,430,30,'#8d8','left');text(MODES[mode],40,490,26,'#789','left');
+ if(msgT>0&&state==='play')text(msg,OX+N*CS/2,OY+N*CS/2,60,'#ffd24a');
+ if(state==='pause'){box(OX,OY,N*CS,N*CS,'rgba(0,0,0,.7)');text('PAUSE',640,350,70,'#fff');text('OK: weiter   •   Zurück: Menü',640,420,30,'#cde')}
+ if(state==='over'){box(OX,OY,N*CS,N*CS,'rgba(0,0,0,.72)');text('SPIEL VORBEI',640,300,64,'#ff5d6c');text('Punkte: '+score,640,380,38,'#fff');text('OK: neu starten   •   Zurück: Menü',640,450,28,'#4cf')}
+}
+function pause(){if(state==='play')state='pause';else if(state==='pause')state='play'}
+document.addEventListener('keydown',function(e){var k=e.keyCode;
+ if(k in K){e.preventDefault();if(state==='play'){if(queue.length<2)queue.push(K[k])}else if(state==='menu'&&(k===38||k===40))mode=1-mode;return}
+ if((k===13||k===32)&&!e.repeat){e.preventDefault();if(state==='pause')state='play';else if(state==='menu'||(state==='over'&&time>1))start()}
+ if(k===10252||k===415||k===19||k===80)pause();
+ if(k===10009||k===27){e.preventDefault();if(state==='play')pause();else location.href='index.html'}});
+document.addEventListener('visibilitychange',function(){if(document.hidden&&state==='play')pause()});
+function loop(n){var d=Math.min(.05,(n-last)/1000||0);last=n;update(d);draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script>
+<script src="console.js"></script>
+</body></html>
