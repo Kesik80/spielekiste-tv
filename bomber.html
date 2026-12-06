@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sprengmeister</title>
+<style>html,body{margin:0;height:100%;background:#05060f;overflow:hidden}canvas{display:block;width:100vw;height:100vh;object-fit:contain}</style></head>
+<body><canvas id="c" width="1280" height="720"></canvas>
+<script>
+var cv=document.getElementById('c'),g=cv.getContext('2d'),NX=15,NY=13,C=52,OX=250,OY=22;
+var DX=[0,1,0,-1],DY=[-1,0,1,0],KEY={38:0,39:1,40:2,37:3};
+var stack=[],state='menu',map=[],P={x:1,y:1},foes=[],bombs=[],flames=[],items=[],exit,parts=[],score=0,lives=3,level=1,time=0,best=0,last=0,msg='',msgT=0;
+try{best=+localStorage.getItem('sm_best')||0}catch(e){}
+try{['MediaPlayPause','MediaPlay','MediaPause'].forEach(function(k){tizen.tvinputdevice.registerKey(k)})}catch(e){}
+function say(s){msg=s;msgT=1.8}
+function build(){
+ map=[];var bricks=[];
+ for(var y=0;y<NY;y++){map[y]=[];for(var x=0;x<NX;x++){
+  var w=x===0||y===0||x===NX-1||y===NY-1||(x%2===0&&y%2===0);
+  var safe=(x<=2&&y<=2&&x+y<=3);
+  var b=!w&&!safe&&Math.random()<.6;map[y][x]=w?1:b?2:0;if(b)bricks.push([x,y])}}
+ var e=bricks[Math.floor(Math.random()*bricks.length)];exit={x:e[0],y:e[1],shown:false};
+ bombs=[];flames=[];items=[];parts=[];stack=[];P.x=1;P.y=1;P.inv=2;
+ foes=[];var n=Math.min(9,3+level),tries=0;
+ while(foes.length<n&&tries++<500){var x=1+Math.floor(Math.random()*(NX-2)),y=1+Math.floor(Math.random()*(NY-2));
+  if(map[y][x]===0&&x+y>8)foes.push({x:x,y:y,d:Math.floor(Math.random()*4),k:Math.random()<Math.min(.5,level*.1)?'hunter':'walker',v:1.5+level*.12})}
+ say('LEVEL '+level);
+}
+function start(){score=0;lives=3;level=1;P.bombs=1;P.range=2;P.speed=3.6;build();state='play'}
+function boom(x,y,c,n){for(var i=0;i<n;i++){var a=Math.random()*6.28,v=Math.random()*200+30;parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.5,c:c})}}
+function bombAt(x,y){for(var i=0;i<bombs.length;i++)if(bombs[i].x===x&&bombs[i].y===y)return bombs[i];return null}
+function solidP(x,y){if(map[y][x])return true;var b=bombAt(x,y);return b&&!b.pass}
+function blocked(x,y){var h=.34;for(var cy=Math.floor(y-h+.5);cy<=Math.floor(y+h+.5);cy++)for(var cx=Math.floor(x-h+.5);cx<=Math.floor(x+h+.5);cx++)if(solidP(cx,cy))return true;return false}
+function step(dx,dy,dist){
+ var nx=P.x+dx*dist,ny=P.y+dy*dist;
+ if(!blocked(nx,ny)){P.x=nx;P.y=ny;return}
+ if(dx){var cy=Math.round(P.y);if(Math.abs(P.y-cy)<.45&&!solidP(Math.round(P.x)+dx,cy)){var m=Math.min(dist,Math.abs(cy-P.y));P.y+=Math.sign(cy-P.y)*m;if(Math.abs(P.y-cy)<.001)P.y=cy}}
+ else{var cx=Math.round(P.x);if(Math.abs(P.x-cx)<.45&&!solidP(cx,Math.round(P.y)+dy)){var m2=Math.min(dist,Math.abs(cx-P.x));P.x+=Math.sign(cx-P.x)*m2;if(Math.abs(P.x-cx)<.001)P.x=cx}}
+}
+function place(){
+ if(state!=='play')return;var x=Math.round(P.x),y=Math.round(P.y);
+ if(bombAt(x,y)||bombs.length>=P.bombs)return;
+ bombs.push({x:x,y:y,t:2.2,pass:true,r:P.range});
+}
+function destroy(x,y){
+ map[y][x]=0;score+=10;boom(x*C+OX+26,y*C+OY+26,'#b84e2a',10);
+ if(exit.x===x&&exit.y===y)exit.shown=true;
+ else if(Math.random()<.2)items.push({x:x,y:y,k:'RBS+'[Math.floor(Math.random()*(Math.random()<.1?4:3))]});
+}
+function explode(b){
+ if(b.done)return;b.done=true;flames.push({x:b.x,y:b.y,t:.5});
+ for(var d=0;d<4;d++)for(var i=1;i<=b.r;i++){
+  var x=b.x+DX[d]*i,y=b.y+DY[d]*i;if(map[y][x]===1)break;
+  if(map[y][x]===2){destroy(x,y);flames.push({x:x,y:y,t:.5});break}
+  flames.push({x:x,y:y,t:.5});var o=bombAt(x,y);if(o)o.t=0}
+}
+function hurt(){
+ if(P.inv>0||state!=='play')return;
+ boom(P.x*C+OX+26,P.y*C+OY+26,'#4cf',50);lives--;
+ if(lives<=0){state='over';time=0;if(score>best){best=score;try{localStorage.setItem('sm_best',best)}catch(e){}}}
+ else{P.x=1;P.y=1;P.inv=2.5;P.bombs=Math.max(1,P.bombs-1);stack=[]}
+}
+function pick(f){
+ var opts=[];for(var d=0;d<4;d++){var x=Math.round(f.x)+DX[d],y=Math.round(f.y)+DY[d];if(!map[y][x]&&!bombAt(x,y))opts.push(d)}
+ if(!opts.length){f.d=-1;return}
+ if(f.k==='hunter'&&Math.random()<.5){var best=null,bd=1e9;opts.forEach(function(d){var x=Math.round(f.x)+DX[d],y=Math.round(f.y)+DY[d],q=Math.abs(x-P.x)+Math.abs(y-P.y);if(q<bd){bd=q;best=d}});f.d=best;return}
+ var back=(f.d+2)%4,ahead=opts.indexOf(f.d)>=0&&Math.random()<.65;
+ if(ahead)return;
+ var nb=opts.filter(function(d){return d!==back});f.d=(nb.length?nb:opts)[Math.floor(Math.random()*(nb.length||opts.length))];
+}
+function update(d){
+ if(state==='over')time+=d;
+ parts.forEach(function(p){p.x+=p.vx*d;p.y+=p.vy*d;p.l-=d});parts=parts.filter(function(p){return p.l>0});
+ if(state!=='play')return;
+ msgT-=d;P.inv-=d;
+ if(stack.length){var k=stack[stack.length-1];step(DX[k],DY[k],P.speed*d)}
+ bombs.forEach(function(b){b.t-=d;if(b.pass&&Math.abs(b.x-P.x)+Math.abs(b.y-P.y)>1.05)b.pass=false});
+ for(var i=0;i<bombs.length;i++)if(bombs[i].t<=0)explode(bombs[i]);
+ bombs=bombs.filter(function(b){return !b.done});
+ flames.forEach(function(f){f.t-=d});flames=flames.filter(function(f){return f.t>0});
+ var cx=Math.round(P.x),cy=Math.round(P.y);
+ flames.forEach(function(f){if(f.x===cx&&f.y===cy)hurt()});
+ foes.forEach(function(f){
+  if(f.d<0||f.d===undefined){pick(f);if(f.d<0){f.d=0;return}}
+  var tx=Math.round(f.x)+DX[f.d],ty=Math.round(f.y)+DY[f.d];
+  if(map[ty][tx]||bombAt(tx,ty)){f.x=Math.round(f.x);f.y=Math.round(f.y);pick(f);return}
+  var dist=f.v*d,rx=Math.round(f.x),ry=Math.round(f.y);
+  var before=(f.x-rx)*DX[f.d]+(f.y-ry)*DY[f.d];
+  f.x+=DX[f.d]*dist;f.y+=DY[f.d]*dist;
+  var after=(f.x-rx)*DX[f.d]+(f.y-ry)*DY[f.d];
+  if(after>=1){f.x=rx+DX[f.d];f.y=ry+DY[f.d];pick(f)}
+  flames.forEach(function(fl){if(fl.x===Math.round(f.x)&&fl.y===Math.round(f.y)&&!f.dead){f.dead=true;score+=100;boom(f.x*C+OX+26,f.y*C+OY+26,'#9f6',24)}});
+  if(!f.dead&&Math.abs(f.x-P.x)<.6&&Math.abs(f.y-P.y)<.6)hurt();
+ });
+ foes=foes.filter(function(f){return !f.dead});
+ items=items.filter(function(it){
+  if(it.x===cx&&it.y===cy){score+=50;if(it.k==='R'){P.range=Math.min(8,P.range+1);say('GRÖSSERE EXPLOSION')}if(it.k==='B'){P.bombs=Math.min(6,P.bombs+1);say('MEHR BOMBEN')}if(it.k==='S'){P.speed=Math.min(5.6,P.speed+.5);say('SCHNELLER')}if(it.k==='+'){lives=Math.min(6,lives+1);say('EXTRA LEBEN')}return false}
+  return !flames.some(function(f){return f.x===it.x&&f.y===it.y})});
+ if(exit.shown&&!foes.length&&cx===exit.x&&cy===exit.y){score+=500+level*100;level++;build()}
+}
+function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function dot(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,6.29);g.fill()}
+function text(s,x,y,z,c,a){g.font='bold '+z+'px sans-serif';g.fillStyle=c;g.textAlign=a||'center';g.fillText(s,x,y)}
+function draw(){
+ box(0,0,1280,720,'#05060f');
+ if(state==='menu'){text('SPRENGMEISTER',640,210,90,'#ff9a4a');text('Pfeiltasten: laufen   •   OK: Bombe legen',640,310,32,'#cde');text('Sprenge Blöcke, finde den Ausgang und besiege alle Monster.',640,360,28,'#9bd');text('Vorsicht: Auch deine Bomben verletzen dich!',640,410,28,'#f99');text('R größere Explosion • B mehr Bomben • S schneller • + Leben',640,465,26,'#8d8');text('OK drücken zum Starten',640,570,40,'#4cf');text('Rekord: '+best,640,635,28,'#ffd24a');return}
+ for(var y=0;y<NY;y++)for(var x=0;x<NX;x++){var px=OX+x*C,py=OY+y*C,m=map[y][x];
+  box(px,py,C,C,(x+y)%2?'#16323a':'#133038');
+  if(m===1){box(px,py,C,C,'#4a5470');box(px+4,py+4,C-8,C-8,'#6b7696')}
+  if(m===2){box(px,py,C,C,'#b84e2a');box(px,py+25,C,2,'#4a1c0c');box(px+25,py,2,25,'#4a1c0c');box(px+12,py+27,2,25,'#4a1c0c');box(px+38,py+27,2,25,'#4a1c0c')}}
+ if(exit.shown&&!map[exit.y][exit.x]){var ex=OX+exit.x*C,ey=OY+exit.y*C;box(ex+6,ey+6,C-12,C-12,foes.length?'#552':'#2ec27e');text(foes.length?'×':'▲',ex+26,ey+37,30,'#fff')}
+ items.forEach(function(it){var x=OX+it.x*C+26,y=OY+it.y*C+26;dot(x,y,18,'#1fa87a');text(it.k,x,y+10,28,'#fff')});
+ bombs.forEach(function(b){var s=1+Math.sin(Date.now()/(60+b.t*40))*.1;dot(OX+b.x*C+26,OY+b.y*C+30,19*s,'#111');dot(OX+b.x*C+20,OY+b.y*C+23,5,'#789');box(OX+b.x*C+24,OY+b.y*C+5,4,8,'#ffd24a');dot(OX+b.x*C+26,OY+b.y*C+5,4+(Math.floor(b.t*8)%2),'#f52')});
+ flames.forEach(function(f){var a=f.t/.5;g.globalAlpha=.4+a*.6;box(OX+f.x*C+3,OY+f.y*C+3,C-6,C-6,'#ff7a1a');box(OX+f.x*C+12,OY+f.y*C+12,C-24,C-24,'#fff1a0');g.globalAlpha=1});
+ foes.forEach(function(f){var x=OX+f.x*C+26,y=OY+f.y*C+26,c=f.k==='hunter'?'#e0457b':'#9f6';dot(x,y,20,c);dot(x-7,y-4,6,'#fff');dot(x+7,y-4,6,'#fff');dot(x-7+(DX[f.d]||0)*2,y-4,3,'#111');dot(x+7+(DX[f.d]||0)*2,y-4,3,'#111');box(x-10,y+8,20,3,'#111')});
+ if(!(P.inv>0&&Math.floor(P.inv*10)%2)){var px2=OX+P.x*C+26,py2=OY+P.y*C+26;dot(px2,py2+4,20,'#ffd24a');dot(px2,py2-12,15,'#fff3c0');box(px2-12,py2-20,24,9,'#4cf');dot(px2-5,py2-12,3,'#111');dot(px2+5,py2-12,3,'#111')}
+ parts.forEach(function(p){g.globalAlpha=Math.max(0,p.l/.5);box(p.x,p.y,5,5,p.c)});g.globalAlpha=1;
+ text('Level '+level,40,70,40,'#ffd24a','left');text('Punkte',40,160,26,'#89a','left');text(''+score,40,205,44,'#fff','left');text('Rekord',40,290,26,'#89a','left');text(''+Math.max(score,best),40,335,44,'#fff','left');
+ text('Leben: '+lives,1050,70,34,'#ffd24a','left');text('Monster: '+foes.length,1050,130,30,'#ccd','left');text('Bomben: '+P.bombs,1050,200,28,'#9bd','left');text('Reichweite: '+P.range,1050,245,28,'#9bd','left');text('Tempo: '+Math.round((P.speed-3.1)*2),1050,290,28,'#9bd','left');
+ if(msgT>0&&state==='play')text(msg,640,360,54,'#ffd24a');
+ if(state==='pause'){box(0,0,1280,720,'rgba(0,0,0,.65)');text('PAUSE',640,350,80,'#fff');text('OK: weiter   •   Zurück: Menü',640,430,32,'#cde')}
+ if(state==='over'){box(0,0,1280,720,'rgba(0,0,0,.7)');text('SPIEL VORBEI',640,300,80,'#ff5d6c');text('Punkte: '+score+'   Rekord: '+Math.max(best,score),640,390,36,'#fff');text('OK: neu starten   •   Zurück: Menü',640,470,32,'#4cf')}
+}
+function pause(){if(state==='play'){state='pause';stack=[]}else if(state==='pause')state='play'}
+document.addEventListener('keydown',function(e){var k=e.keyCode;
+ if(k in KEY){e.preventDefault();if(stack.indexOf(KEY[k])<0)stack.push(KEY[k]);return}
+ if((k===13||k===32)&&!e.repeat){e.preventDefault();if(state==='play')place();else if(state==='pause')state='play';else if(state==='menu'||(state==='over'&&time>1))start()}
+ if(k===10252||k===415||k===19||k===80)pause();
+ if(k===10009||k===27){e.preventDefault();if(state==='play')pause();else location.href='index.html'}});
+document.addEventListener('keyup',function(e){if(e.keyCode in KEY){var i=stack.indexOf(KEY[e.keyCode]);if(i>=0)stack.splice(i,1)}});
+document.addEventListener('visibilitychange',function(){if(document.hidden&&state==='play')pause()});
+function loop(n){var d=Math.min(.033,(n-last)/1000||0);last=n;update(d);draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script>
+<script src="console.js"></script>
+</body></html>
