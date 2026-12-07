@@ -16,7 +16,7 @@ function build(){
   var w=x===0||y===0||x===NX-1||y===NY-1||(x%2===0&&y%2===0);
   var safe=(x<=2&&y<=2&&x+y<=3);
   var b=!w&&!safe&&Math.random()<.6;map[y][x]=w?1:b?2:0;if(b)bricks.push([x,y])}}
- var e=bricks[Math.floor(Math.random()*bricks.length)];exit={x:e[0],y:e[1],shown:false};
+ var e=bricks[Math.floor(Math.random()*bricks.length)];exit={x:e[0],y:e[1],shown:false,open:false};
  bombs=[];flames=[];items=[];parts=[];stack=[];P.x=1;P.y=1;P.inv=2;
  foes=[];var n=Math.min(9,3+level),tries=0;
  while(foes.length<n&&tries++<500){var x=1+Math.floor(Math.random()*(NX-2)),y=1+Math.floor(Math.random()*(NY-2));
@@ -90,6 +90,7 @@ function update(d){
   if(!f.dead&&Math.abs(f.x-P.x)<.6&&Math.abs(f.y-P.y)<.6)hurt();
  });
  foes=foes.filter(function(f){return !f.dead});
+ if(!foes.length&&!exit.open){exit.open=true;exit.shown=true;if(map[exit.y][exit.x]===2){map[exit.y][exit.x]=0;boom(OX+exit.x*C+26,OY+exit.y*C+26,'#ffd24a',40)}say('AUSGANG GEÖFFNET!')}
  items=items.filter(function(it){
   if(it.x===cx&&it.y===cy){score+=50;if(it.k==='R'){P.range=Math.min(8,P.range+1);say('GRÖSSERE EXPLOSION')}if(it.k==='B'){P.bombs=Math.min(6,P.bombs+1);say('MEHR BOMBEN')}if(it.k==='S'){P.speed=Math.min(5.6,P.speed+.5);say('SCHNELLER')}if(it.k==='+'){lives=Math.min(6,lives+1);say('EXTRA LEBEN')}return false}
   return !flames.some(function(f){return f.x===it.x&&f.y===it.y})});
@@ -100,12 +101,12 @@ function dot(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,6.29);g.fill()}
 function text(s,x,y,z,c,a){g.font='bold '+z+'px sans-serif';g.fillStyle=c;g.textAlign=a||'center';g.fillText(s,x,y)}
 function draw(){
  box(0,0,1280,720,'#05060f');
- if(state==='menu'){text('SPRENGMEISTER',640,210,90,'#ff9a4a');text('Pfeiltasten: laufen   •   OK: Bombe legen',640,310,32,'#cde');text('Sprenge Blöcke, finde den Ausgang und besiege alle Monster.',640,360,28,'#9bd');text('Vorsicht: Auch deine Bomben verletzen dich!',640,410,28,'#f99');text('R größere Explosion • B mehr Bomben • S schneller • + Leben',640,465,26,'#8d8');text('OK drücken zum Starten',640,570,40,'#4cf');text('Rekord: '+best,640,635,28,'#ffd24a');return}
+ if(state==='menu'){text('SPRENGMEISTER',640,210,90,'#ff9a4a');text('Pfeiltasten: laufen   •   OK: Bombe legen',640,310,32,'#cde');text('Besiege alle Monster: dann öffnet sich der Ausgang. Lauf hinein!',640,360,28,'#9bd');text('Vorsicht: Auch deine Bomben verletzen dich!',640,410,28,'#f99');text('R größere Explosion • B mehr Bomben • S schneller • + Leben',640,465,26,'#8d8');text('OK drücken zum Starten',640,570,40,'#4cf');text('Rekord: '+best,640,635,28,'#ffd24a');return}
  for(var y=0;y<NY;y++)for(var x=0;x<NX;x++){var px=OX+x*C,py=OY+y*C,m=map[y][x];
   box(px,py,C,C,(x+y)%2?'#16323a':'#133038');
   if(m===1){box(px,py,C,C,'#4a5470');box(px+4,py+4,C-8,C-8,'#6b7696')}
   if(m===2){box(px,py,C,C,'#b84e2a');box(px,py+25,C,2,'#4a1c0c');box(px+25,py,2,25,'#4a1c0c');box(px+12,py+27,2,25,'#4a1c0c');box(px+38,py+27,2,25,'#4a1c0c')}}
- if(exit.shown&&!map[exit.y][exit.x]){var ex=OX+exit.x*C,ey=OY+exit.y*C;box(ex+6,ey+6,C-12,C-12,foes.length?'#552':'#2ec27e');text(foes.length?'×':'▲',ex+26,ey+37,30,'#fff')}
+ if(exit.shown&&!map[exit.y][exit.x]){var ex=OX+exit.x*C,ey=OY+exit.y*C;var open=!foes.length,pu=open?4+Math.sin(Date.now()/150)*3:0;box(ex+6-pu,ey+6-pu,C-12+2*pu,C-12+2*pu,open?'#2ec27e':'#552');text(open?'EXIT':'×',ex+26,ey+34,open?18:30,'#fff')}
  items.forEach(function(it){var x=OX+it.x*C+26,y=OY+it.y*C+26;dot(x,y,18,'#1fa87a');text(it.k,x,y+10,28,'#fff')});
  bombs.forEach(function(b){var s=1+Math.sin(Date.now()/(60+b.t*40))*.1;dot(OX+b.x*C+26,OY+b.y*C+30,19*s,'#111');dot(OX+b.x*C+20,OY+b.y*C+23,5,'#789');box(OX+b.x*C+24,OY+b.y*C+5,4,8,'#ffd24a');dot(OX+b.x*C+26,OY+b.y*C+5,4+(Math.floor(b.t*8)%2),'#f52')});
  flames.forEach(function(f){var a=f.t/.5;g.globalAlpha=.4+a*.6;box(OX+f.x*C+3,OY+f.y*C+3,C-6,C-6,'#ff7a1a');box(OX+f.x*C+12,OY+f.y*C+12,C-24,C-24,'#fff1a0');g.globalAlpha=1});
@@ -113,7 +114,7 @@ function draw(){
  if(!(P.inv>0&&Math.floor(P.inv*10)%2)){var px2=OX+P.x*C+26,py2=OY+P.y*C+26;dot(px2,py2+4,20,'#ffd24a');dot(px2,py2-12,15,'#fff3c0');box(px2-12,py2-20,24,9,'#4cf');dot(px2-5,py2-12,3,'#111');dot(px2+5,py2-12,3,'#111')}
  parts.forEach(function(p){g.globalAlpha=Math.max(0,p.l/.5);box(p.x,p.y,5,5,p.c)});g.globalAlpha=1;
  text('Level '+level,40,70,40,'#ffd24a','left');text('Punkte',40,160,26,'#89a','left');text(''+score,40,205,44,'#fff','left');text('Rekord',40,290,26,'#89a','left');text(''+Math.max(score,best),40,335,44,'#fff','left');
- text('Leben: '+lives,1050,70,34,'#ffd24a','left');text('Monster: '+foes.length,1050,130,30,'#ccd','left');text('Bomben: '+P.bombs,1050,200,28,'#9bd','left');text('Reichweite: '+P.range,1050,245,28,'#9bd','left');text('Tempo: '+Math.round((P.speed-3.1)*2),1050,290,28,'#9bd','left');
+ text('Leben: '+lives,1050,70,34,'#ffd24a','left');text('Monster: '+foes.length,1050,130,30,'#ccd','left');text(foes.length?'Besiege alle Monster':'Lauf zum Ausgang!',1050,170,22,foes.length?'#89a':'#6f6','left');text('Bomben: '+P.bombs,1050,230,28,'#9bd','left');text('Reichweite: '+P.range,1050,275,28,'#9bd','left');text('Tempo: '+Math.round((P.speed-3.1)*2),1050,320,28,'#9bd','left');
  if(msgT>0&&state==='play')text(msg,640,360,54,'#ffd24a');
  if(state==='pause'){box(0,0,1280,720,'rgba(0,0,0,.65)');text('PAUSE',640,350,80,'#fff');text('OK: weiter   •   Zurück: Menü',640,430,32,'#cde')}
  if(state==='over'){box(0,0,1280,720,'rgba(0,0,0,.7)');text('SPIEL VORBEI',640,300,80,'#ff5d6c');text('Punkte: '+score+'   Rekord: '+Math.max(best,score),640,390,36,'#fff');text('OK: neu starten   •   Zurück: Menü',640,470,32,'#4cf')}
