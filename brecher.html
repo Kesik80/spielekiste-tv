@@ -45,14 +45,27 @@ function hit(br,dmg){br.hp-=dmg;combo++;var m=Math.min(5,1+Math.floor(combo/5));
 function hitBoss(){boss.hp--;combo++;score+=50;boom(boss.x,boss.y+40,'#f6f',8);if(boss.hp%6===0&&boss.hp>0)drop(boss.x,boss.y+60,true)}
 function over(){state='over';time=0;if(score>best){best=score;try{localStorage.setItem('sb_best',best)}catch(e){}}}
 function lose(){lives--;combo=0;fx.wide=fx.laser=fx.fire=fx.slow=0;items=[];shots=[];if(lives<=0)over();else balls=[newBall()]}
+/* Mirror reflection off an axis-aligned rectangle: angle in = angle out. */
 function bounce(b,rx,ry,rw,rh){
- var cx=Math.max(rx,Math.min(rx+rw,b.x)),cy=Math.max(ry,Math.min(ry+rh,b.y)),dx=b.x-cx,dy=b.y-cy,nx,ny;
- if(dx*dx+dy*dy>=100)return false;
- if(dx===0&&dy===0){var l=b.x-rx,r=rx+rw-b.x,t=b.y-ry,u=ry+rh-b.y,m=Math.min(l,r,t,u);
-  if(m===l){nx=-1;ny=0;b.x=rx-10.5}else if(m===r){nx=1;ny=0;b.x=rx+rw+10.5}else if(m===t){nx=0;ny=-1;b.y=ry-10.5}else{nx=0;ny=1;b.y=ry+rh+10.5}}
- else{var d=Math.sqrt(dx*dx+dy*dy);nx=dx/d;ny=dy/d;b.x=cx+nx*10.5;b.y=cy+ny*10.5}
- var dot=b.vx*nx+b.vy*ny;if(dot<0){b.vx-=2*dot*nx;b.vy-=2*dot*ny}
+ var R=10,cx=Math.max(rx,Math.min(rx+rw,b.x)),cy=Math.max(ry,Math.min(ry+rh,b.y)),dx=b.x-cx,dy=b.y-cy,vert;
+ if(dx*dx+dy*dy>=R*R)return false;
+ if(dx===0&&dy===0){var m=Math.min(b.x-rx,rx+rw-b.x,b.y-ry,ry+rh-b.y);vert=(m===b.y-ry||m===ry+rh-b.y);
+  if(vert){if(b.y-ry<ry+rh-b.y)dy=-1;else dy=1}else{if(b.x-rx<rx+rw-b.x)dx=-1;else dx=1}}
+ else if(dx===0)vert=true;
+ else if(dy===0)vert=false;
+ else vert=(R-Math.abs(dy))<=(R-Math.abs(dx));
+ if(vert){if(dy<0){b.y=ry-R;if(b.vy>0)b.vy=-b.vy}else{b.y=ry+rh+R;if(b.vy<0)b.vy=-b.vy}}
+ else{if(dx<0){b.x=rx-R;if(b.vx>0)b.vx=-b.vx}else{b.x=rx+rw+R;if(b.vx<0)b.vx=-b.vx}}
  return true;
+}
+function norm(b){var l=Math.hypot(b.vx,b.vy);b.vx/=l;b.vy/=l}
+function paddleHit(b){
+ var off=Math.max(-1,Math.min(1,(b.x-P.x)/(P.w/2)));
+ b.vy=-Math.abs(b.vy);
+ b.vx+=off*.4+(P.vx||0)*.25;
+ norm(b);
+ if(-b.vy<.35){b.vy=-.35;b.vx=(b.vx<0?-1:1)*Math.sqrt(1-.35*.35)}
+ b.y=PY-18.5;combo=0;
 }
 function moveBall(b,d){
  if(b.stuck){b.x=P.x;b.y=PY-20;b.t+=d;if(b.t>4)launch();return}
@@ -61,16 +74,14 @@ function moveBall(b,d){
   b.x+=b.vx*s;b.y+=b.vy*s;
   if(b.x<10){b.x=10;b.vx=Math.abs(b.vx)}if(b.x>W-10){b.x=W-10;b.vx=-Math.abs(b.vx)}
   if(b.y<62){b.y=62;b.vy=Math.abs(b.vy)}
-  if(b.vy>0&&b.y<PY+4&&bounce({x:b.x,y:b.y,vx:0,vy:0},P.x-P.w/2,PY-8,P.w,18)){
-   var a=Math.max(-1,Math.min(1,(b.x-P.x)/(P.w/2)))*1.1;b.vx=Math.sin(a);b.vy=-Math.cos(a);b.y=PY-18.5;combo=0}
+  if(b.vy>0&&b.y+10>=PY-8&&b.y<=PY-4&&b.x>=P.x-P.w/2-6&&b.x<=P.x+P.w/2+6)paddleHit(b);
   for(var j=0;j<bricks.length;j++){var r=bricks[j];if(r.hp<=0)continue;
    if(fx.fire>0){if(b.x>r.x-10&&b.x<r.x+r.w+10&&b.y>r.y-10&&b.y<r.y+r.h+10)hit(r,9)}
    else if(bounce(b,r.x,r.y,r.w,r.h)){hit(r,1);break}}
   if(boss&&bounce(b,boss.x-120,boss.y-42,240,64))hitBoss();
   if(b.y>H+20){b.dead=true;return}
  }
- if(Math.abs(b.vy)<.3){b.vy=b.vy<0?-.3:.3}
- var l=Math.sqrt(b.vx*b.vx+b.vy*b.vy);b.vx/=l;b.vy/=l;
+ norm(b);
 }
 function update(d){
  stars.forEach(function(s){s.y+=s.s*18*d;if(s.y>H){s.y=0;s.x=Math.random()*W}});
@@ -78,7 +89,7 @@ function update(d){
  if(state!=='play')return;
  msgT-=d;['wide','laser','fire','slow','cool'].forEach(function(k){fx[k]-=d});
  P.w=fx.wide>0?270:170;
- P.x+=((held[39]?1:0)-(held[37]?1:0))*820*d;P.x=Math.max(P.w/2,Math.min(W-P.w/2,P.x));
+ var ox0=P.x;P.x+=((held[39]?1:0)-(held[37]?1:0))*820*d;P.x=Math.max(P.w/2,Math.min(W-P.w/2,P.x));P.vx=d>0?(P.x-ox0)/d/820:0;
  if(fx.laser>0&&fx.cool<=0){fx.cool=.3;shots.push({x:P.x-P.w/2+14,y:PY-20},{x:P.x+P.w/2-14,y:PY-20})}
  balls.forEach(function(b){moveBall(b,d)});
  shots.forEach(function(s){s.y-=900*d;bricks.forEach(function(r){if(!s.dead&&r.hp>0&&s.x>r.x&&s.x<r.x+r.w&&s.y<r.y+r.h&&s.y>r.y){s.dead=true;hit(r,1)}});if(boss&&!s.dead&&Math.abs(s.x-boss.x)<120&&Math.abs(s.y-boss.y)<50){s.dead=true;hitBoss()}});
