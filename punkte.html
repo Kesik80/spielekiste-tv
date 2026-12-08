@@ -80,7 +80,7 @@ function update(d){
  phT-=d;if(phT<=0&&scareT<=0){phase=1-phase;phT=phase?16:6;G.forEach(function(q){if(q.mode==='normal'&&!q.scared){q.dx=-q.dx;q.dy=-q.dy}})}
  if(scareT>0){scareT-=d;if(scareT<=0)G.forEach(function(q){q.scared=false})}
  P.mouth+=d;
- advance(P,5.3*d,pdecide);
+ advance(P,5*d,pdecide);
  G.forEach(function(q){gupdate(q,d)});
  if(left<=0){state='won';stT=2;return}
  for(var i=0;i<G.length;i++){var q=G[i];if(q.mode==='house'||q.mode==='leave'||q.mode==='eyes')continue;
@@ -126,7 +126,11 @@ function draw(){
 }
 document.addEventListener('keydown',function(e){var k=e.keyCode;
  if(k>=37&&k<=40){e.preventDefault();var d={37:[-1,0],38:[0,-1],39:[1,0],40:[0,1]}[k];want=d;
-  if(state==='play'&&(P.dx||P.dy)&&d[0]===-P.dx&&d[1]===-P.dy){P.dx=d[0];P.dy=d[1]}return}
+  if(state==='play'&&(P.dx||P.dy)){
+   if(d[0]===-P.dx&&d[1]===-P.dy){P.dx=d[0];P.dy=d[1]}
+   else if(d[0]&&P.dy){var cy=Math.round(P.y),ps=(P.y-cy)*P.dy;if(ps>1e-6&&ps<.45&&!wall(Math.round(P.x)+d[0],cy)){P.y=cy;P.dx=d[0];P.dy=0}}
+   else if(d[1]&&P.dx){var cx=Math.round(P.x),ps2=(P.x-cx)*P.dx;if(ps2>1e-6&&ps2<.45&&!wall(cx,Math.round(P.y)+d[1])){P.x=cx;P.dy=d[1];P.dx=0}}}
+  return}
  if((k===13||k===32)&&!e.repeat){e.preventDefault();if(state==='pause')state='play';else if(state==='menu'||(state==='over'&&tm>.6))newGame()}
  if(k===10252||k===415||k===19||k===80){if(state==='play')state='pause';else if(state==='pause')state='play'}
  if(k===10009||k===27){e.preventDefault();if(state==='play'){state='pause'}else location.href='index.html'}});
