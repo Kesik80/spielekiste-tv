@@ -23,13 +23,13 @@ function ring(lmin,lmax,gmin,gmax,colors){
  for(var c=0;c<n;c++){arr.push({x:x>=RMIN+RING?x-RING:x,len:lens[c],c:colors?colors[rnd(0,colors.length-1)]:0});x+=lens[c]+gaps[c]}
  return arr}
 function mkLane(i){
- var t,l={i:i},lv=Math.min(1,i/80);
+ var t,l={i:i},lv=Math.min(1,i/200);
  if(i<3)t='grass';
  else if(run>0){t=lastT;run--}
  else{
   var r=Math.random();
   if(lastT!=='grass'&&r<.5)t='grass';
-  else{r=Math.random();t=r<.16?'grass':(r<.6||i<8)?'road':r<.84?'river':'rail'}
+  else{r=Math.random();t=r<.22?'grass':(r<.62||i<8)?'road':(r<.9||i<20)?'river':'rail'}
   run=t==='road'?rnd(0,3):t==='river'?rnd(0,2):0;
  }
  var prev=lanes[i-1];
@@ -37,8 +37,8 @@ function mkLane(i){
  if(t==='grass'){l.trees=[];l.coins=[];for(var c=0;c<COLS;c++){var edge=c<1||c>COLS-2,p=i<3?(edge?.8:0):(edge?.6:.2);if(!(i<3&&c>5&&c<9)&&Math.random()<p)l.trees.push(c)}
   if(l.trees.length>COLS-4)l.trees.length=COLS-4;
   if(i>2&&Math.random()<.35){var cc=rnd(1,COLS-2);if(l.trees.indexOf(cc)<0)l.coins.push(cc)}}
- if(t==='road'){l.v=2.2+Math.random()*1.8+lv*2.2;l.items=ring(1,Math.random()<.25?3:2,3,7-lv*2,CARC)}
- if(t==='river'){l.v=1+Math.random()*1.3+lv*.8;l.items=ring(2,4,1,2.3)}
+ if(t==='road'){l.v=1.2+Math.random()*1.1+lv*1.4;l.items=ring(1,Math.random()<.12?3:2,4.5,8.5-lv*1.5,CARC)}
+ if(t==='river'){l.v=.7+Math.random()*.8+lv*.5;l.items=ring(3,5,.8,1.8)}
  if(t==='rail'){l.phase='wait';l.timer=1+Math.random()*3;l.tx=-99}
  lastT=t;lanes[i]=l;return l;
 }
@@ -76,8 +76,8 @@ function land(){
 function hazards(){
  var li=[P.lane];if(P.hop)li.push(P.hop.fl);var x=ex();
  for(var q=0;q<li.length;q++){var l=lanes[li[q]];if(!l)continue;
-  if(l.t==='road')for(var i=0;i<l.items.length;i++){var c=l.items[i];if(c.x<x+.3&&c.x+c.len>x-.3){die('car','Überfahren!');return}}
-  if(l.t==='rail'&&l.phase==='pass'&&l.tx<x+.3&&l.tx+14>x-.3){die('train','Vom Zug erwischt!');return}}
+  if(l.t==='road')for(var i=0;i<l.items.length;i++){var c=l.items[i];if(c.x<x+.2&&c.x+c.len>x-.2){die('car','Überfahren!');return}}
+  if(l.t==='rail'&&l.phase==='pass'&&l.tx<x+.2&&l.tx+14>x-.2){die('train','Vom Zug erwischt!');return}}
 }
 function update(d){
  parts.forEach(function(p){p.x+=p.vx*d;p.y+=p.vy*d;p.vy+=500*d;p.l-=d});parts=parts.filter(function(p){return p.l>0});
@@ -89,7 +89,7 @@ function update(d){
  for(var i=lo;i<=hi;i++){var l=lanes[i];if(!l)continue;
   if(l.t==='road'||l.t==='river'){l.items.forEach(function(it){it.x+=l.dir*l.v*d;if(it.x>=RMIN+RING)it.x-=RING;if(it.x<RMIN)it.x+=RING})}
   if(l.t==='rail'){l.timer-=d;
-   if(l.phase==='wait'&&l.timer<=0){l.phase='warn';l.timer=1.3}
+   if(l.phase==='wait'&&l.timer<=0){l.phase='warn';l.timer=2.2}
    else if(l.phase==='warn'&&l.timer<=0){l.phase='pass';l.tx=l.dir>0?-16:COLS+2;l.timer=0}
    else if(l.phase==='pass'){l.tx+=l.dir*34*d;if(l.tx>COLS+4||l.tx<-18){l.phase='wait';l.timer=2.5+Math.random()*4}}}}
  if(state!=='play')return;
@@ -102,7 +102,7 @@ function update(d){
  }
  if(state==='play')hazards();
  // camera
- if(maxLane>=2){creep+=(.28+Math.min(.5,score*.004))*d}
+ if(maxLane>=4){creep+=(.11+Math.min(.3,score*.0018))*d}
  var target=Math.max(creep,P.lane-4);if(target>cam)cam+=(target-cam)*Math.min(1,7*d);
  if(state==='play'&&el()<cam-.5)die('slow','Zu langsam!');
 }
