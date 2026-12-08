@@ -71,11 +71,12 @@ function pdecide(e){
  var hd=0,vd=0;
  if(held[37]||held[39])hd=(held[37]||0)>(held[39]||0)?37:39;
  if(held[38]||held[40])vd=(held[38]||0)>(held[40]||0)?38:40;
- if(pend){if(pend===37||pend===39){if(!hd)hd=pend}else{vbuf=pend;vbufT=.7}pend=0}
+ if(pend){if(pend===37||pend===39){if(!hd)hd=pend}else{vbuf=pend;vbufT=.4}pend=0}
  if(!vd&&vbuf&&vbufT>0)vd=vbuf;
  var ms=moves(grid,e.c,e.r,trappedBelow),i,m;
  if(vd){
   for(i=0;i<ms.length;i++){m=ms[i];if(m[0]===e.c&&m[1]===e.r+(vd===38?-1:1)){if(!held[vd])vbuf=0;startMove(e,m[0],m[1],lad(T(grid,e.c,e.r))?.22:.2);return true}}
+  if(lad(T(grid,e.c,e.r))||hd)return false;
   var order=[];if(e.pc!==e.c&&e.pr===e.r)order.push(e.pc>e.c?1:-1);order.push(-1,1);
   for(var o=0;o<order.length;o++){var dx=order[o],nc=e.c+dx,hm=false;
    for(i=0;i<ms.length;i++)if(ms[i][0]===nc&&ms[i][1]===e.r)hm=true;
@@ -183,7 +184,7 @@ function draw(){
 }
 var seq=0;
 document.addEventListener('keydown',function(e){var k=e.keyCode;
- if(k>=37&&k<=40){e.preventDefault();if(!held[k])held[k]=++seq;pend=k;return}
+ if(k>=37&&k<=40){e.preventDefault();if(k===37||k===39)vbuf=0;if(!held[k]){held[k]=++seq;pend=k}return}
  if(k===403&&state==='play'){digReq=-1;return}if(k===404&&state==='play'){digReq=1;return}
  if((k===13||k===32)&&!e.repeat){e.preventDefault();if(state==='pause')state='play';else if(state==='play')digReq=0;else if(state==='menu'||(state==='over'&&tm>.6))newGame()}
  if(k===10252||k===415||k===19||k===80){if(state==='play')state='pause';else if(state==='pause')state='play'}
