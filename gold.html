@@ -6,7 +6,7 @@
 <script>
 var cv=document.getElementById('c'),g=cv.getContext('2d');
 var COLS=28,ROWS=15,C=44,OX=24,OY=60,S=[1,4,7,10,13];
-var state='menu',grid,orig,holes,P,Gs=[],gold=0,goldTotal=0,score=0,lives=5,level=1,best=0,msg='',msgT=0,stT=0,last=0,tm=0,held={},pend=0,digReq=null,exitOn=false,god=false,lvl=null;
+var state='menu',grid,orig,holes,P,Gs=[],gold=0,goldTotal=0,score=0,lives=5,level=1,best=0,msg='',msgT=0,stT=0,last=0,tm=0,held={},pend=0,vbuf=0,vbufT=0,digReq=null,exitOn=false,god=false,lvl=null;
 try{best=+localStorage.getItem('gg_best')||0}catch(e){}
 try{['MediaPlayPause','MediaPlay','MediaPause','ColorF0Red','ColorF1Green'].forEach(function(k){tizen.tvinputdevice.registerKey(k)})}catch(e){}
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
@@ -67,14 +67,23 @@ function trappedBelow(c,r){for(var i=0;i<Gs.length;i++){var q=Gs[i];if(q.state==
 function pdecide(e){
  if(state!=='play'||e.busy>0)return false;
  if(digReq!==null){var dr=digReq;digReq=null;if(supp(grid,e.c,e.r,trappedBelow)&&tryDig(dr))return false}
- if(!supp(grid,e.c,e.r,trappedBelow)){startMove(e,e.c,e.r+1,.08);return true}
- var dir=0;for(var k=37;k<=40;k++)if(held[k])dir=(dir&&held[dir]&&held[dir]<held[k])?k:(dir&&held[dir]>held[k]?dir:k);
- if(!dir&&pend)dir=pend;pend=0;if(!dir)return false;
- var ms=moves(grid,e.c,e.r,trappedBelow);
- for(var i=0;i<ms.length;i++){var m=ms[i],ok=false;
-  if(dir===37)ok=m[0]===e.c-1;else if(dir===39)ok=m[0]===e.c+1;else if(dir===38)ok=m[0]===e.c&&m[1]===e.r-1;else if(dir===40)ok=m[0]===e.c&&m[1]===e.r+1;
-  if(ok){var ch=T(grid,e.c,e.r),vert=dir===38||dir===40;if(dir===37)e.face=-1;if(dir===39)e.face=1;startMove(e,m[0],m[1],lad(ch)&&vert?.15:.13);return true}}
- if(dir===37)e.face=-1;if(dir===39)e.face=1;
+ if(!supp(grid,e.c,e.r,trappedBelow)){startMove(e,e.c,e.r+1,.1);return true}
+ var hd=0,vd=0;
+ if(held[37]||held[39])hd=(held[37]||0)>(held[39]||0)?37:39;
+ if(held[38]||held[40])vd=(held[38]||0)>(held[40]||0)?38:40;
+ if(pend){if(pend===37||pend===39){if(!hd)hd=pend}else{vbuf=pend;vbufT=.7}pend=0}
+ if(!vd&&vbuf&&vbufT>0)vd=vbuf;
+ var ms=moves(grid,e.c,e.r,trappedBelow),i,m;
+ if(vd){
+  for(i=0;i<ms.length;i++){m=ms[i];if(m[0]===e.c&&m[1]===e.r+(vd===38?-1:1)){if(!held[vd])vbuf=0;startMove(e,m[0],m[1],lad(T(grid,e.c,e.r))?.22:.2);return true}}
+  var order=[];if(e.pc!==e.c&&e.pr===e.r)order.push(e.pc>e.c?1:-1);order.push(-1,1);
+  for(var o=0;o<order.length;o++){var dx=order[o],nc=e.c+dx,hm=false;
+   for(i=0;i<ms.length;i++)if(ms[i][0]===nc&&ms[i][1]===e.r)hm=true;
+   if(!hm)continue;
+   var ok=vd===38?(lad(T(grid,nc,e.r))&&!solid(T(grid,nc,e.r-1))):(lad(T(grid,nc,e.r+1))||lad(T(grid,nc,e.r)));
+   if(ok){e.face=dx;startMove(e,nc,e.r,.2);return true}}}
+ if(hd){for(i=0;i<ms.length;i++){m=ms[i];if(m[1]===e.r||m[1]===e.r-1){var okh=hd===37?m[0]===e.c-1:m[0]===e.c+1;if(okh){e.face=hd===37?-1:1;startMove(e,m[0],m[1],.2);return true}}}
+  e.face=hd===37?-1:1}
  return false}
 function tryDig(dir){
  var fs=dir?[dir]:[P.face,-P.face];
@@ -87,7 +96,7 @@ function parrive(e){
  var ch=T(grid,e.c,e.r);
  if(ch==='$'){grid[e.r][e.c]=' ';gold--;score+=250;if(gold<=0&&!exitOn){exitOn=true;for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++)if(grid[r][c]==='h')grid[r][c]='X';msg='AUSGANG OFFEN – nach oben!';msgT=2.5}}
  if(ch==='X'&&e.r===0){state='won';stT=1.6;score+=500+level*100;msg='LEVEL GESCHAFFT!';msgT=1.6}}
-function gdur(){return Math.max(.14,.25-.012*level)}
+function gdur(){return Math.max(.19,.32-.012*level)}
 function gstep(q){
  var tc=P.c,tr=P.r;if(q.c===tc&&q.r===tr)return null;
  var seen={},qu=[[q.c,q.r,null]];seen[q.r*COLS+q.c]=1;
@@ -97,7 +106,7 @@ function gstep(q){
 function occupied(c,r,self){for(var i=0;i<Gs.length;i++){var q=Gs[i];if(q!==self&&q.state!=='dead'&&q.c===c&&q.r===r)return true}return false}
 function gdecide(q){
  if(q.state!=='active'||state!=='play')return false;
- if(!supp(grid,q.c,q.r)){startMove(q,q.c,q.r+1,.09);return true}
+ if(!supp(grid,q.c,q.r)){startMove(q,q.c,q.r+1,.11);return true}
  if(level<4&&Math.random()<.12)return false;
  var m=gstep(q);if(!m||occupied(m[0],m[1],q))return false;
  startMove(q,m[0],m[1],gdur());return true}
@@ -116,7 +125,7 @@ function update(d){
  if(state==='dying'){stT-=d;if(stT<=0){if(lives<=0){state='over';tm=0;if(score>best){best=score;try{localStorage.setItem('gg_best',best)}catch(e){}}}else loadLevel()}return}
  if(state==='won'){stT-=d;if(stT<=0){level++;newLevel()}return}
  // play
- if(P.busy>0)P.busy-=d;
+ if(P.busy>0)P.busy-=d;if(vbufT>0)vbufT-=d;
  stepEnt(P,d,pdecide,parrive);
  for(var i=0;i<Gs.length;i++){var q=Gs[i];
   if(q.state==='dead'){q.rt-=d;if(q.rt<=0)respawn(q);continue}
