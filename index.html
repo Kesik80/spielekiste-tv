@@ -6,9 +6,9 @@ html,body{margin:0;height:100%;background:#05060f;color:#cfe4ff;font-family:sans
 body{display:flex;flex-direction:column;align-items:center;justify-content:center}
 h1{font-size:5vw;margin:0 0 2vw;color:#ffe48a}
 #list{display:flex;flex-wrap:wrap;justify-content:center;max-width:94vw;row-gap:1.6vw}
-a{display:block;width:17vw;margin:0 .6vw;color:inherit;text-decoration:none;text-align:center}
-a svg{display:block;width:9vw;height:9vw;margin:0 auto;padding:1.4vw;border:.5vw solid #233;border-radius:4vw;background:#101830}
-a b{display:block;font-size:1.7vw;margin-top:1vw}
+a{display:block;width:14.6vw;margin:0 .5vw;color:inherit;text-decoration:none;text-align:center}
+a svg{display:block;width:7.6vw;height:7.6vw;margin:0 auto;padding:1.2vw;border:.5vw solid #233;border-radius:4vw;background:#101830}
+a b{display:block;font-size:1.45vw;margin-top:1vw}
 a:focus{outline:none;transform:scale(1.1);color:#7fe3ff}
 a:focus svg{border-color:#7fe3ff;background:#1c2c58}
 p{font-size:1.6vw;opacity:.7;margin-top:2.4vw}
@@ -26,6 +26,7 @@ p{font-size:1.6vw;opacity:.7;margin-top:2.4vw}
 <a href="punkte.html"><svg viewBox="0 0 100 100"><path d="M40 50L82 24A38 38 0 1 0 82 76z" fill="#ffd24a"/><circle cx="40" cy="30" r="5" fill="#111"/><circle cx="86" cy="50" r="5" fill="#ffe9b0"/></svg><b>Punktefresser</b></a>
 <a href="gold.html"><svg viewBox="0 0 100 100"><rect x="8" y="76" width="84" height="14" fill="#c2552b"/><path d="M26 18v58M44 18v58M26 28h18M26 42h18M26 56h18M26 70h18" stroke="#8fd3ff" stroke-width="5" fill="none"/><path d="M44 24h48" stroke="#e8c68a" stroke-width="5"/><path d="M60 76L68 58H82L90 76z" fill="#ffd24a"/><circle cx="75" cy="52" r="6" fill="#ffe27a"/><rect x="52" y="52" width="10" height="24" fill="#4aa8ff"/><circle cx="57" cy="46" r="6" fill="#ffd9b0"/></svg><b>Goldgräber</b></a>
 <a href="stein.html"><svg viewBox="0 0 100 100"><rect x="6" y="52" width="88" height="42" rx="6" fill="#7a4a1f"/><circle cx="30" cy="38" r="24" fill="#9a9aa6"/><circle cx="24" cy="30" r="8" fill="#d8d8e2"/><path d="M68 16L86 38 68 62 50 38z" fill="#4de0ff"/><path d="M68 16L74 38 68 44 60 36z" fill="#c8f6ff"/><rect x="40" y="62" width="22" height="14" fill="#1a0e05"/></svg><b>Steinbruch</b></a>
+<a href="asteroiden.html"><svg viewBox="0 0 100 100"><path d="M18 30L34 14 56 18 66 34 58 54 36 58 20 48z" fill="#2a3040" stroke="#d6dde8" stroke-width="4" stroke-linejoin="round"/><path d="M62 72L84 62 78 86z" fill="none" stroke="#7fe3ff" stroke-width="4" stroke-linejoin="round"/><path d="M70 78L30 72" stroke="#fff" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/></svg><b>Asteroiden</b></a>
 </div>
 <p>&#8592; &#8594; &#8593; &#8595; wählen &nbsp;•&nbsp; OK: Start &nbsp;•&nbsp; Zurück: Beenden</p>
 <script>
@@ -34,7 +35,7 @@ try{i=+sessionStorage.getItem('sk_sel')||0}catch(e){}
 function sel(n){i=(n+a.length)%a.length;a[i].focus();try{sessionStorage.setItem('sk_sel',i)}catch(e){}}
 document.addEventListener('keydown',function(e){var k=e.keyCode;
  if(k===37||k===39){e.preventDefault();sel(i+(k===39?1:-1))}
- else if(k===38||k===40){e.preventDefault();var n=i+(k===40?5:-5);if(n>=0&&n<a.length)sel(n)}
+ else if(k===38||k===40){e.preventDefault();var n=i+(k===40?6:-6);if(n>=0&&n<a.length)sel(n)}
  else if(k===13){e.preventDefault();location.href=a[i].getAttribute('href')}
  else if(k===10009||k===27){try{tizen.application.getCurrentApplication().exit()}catch(x){parent.postMessage('sk_exit','*')}}});
 sel(i);
