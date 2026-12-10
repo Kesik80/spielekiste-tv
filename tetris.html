@@ -91,5 +91,6 @@ document.addEventListener('visibilitychange',function(){if(document.hidden&&stat
 function loop(n){var d=Math.min(.05,(n-last)/1000||0);last=n;update(d);draw();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 </script>
+<script src="pad.js"></script>
 <script src="console.js"></script>
 </body></html>

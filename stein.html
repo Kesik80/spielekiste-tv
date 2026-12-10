@@ -144,5 +144,6 @@ document.addEventListener('visibilitychange',function(){if(document.hidden&&stat
 function loop(n){var d=Math.min(.05,(n-last)/1000||0);last=n;update(d);draw();requestAnimationFrame(loop)}
 cave=gen(1);loadLevel();state='menu';requestAnimationFrame(loop);
 </script>
+<script src="pad.js"></script>
 <script src="console.js"></script>
 </body></html>

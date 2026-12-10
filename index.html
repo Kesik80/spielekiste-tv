@@ -29,6 +29,7 @@ p{font-size:1.6vw;opacity:.7;margin-top:2.4vw}
 <a href="stein.html"><svg viewBox="0 0 100 100"><rect x="6" y="52" width="88" height="42" rx="6" fill="#7a4a1f"/><circle cx="30" cy="38" r="24" fill="#9a9aa6"/><circle cx="24" cy="30" r="8" fill="#d8d8e2"/><path d="M68 16L86 38 68 62 50 38z" fill="#4de0ff"/><path d="M68 16L74 38 68 44 60 36z" fill="#c8f6ff"/><rect x="40" y="62" width="22" height="14" fill="#1a0e05"/></svg><b>Steinbruch</b></a>
 <a href="asteroiden.html"><svg viewBox="0 0 100 100"><path d="M18 30L34 14 56 18 66 34 58 54 36 58 20 48z" fill="#2a3040" stroke="#d6dde8" stroke-width="4" stroke-linejoin="round"/><path d="M62 72L84 62 78 86z" fill="none" stroke="#7fe3ff" stroke-width="4" stroke-linejoin="round"/><path d="M70 78L30 72" stroke="#fff" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/></svg><b>Asteroiden</b></a>
 <a href="kanonen.html"><svg viewBox="0 0 100 100"><path d="M0 78C20 60 40 66 60 74S88 70 100 62V100H0z" fill="#6b4423"/><path d="M0 78C20 60 40 66 60 74S88 70 100 62" fill="none" stroke="#58b04a" stroke-width="5"/><path d="M14 64h22l-4-10H18z" fill="#4aa8ff"/><path d="M28 56L50 34" stroke="#ddd" stroke-width="7" stroke-linecap="round"/><circle cx="72" cy="22" r="6" fill="#fff"/><path d="M56 30L68 24" stroke="#fff" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/></svg><b>Kanonenduell</b></a>
+<a href="padtest.html"><svg viewBox="0 0 100 100"><path d="M24 34h52c10 0 16 8 18 22l3 18c1 8-8 12-14 6L74 66H26L14 80c-6 6-15 2-14-6l3-18c2-14 8-22 21-22z" fill="#4a5470"/><path d="M28 44v14M21 51h14" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="72" cy="46" r="4.5" fill="#ff6b6b"/><circle cx="62" cy="54" r="4.5" fill="#6be06b"/><circle cx="82" cy="54" r="4.5" fill="#ffd24a"/><circle cx="72" cy="62" r="4.5" fill="#4cf"/></svg><b>Gamepad</b></a>
 </div>
 <p>&#8592; &#8594; &#8593; &#8595; wählen &nbsp;•&nbsp; OK: Start &nbsp;•&nbsp; Zurück: Beenden</p>
 <script>
@@ -43,5 +44,6 @@ document.addEventListener('keydown',function(e){var k=e.keyCode;
 sel(i);
 if(parent!==window)parent.postMessage('sk_ready','*');
 </script>
+<script src="pad.js"></script>
 <script src="console.js"></script>
 </body></html>

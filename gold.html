@@ -165,7 +165,7 @@ function draw(){
  if(state==='menu'){text('GOLDGRÄBER',640,150,86,'#ffd24a');
   text('Sammle alles Gold – dann nach oben zum Ausgang!',640,230,32,'#cde');
   text('← ↑ ↓ →  laufen und klettern',640,305,30,'#9bd');text('OK: Loch graben (Blickrichtung, Gegner fallen hinein)',640,350,30,'#9bd');
-  text('Rot / Grün: links / rechts graben',640,395,30,'#9bd');text('Löcher füllen sich nach 7 Sekunden wieder!',640,440,30,'#9bd');
+  text('Rot / Grün (Gamepad: L1 / R1): links / rechts graben',640,395,30,'#9bd');text('Löcher füllen sich nach 7 Sekunden wieder!',640,440,30,'#9bd');
   figure(560,500,'#4aa8ff',1,0,false,'#1c4f8c');figure(720,500,'#e04b4b',-1,0,false,'#7a1d1d');
   text('OK drücken zum Starten',640,640,40,'#4cf');text('Rekord: '+best,640,690,26,'#ffd24a');return}
  box(OX,OY,COLS*C,ROWS*C,'#0a0e24');
@@ -185,7 +185,7 @@ function draw(){
 var seq=0;
 document.addEventListener('keydown',function(e){var k=e.keyCode;
  if(k>=37&&k<=40){e.preventDefault();if(k===37||k===39)vbuf=0;if(!held[k]){held[k]=++seq;pend=k}return}
- if(k===403&&state==='play'){digReq=-1;return}if(k===404&&state==='play'){digReq=1;return}
+ if((k===403||k===33)&&state==='play'){digReq=-1;return}if((k===404||k===34)&&state==='play'){digReq=1;return}
  if((k===13||k===32)&&!e.repeat){e.preventDefault();if(state==='pause')state='play';else if(state==='play')digReq=0;else if(state==='menu'||(state==='over'&&tm>.6))newGame()}
  if(k===10252||k===415||k===19||k===80){if(state==='play')state='pause';else if(state==='pause')state='play'}
  if(k===10009||k===27){e.preventDefault();if(state==='play'||state==='ready')state='pause';else location.href='index.html'}});
@@ -195,5 +195,6 @@ function loop(n){var d=Math.min(.05,(n-last)/1000||0);last=n;update(d);draw();re
 lvl=gen(1);orig=lvl.g.map(function(r){return r.slice()});goldTotal=lvl.gold;loadLevel();state='menu';
 requestAnimationFrame(loop);
 </script>
+<script src="pad.js"></script>
 <script src="console.js"></script>
 </body></html>

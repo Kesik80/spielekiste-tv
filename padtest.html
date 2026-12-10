@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gamepad einrichten</title>
+<style>html,body{margin:0;height:100%;background:#05060f;color:#cfe4ff;font-family:sans-serif;overflow:hidden}
+#w{max-width:1100px;margin:0 auto;padding:3vh 2vw;text-align:center}h1{margin:0 0 1vh;color:#ffe48a;font-size:44px}
+#st{font-size:30px;margin:2vh 0;min-height:44px;color:#7fe3ff;font-weight:bold}#hint{font-size:22px;color:#9ab;margin-bottom:2vh}
+#raw{font:20px monospace;text-align:left;background:#0b1224;border-radius:12px;padding:12px 18px;min-height:150px;white-space:pre-wrap;word-break:break-all}
+#live{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:2vh 0}.k{padding:8px 16px;border-radius:12px;background:#142040;font-size:22px;color:#789}.k.on{background:#2fb35a;color:#fff}.done{color:#4cf06a}</style></head>
+<body><div id="w"><h1>Gamepad einrichten</h1><div id="st">Drücke eine Taste auf dem Gamepad…</div>
+<div id="hint">Fernbedienung: OK = Einrichtung starten • → = Schritt überspringen • ↓ = Einstellung löschen • Zurück = Menü</div>
+<div id="live"></div><div id="raw">kein Gamepad erkannt</div></div>
+<script>window.__padOff=true;</script>
+<script src="pad.js"></script>
+<script>
+var STEPS=[['up','Steuerkreuz / Stick nach OBEN'],['down','nach UNTEN'],['left','nach LINKS'],['right','nach RECHTS'],['ok','Taste A (OK / Feuer)'],['back','Taste B (Zurück / Pause)'],['x','Taste X (Halten / Waffe)'],['y','Taste Y (Waffe zurück)'],['l1','Schulter L1 (links graben)'],['r1','Schulter R1 (rechts graben)'],['start','START (Pause)']];
+var NAMES={up:'Oben',down:'Unten',left:'Links',right:'Rechts',ok:'A / OK',back:'B / Zurück',x:'X',y:'Y',l1:'L1',r1:'R1',start:'Start'};
+var st=document.getElementById('st'),raw=document.getElementById('raw'),live=document.getElementById('live');
+var mode='idle',step=0,map={},base=null,wait=false;
+try{map=JSON.parse(localStorage.getItem('pad_map')||'{}')||{}}catch(e){}
+function gp0(){var g=navigator.getGamepads?navigator.getGamepads():[];for(var i=0;i<g.length;i++)if(g[i]&&g[i].connected)return g[i];return null}
+function used(t,i,s){for(var k in map){var m=map[k];if(m.t===t&&m.i===i&&(t==='b'||m.s===s))return true}return false}
+function snap(g){return{a:g.axes.slice()}}
+function rebuild(){live.innerHTML='';Object.keys(NAMES).forEach(function(k){var d=document.createElement('div');d.className='k';d.id='k_'+k;d.textContent=NAMES[k];live.appendChild(d)})}
+rebuild();
+function start(){map={};step=0;mode='cal';wait=true;base=null;st.textContent='Lass alle Tasten los…'}
+function save(){try{localStorage.setItem('pad_map',JSON.stringify(map))}catch(e){}mode='done';st.innerHTML='<span class="done">Gespeichert!</span> Teste jetzt die Tasten (leuchten grün). Zurück = Menü.'}
+function tick(){
+ requestAnimationFrame(tick);
+ var g=gp0();
+ if(!g){raw.textContent='kein Gamepad erkannt.\nSchalte das Gamepad ein, verbinde es mit dem TV (Einstellungen → Allgemein → Externe Geräte → Bluetooth-Gerät)\nund drücke dann eine Taste.';return}
+ var bp=[];g.buttons.forEach(function(b,i){if(b.pressed||b.value>.5)bp.push(i)});
+ var ax=g.axes.map(function(v,i){return i+':'+v.toFixed(2)}).join('  ');
+ raw.textContent='ID: '+g.id+'\nLayout: '+(g.mapping||'(nicht standard)')+'   Tasten: '+g.buttons.length+'   Achsen: '+g.axes.length+'\nGedrückt: '+(bp.join(', ')||'–')+'\nAchsen: '+ax;
+ if(mode==='idle'){st.textContent='Gamepad erkannt. Zum Einrichten: OK an der Fernbedienung (oder Taste A)';if(bp.indexOf(0)>=0&&!wait){wait=true;setTimeout(start,300)}}
+ if(mode==='cal'){
+  var active=bp.length>0;for(var i=0;i<g.axes.length;i++)if(base&&Math.abs(g.axes[i]-(base.a[i]||0))>.6)active=true;
+  if(wait){if(!active){wait=false;base=snap(g);st.textContent='('+(step+1)+'/'+STEPS.length+') '+STEPS[step][1]}return}
+  if(!base)base=snap(g);
+  var found=null;
+  for(var b=0;b<g.buttons.length&&!found;b++)if((g.buttons[b].pressed||g.buttons[b].value>.7)&&!used('b',b))found={t:'b',i:b};
+  for(var a=0;a<g.axes.length&&!found;a++){var dv=g.axes[a]-(base.a[a]||0);if(Math.abs(dv)>.7){var s=dv>0?1:-1;if(!used('a',a,s))found={t:'a',i:a,s:s}}}
+  if(found){map[STEPS[step][0]]=found;step++;if(step>=STEPS.length)save();else{wait=true;base=null;st.textContent='Lass los…'}}}
+ if(mode==='done'||mode==='idle'){
+  var cur=(function(){var m=Object.keys(map).length?map:null;var r={};if(!m)return r;for(var k in m){var q=m[k];r[k]=q.t==='b'?!!(g.buttons[q.i]&&g.buttons[q.i].pressed):(q.s>0?g.axes[q.i]>.55:g.axes[q.i]<-.55)}return r})();
+  Object.keys(NAMES).forEach(function(k){var e=document.getElementById('k_'+k);if(e)e.className='k'+(cur[k]?' on':'')})}}
+requestAnimationFrame(tick);
+document.addEventListener('keydown',function(e){var k=e.keyCode;
+ if(k===13){e.preventDefault();if(mode!=='cal')start()}
+ else if(k===39&&mode==='cal'){step++;if(step>=STEPS.length)save();else{wait=true;base=null}}
+ else if(k===40){try{localStorage.removeItem('pad_map')}catch(x){}map={};mode='idle';st.textContent='Einstellung gelöscht (Standardbelegung aktiv).'}
+ else if(k===10009||k===27){location.href='index.html'}});
+</script><script src="console.js"></script></body></html>
