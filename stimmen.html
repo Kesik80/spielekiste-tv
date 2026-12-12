@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мастерская голосов</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#12172b;color:#e8ecff;font:16px/1.4 sans-serif;padding:12px 12px 80px}
+h1{font-size:22px;margin:4px 0 10px}h2{font-size:17px;margin:18px 0 8px;color:#9fb0ff}
+.card{background:#1d2442;border-radius:14px;padding:12px;margin-bottom:12px}
+label{display:block;font-size:13px;color:#9fb0ff;margin:10px 0 3px}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #39426e;background:#0e1326;color:#fff;font:inherit}
+input[type=range]{padding:0}
+button{padding:10px 14px;border:0;border-radius:10px;background:#5c6bc0;color:#fff;font:inherit;font-weight:bold;margin:4px 4px 0 0}
+button.g{background:#2e7d32}button.o{background:#ef6c00}button.s{background:#37406e}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>button{flex:0 0 auto}
+.ph{border-top:1px solid #2c3560;padding:8px 0}.ph .id{font-size:12px;color:#7f8fd0}
+.ph .row textarea{min-height:44px;resize:vertical}
+.log{font:12px/1.4 monospace;white-space:pre-wrap;color:#b9c4ff;max-height:200px;overflow:auto}
+.ok{color:#6ee07a}.er{color:#ff7b7b}
+.v{float:right;color:#fff}
+</style></head><body>
+<h1>🎙 Мастерская голосов</h1>
+
+<div class="card">
+<label>PIN (переменная STIMME_PIN в Vercel)</label>
+<input id="pin" type="password" autocomplete="off">
+<div><button class="s" id="bChk">Проверить ключи</button><button class="s" id="bVo">Загрузить голоса</button></div>
+<div class="log" id="log"></div>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">Голос и настройки</h2>
+<label>Голос</label><select id="voice"></select>
+<label>Свой voice_id (если нужно)</label><input id="voiceId" placeholder="21m00Tcm4TlvDq8ikWAM">
+<label>Модель</label>
+<select id="model"><option value="eleven_multilingual_v2">multilingual v2 (качество)</option><option value="eleven_flash_v2_5">flash v2.5 (дёшево)</option><option value="eleven_v3">v3</option></select>
+<label>Stability <span class="v" id="vs"></span></label><input type="range" id="stability" min="0" max="1" step="0.05">
+<label>Similarity <span class="v" id="vsi"></span></label><input type="range" id="similarity_boost" min="0" max="1" step="0.05">
+<label>Style <span class="v" id="vst"></span></label><input type="range" id="style" min="0" max="1" step="0.05">
+<label>Speed <span class="v" id="vsp"></span></label><input type="range" id="speed" min="0.7" max="1.2" step="0.05">
+<label><input type="checkbox" id="boost" style="width:auto"> Speaker boost</label>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">Проверка и кэш</h2>
+<div class="row"><input id="free" value="Das sind sieben Würfel!"><button class="o" id="bFree">▶</button></div>
+<div><button class="g" id="bWarm">Прогреть все фразы</button><button id="bCopyS">Копировать настройки</button><button id="bCopyP">Копировать фразы</button><button class="s" id="bReset">Сброс</button></div>
+<div class="log" id="warm"></div>
+</div>
+
+<div id="phr"></div>
+<audio id="au"></audio>
+<script>
+var $=function(i){return document.getElementById(i)},DB=null,au=$('au');
+var DEF={voice_id:"21m00Tcm4TlvDq8ikWAM",model_id:"eleven_multilingual_v2",stability:.5,similarity_boost:.75,style:.3,speed:.9,use_speaker_boost:true};
+function pin(){return encodeURIComponent($('pin').value)}
+function log(m,c){var l=$('log');l.innerHTML+='<div class="'+(c||'')+'">'+String(m).replace(/</g,'&lt;')+'</div>';l.scrollTop=1e9}
+function set(){var o={voice_id:$('voiceId').value.trim()||$('voice').value||DEF.voice_id,model_id:$('model').value,stability:+$('stability').value,similarity_boost:+$('similarity_boost').value,style:+$('style').value,speed:+$('speed').value,use_speaker_boost:$('boost').checked};return o}
+function apply(s){s=Object.assign({},DEF,s||{});$('voiceId').value=s.voice_id;$('model').value=s.model_id;$('stability').value=s.stability;$('similarity_boost').value=s.similarity_boost;$('style').value=s.style;$('speed').value=s.speed;$('boost').checked=!!s.use_speaker_boost;labels()}
+function labels(){$('vs').textContent=$('stability').value;$('vsi').textContent=$('similarity_boost').value;$('vst').textContent=$('style').value;$('vsp').textContent=$('speed').value}
+['stability','similarity_boost','style','speed'].forEach(function(i){$(i).oninput=function(){labels();save()}});
+$('model').onchange=$('boost').onchange=$('voiceId').onchange=save;
+$('voice').onchange=function(){$('voiceId').value=$('voice').value;save()};
+$('pin').onchange=function(){try{localStorage.setItem('st_pin',$('pin').value)}catch(e){}};
+function save(){try{localStorage.setItem('st_set',JSON.stringify(set()))}catch(e){}}
+function qs(s,text){var q='text='+encodeURIComponent(text)+'&pin='+pin();for(var k in s)q+='&'+k+'='+encodeURIComponent(s[k]);return q}
+function play(url){au.src=url;var p=au.play();if(p&&p.catch)p.catch(function(e){log('play: '+e.message,'er')})}
+function preview(text){log('▶ '+text);play('api/stimme?'+qs(set(),text)+'&_='+Date.now())}
+au.onerror=function(){fetch(au.src).then(function(r){return r.text()}).then(function(t){log('Ошибка: '+t.slice(0,200),'er')}).catch(function(){})};
+$('bFree').onclick=function(){preview($('free').value)};
+function j(url,cb){fetch(url).then(function(r){return r.text().then(function(t){var d;try{d=JSON.parse(t)}catch(e){d=t}cb(r.ok,d,r.status)})}).catch(function(e){cb(false,e.message,0)})}
+$('bChk').onclick=function(){j('api/stimme?check=1&pin='+pin(),function(ok,d,st){if(!ok)return log('Ошибка '+st+': '+JSON.stringify(d).slice(0,200),'er');(d.keys||d).forEach?(d.keys||d).forEach(function(k){log(JSON.stringify(k),k.error?'er':'ok')}):log(JSON.stringify(d),'ok')})};
+$('bVo').onclick=function(){j('api/stimme?voices=1&pin='+pin(),function(ok,d,st){if(!ok)return log('Ошибка '+st+': '+JSON.stringify(d).slice(0,200),'er');var a=d.voices||d,sel=$('voice');sel.innerHTML='';a.forEach(function(v){var o=document.createElement('option');o.value=v.voice_id||v.id;o.textContent=(v.name||o.value)+(v.category?' ('+v.category+')':'')+(v.labels&&v.labels.accent?' · '+v.labels.accent:'');sel.appendChild(o)});if(!a.some(function(v){return (v.voice_id||v.id)===$('voiceId').value})){var c=document.createElement('option');c.value=$('voiceId').value;c.textContent='(текущий) '+c.value;sel.insertBefore(c,sel.firstChild)}sel.value=$('voiceId').value;log('Голосов: '+a.length,'ok')})};
+$('bCopyS').onclick=function(){var t=JSON.stringify(set());cp(t,'Настройки')};
+$('bCopyP').onclick=function(){var o={};if(DB)for(var k in DB.phrases){var p=DB.phrases[k];o[k]={text:p.text,game:p.game}}cp(JSON.stringify(o),'Фразы')};
+function cp(t,n){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){log(n+' скопированы','ok')}).catch(function(){prompt('Скопируй:',t)})}
+$('bReset').onclick=function(){apply(DB&&DB.settings);save();log('Сброс к значениям из stimmen.json')};
+$('bWarm').onclick=function(){
+ if(!DB)return;var ids=Object.keys(DB.phrases),i=0,bad=0,w=$('warm');w.textContent='';
+ (function nx(){if(i>=ids.length){w.innerHTML+='\nГотово. Ошибок: '+bad;return}
+  var id=ids[i++];fetch('api/stimme?id='+id+'&v='+Date.now()).then(function(r){if(!r.ok){bad++;return r.text().then(function(t){w.innerHTML+='✗ '+id+' '+r.status+' '+t.slice(0,80).replace(/</g,'&lt;')+'\n'})}return r.blob().then(function(){w.innerHTML+='✓ '+id+'\n'})}).catch(function(e){bad++;w.innerHTML+='✗ '+id+' '+e.message+'\n'}).then(function(){w.scrollTop=1e9;nx()})})()};
+function build(){
+ var by={},ids=Object.keys(DB.phrases),h='';
+ ids.forEach(function(id){var g=DB.phrases[id].game||'Прочее';(by[g]=by[g]||[]).push(id)});
+ Object.keys(by).forEach(function(g){h+='<div class="card"><h2 style="margin-top:0">'+g.replace(/</g,'&lt;')+'</h2>';
+  by[g].forEach(function(id){h+='<div class="ph"><div class="id">'+id+'</div><div class="row"><textarea data-id="'+id+'" rows="1"></textarea><button data-p="'+id+'">▶</button><button class="g" data-g="'+id+'">как в игре</button></div></div>'});h+='</div>'});
+ $('phr').innerHTML=h;
+ ids.forEach(function(id){$('phr').querySelector('textarea[data-id="'+id+'"]').value=DB.phrases[id].text});
+ $('phr').onclick=function(e){var b=e.target;if(b.dataset.p){preview($('phr').querySelector('textarea[data-id="'+b.dataset.p+'"]').value)}if(b.dataset.g){log('▶ как в игре: '+b.dataset.g);play('api/stimme?id='+b.dataset.g+'&v='+Date.now())}};
+ $('phr').oninput=function(e){var t=e.target;if(t.dataset.id)DB.phrases[t.dataset.id].text=t.value}}
+(function init(){
+ try{$('pin').value=localStorage.getItem('st_pin')||''}catch(e){}
+ var x=new XMLHttpRequest();x.open('GET','stimmen.json?'+Date.now());x.onload=function(){try{DB=JSON.parse(x.responseText)}catch(e){return log('stimmen.json ошибка','er')}
+  var s=DB.settings;try{s=JSON.parse(localStorage.getItem('st_set'))||s}catch(e){}apply(s);build();log('Фраз: '+Object.keys(DB.phrases).length)};
+ x.onerror=function(){log('stimmen.json не загрузился','er')};x.send()})();
+</script>
+<script src="console.js"></script>
+</body></html>

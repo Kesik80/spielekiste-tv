@@ -1,0 +1,282 @@
+{
+ "v": 1,
+ "settings": {
+  "voice_id": "21m00Tcm4TlvDq8ikWAM",
+  "model_id": "eleven_multilingual_v2",
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.3,
+  "speed": 0.9,
+  "use_speaker_boost": true
+ },
+ "phrases": {
+  "z1": {
+   "text": "eins.",
+   "game": "Zahlenbauer · Zählen"
+  },
+  "z2": {
+   "text": "zwei.",
+   "game": "Zahlenbauer · Zählen"
+  },
+  "z3": {
+   "text": "drei.",
+   "game": "Zahlenbauer · Zählen"
+  },
+  "z4": {
+   "text": "vier.",
+   "game": "Zahlenbauer · Zählen"
+  },
+  "z5": {
+   "text": "fünf.",
+   "game": "Zahlenbauer · Zählen"
+  },
+  "z6": {
+   "text": "sechs.",
+   "game": "Zahlenbauer · Zählen"
+  },
+  "z7": {
+   "text": "sieben.",
+   "game": "Zahlenbauer · Zählen"
+  },
+  "z8": {
+   "text": "acht.",
+   "game": "Zahlenbauer · Zählen"
+  },
+  "z9": {
+   "text": "neun.",
+   "game": "Zahlenbauer · Zählen"
+  },
+  "z10": {
+   "text": "zehn.",
+   "game": "Zahlenbauer · Zählen"
+  },
+  "z11": {
+   "text": "elf.",
+   "game": "Zahlenbauer · Zählen"
+  },
+  "z12": {
+   "text": "zwölf.",
+   "game": "Zahlenbauer · Zählen"
+  },
+  "z13": {
+   "text": "dreizehn.",
+   "game": "Zahlenbauer · Zählen"
+  },
+  "z14": {
+   "text": "vierzehn.",
+   "game": "Zahlenbauer · Zählen"
+  },
+  "z15": {
+   "text": "fünfzehn.",
+   "game": "Zahlenbauer · Zählen"
+  },
+  "z16": {
+   "text": "sechzehn.",
+   "game": "Zahlenbauer · Zählen"
+  },
+  "z17": {
+   "text": "siebzehn.",
+   "game": "Zahlenbauer · Zählen"
+  },
+  "z18": {
+   "text": "achtzehn.",
+   "game": "Zahlenbauer · Zählen"
+  },
+  "z19": {
+   "text": "neunzehn.",
+   "game": "Zahlenbauer · Zählen"
+  },
+  "z20": {
+   "text": "zwanzig.",
+   "game": "Zahlenbauer · Zählen"
+  },
+  "baue_1": {
+   "text": "Baue die Zahl eins!",
+   "game": "Zahlenbauer · Aufgabe"
+  },
+  "baue_2": {
+   "text": "Baue die Zahl zwei!",
+   "game": "Zahlenbauer · Aufgabe"
+  },
+  "baue_3": {
+   "text": "Baue die Zahl drei!",
+   "game": "Zahlenbauer · Aufgabe"
+  },
+  "baue_4": {
+   "text": "Baue die Zahl vier!",
+   "game": "Zahlenbauer · Aufgabe"
+  },
+  "baue_5": {
+   "text": "Baue die Zahl fünf!",
+   "game": "Zahlenbauer · Aufgabe"
+  },
+  "baue_6": {
+   "text": "Baue die Zahl sechs!",
+   "game": "Zahlenbauer · Aufgabe"
+  },
+  "baue_7": {
+   "text": "Baue die Zahl sieben!",
+   "game": "Zahlenbauer · Aufgabe"
+  },
+  "baue_8": {
+   "text": "Baue die Zahl acht!",
+   "game": "Zahlenbauer · Aufgabe"
+  },
+  "baue_9": {
+   "text": "Baue die Zahl neun!",
+   "game": "Zahlenbauer · Aufgabe"
+  },
+  "baue_10": {
+   "text": "Baue die Zahl zehn!",
+   "game": "Zahlenbauer · Aufgabe"
+  },
+  "baue_11": {
+   "text": "Baue die Zahl elf!",
+   "game": "Zahlenbauer · Aufgabe"
+  },
+  "baue_12": {
+   "text": "Baue die Zahl zwölf!",
+   "game": "Zahlenbauer · Aufgabe"
+  },
+  "baue_13": {
+   "text": "Baue die Zahl dreizehn!",
+   "game": "Zahlenbauer · Aufgabe"
+  },
+  "baue_14": {
+   "text": "Baue die Zahl vierzehn!",
+   "game": "Zahlenbauer · Aufgabe"
+  },
+  "baue_15": {
+   "text": "Baue die Zahl fünfzehn!",
+   "game": "Zahlenbauer · Aufgabe"
+  },
+  "baue_16": {
+   "text": "Baue die Zahl sechzehn!",
+   "game": "Zahlenbauer · Aufgabe"
+  },
+  "baue_17": {
+   "text": "Baue die Zahl siebzehn!",
+   "game": "Zahlenbauer · Aufgabe"
+  },
+  "baue_18": {
+   "text": "Baue die Zahl achtzehn!",
+   "game": "Zahlenbauer · Aufgabe"
+  },
+  "baue_19": {
+   "text": "Baue die Zahl neunzehn!",
+   "game": "Zahlenbauer · Aufgabe"
+  },
+  "baue_20": {
+   "text": "Baue die Zahl zwanzig!",
+   "game": "Zahlenbauer · Aufgabe"
+  },
+  "das_1": {
+   "text": "Das ist ein Würfel!",
+   "game": "Zahlenbauer · Ergebnis"
+  },
+  "das_2": {
+   "text": "Das sind zwei Würfel!",
+   "game": "Zahlenbauer · Ergebnis"
+  },
+  "das_3": {
+   "text": "Das sind drei Würfel!",
+   "game": "Zahlenbauer · Ergebnis"
+  },
+  "das_4": {
+   "text": "Das sind vier Würfel!",
+   "game": "Zahlenbauer · Ergebnis"
+  },
+  "das_5": {
+   "text": "Das sind fünf Würfel!",
+   "game": "Zahlenbauer · Ergebnis"
+  },
+  "das_6": {
+   "text": "Das sind sechs Würfel!",
+   "game": "Zahlenbauer · Ergebnis"
+  },
+  "das_7": {
+   "text": "Das sind sieben Würfel!",
+   "game": "Zahlenbauer · Ergebnis"
+  },
+  "das_8": {
+   "text": "Das sind acht Würfel!",
+   "game": "Zahlenbauer · Ergebnis"
+  },
+  "das_9": {
+   "text": "Das sind neun Würfel!",
+   "game": "Zahlenbauer · Ergebnis"
+  },
+  "das_10": {
+   "text": "Das sind zehn Würfel!",
+   "game": "Zahlenbauer · Ergebnis"
+  },
+  "das_11": {
+   "text": "Das sind elf Würfel!",
+   "game": "Zahlenbauer · Ergebnis"
+  },
+  "das_12": {
+   "text": "Das sind zwölf Würfel!",
+   "game": "Zahlenbauer · Ergebnis"
+  },
+  "das_13": {
+   "text": "Das sind dreizehn Würfel!",
+   "game": "Zahlenbauer · Ergebnis"
+  },
+  "das_14": {
+   "text": "Das sind vierzehn Würfel!",
+   "game": "Zahlenbauer · Ergebnis"
+  },
+  "das_15": {
+   "text": "Das sind fünfzehn Würfel!",
+   "game": "Zahlenbauer · Ergebnis"
+  },
+  "das_16": {
+   "text": "Das sind sechzehn Würfel!",
+   "game": "Zahlenbauer · Ergebnis"
+  },
+  "das_17": {
+   "text": "Das sind siebzehn Würfel!",
+   "game": "Zahlenbauer · Ergebnis"
+  },
+  "das_18": {
+   "text": "Das sind achtzehn Würfel!",
+   "game": "Zahlenbauer · Ergebnis"
+  },
+  "das_19": {
+   "text": "Das sind neunzehn Würfel!",
+   "game": "Zahlenbauer · Ergebnis"
+  },
+  "das_20": {
+   "text": "Das sind zwanzig Würfel!",
+   "game": "Zahlenbauer · Ergebnis"
+  },
+  "lob_1": {
+   "text": "Super!",
+   "game": "Zahlenbauer · Lob"
+  },
+  "lob_2": {
+   "text": "Toll gemacht!",
+   "game": "Zahlenbauer · Lob"
+  },
+  "lob_3": {
+   "text": "Prima!",
+   "game": "Zahlenbauer · Lob"
+  },
+  "lob_4": {
+   "text": "Bravo!",
+   "game": "Zahlenbauer · Lob"
+  },
+  "lob_5": {
+   "text": "Das hast du fein gemacht!",
+   "game": "Zahlenbauer · Lob"
+  },
+  "hilfe_ok": {
+   "text": "Drück auf den Knopf, dann kommt ein Würfel!",
+   "game": "Zahlenbauer · Hilfe"
+  },
+  "stufe": {
+   "text": "Wow! Jetzt wird es ein bisschen schwerer!",
+   "game": "Zahlenbauer · Hilfe"
+  }
+ }
+}
