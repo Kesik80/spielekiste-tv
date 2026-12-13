@@ -311,8 +311,14 @@
    "game": "Zahlenbauer · Hase"
   },
   "de_00": {
-   "text": "A, wie Apfel!",
-   "game": "ABC · Deutsch · Buchstabe"
+   "text": "Aa, wie Apfel!",
+   "game": "ABC · Deutsch · Buchstabe",
+   "settings": {
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "stability": 0.9,
+    "similarity_boost": 0.8,
+    "style": 0.85
+   }
   },
   "deF_00": {
    "text": "Wo ist das A?",
