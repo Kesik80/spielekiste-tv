@@ -326,7 +326,13 @@
   },
   "de_01": {
    "text": "B, wie Banane!",
-   "game": "ABC · Deutsch · Buchstabe"
+   "game": "ABC · Deutsch · Buchstabe",
+   "settings": {
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "stability": 0.9,
+    "similarity_boost": 0.8,
+    "style": 0.85
+   }
   },
   "deF_01": {
    "text": "Wo ist das B?",
