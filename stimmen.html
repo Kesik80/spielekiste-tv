@@ -39,6 +39,8 @@ button.g{background:#2e7d32}button.o{background:#ef6c00}button.s{background:#374
 <label>Style <span class="v" id="vst"></span></label><input type="range" id="style" min="0" max="1" step="0.05">
 <label>Speed <span class="v" id="vsp"></span></label><input type="range" id="speed" min="0.7" max="1.2" step="0.05">
 <label><input type="checkbox" id="boost" style="width:auto"> Speaker boost</label>
+<label style="display:flex;gap:8px;align-items:center;color:#e8ecff;font-size:15px"><input type="checkbox" id="seedOn" style="width:auto"> Одно зерно на всю запись <span style="color:#9fb0ff;font-size:12px">повтор звучит так же</span></label>
+<div class="row"><input id="seed" inputmode="numeric" placeholder="число"><button class="s" id="seedRoll">🎲</button><button class="s" id="seedTest">Проверить</button></div>
 <label>Начало для коротких слов (говорится и вырезается; лечит «elf» по-английски)</label><input id="lead" placeholder="sieben, пусто = выкл">
 </div>
 
@@ -56,11 +58,13 @@ var $=function(i){return document.getElementById(i)},DB=null,au=$('au');
 var DEF={voice_id:"21m00Tcm4TlvDq8ikWAM",model_id:"eleven_flash_v2_5",stability:.5,similarity_boost:.75,style:.3,speed:.9,use_speaker_boost:true,lead:"sieben"};
 function pin(){return encodeURIComponent($('pin').value)}
 function log(m,c){var l=$('log');l.innerHTML+='<div class="'+(c||'')+'">'+String(m).replace(/</g,'&lt;')+'</div>';l.scrollTop=1e9}
-function set(){var o={voice_id:$('voiceId').value.trim()||DEF.voice_id,lead:$('lead').value.trim(),model_id:$('model').value,stability:+$('stability').value,similarity_boost:+$('similarity_boost').value,style:+$('style').value,speed:+$('speed').value,use_speaker_boost:$('boost').checked};return o}
-function apply(s){s=Object.assign({},DEF,s||{});$('voiceId').value=s.voice_id;$('model').value=s.model_id;$('stability').value=s.stability;$('similarity_boost').value=s.similarity_boost;$('style').value=s.style;$('speed').value=s.speed;$('boost').checked=!!s.use_speaker_boost;$('lead').value=s.lead||'';labels();marks()}
+function set(){var o={voice_id:$('voiceId').value.trim()||DEF.voice_id,lead:$('lead').value.trim(),seed:$('seedOn').checked?$('seed').value.trim():'',model_id:$('model').value,stability:+$('stability').value,similarity_boost:+$('similarity_boost').value,style:+$('style').value,speed:+$('speed').value,use_speaker_boost:$('boost').checked};return o}
+function apply(s){s=Object.assign({},DEF,s||{});$('voiceId').value=s.voice_id;$('model').value=s.model_id;$('stability').value=s.stability;$('similarity_boost').value=s.similarity_boost;$('style').value=s.style;$('speed').value=s.speed;$('boost').checked=!!s.use_speaker_boost;$('lead').value=s.lead||'';$('seedOn').checked=s.seed!==''&&s.seed!=null&&!isNaN(+s.seed);$('seed').value=$('seedOn').checked?s.seed:($('seed').value||'');labels();marks()}
 function labels(){$('vs').textContent=$('stability').value;$('vsi').textContent=$('similarity_boost').value;$('vst').textContent=$('style').value;$('vsp').textContent=$('speed').value}
 ['stability','similarity_boost','style','speed'].forEach(function(i){$(i).oninput=function(){labels();save()}});
-$('model').onchange=$('boost').onchange=$('lead').onchange=save;
+$('model').onchange=$('boost').onchange=$('lead').onchange=$('seedOn').onchange=$('seed').onchange=save;
+$('seedRoll').onclick=function(){$('seed').value=Math.floor(Math.random()*90000000)+10000000;$('seedOn').checked=true;save()};
+$('seedTest').onclick=function(){var s=set();if(!s.seed){$('seed').value=$('seed').value||String(Math.floor(Math.random()*90000000)+10000000);$('seedOn').checked=true;s=set();save()}var u='api/stimme?'+qs(s,$('free').value);log('Проверка зерна '+s.seed+'…');Promise.all([fetch(u+'&_=1'),fetch(u+'&_=2')]).then(function(rs){if(!rs[0].ok||!rs[1].ok)throw new Error('API '+rs[0].status+'/'+rs[1].status);return Promise.all(rs.map(function(r){return r.arrayBuffer()}))}).then(function(b){var x=new Uint8Array(b[0]),y=new Uint8Array(b[1]),same=x.length===y.length;for(var i=0;same&&i<x.length;i++)if(x[i]!==y[i])same=false;log(same?'✓ два дубля совпали байт в байт — зерно работает':'✗ дубли разные — модель не держит зерно ('+x.length+' и '+y.length+' байт)',same?'ok':'er')}).catch(function(e){log(e.message,'er')})};
 function marks(){var cur=$('voice').querySelector('.on');$('vcur').textContent=(cur?cur.textContent:($('voiceId').value||'').slice(0,8))+' ▾';Array.prototype.forEach.call($('voice').children,function(b){b.className=b.dataset.id===$('voiceId').value?'on':''})}
 $('voice').onclick=function(e){var b=e.target;if(b.dataset.id){$('voiceId').value=b.dataset.id;marks();save();$('voice').style.display='none'}};
 $('vcur').onclick=function(){var v=$('voice');v.style.display=v.style.display==='none'?'flex':'none'};

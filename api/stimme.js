@@ -101,6 +101,8 @@ async function tts(text, s) {
   if (useLead) led = led.charAt(0).toUpperCase() + led.slice(1);
   var head = String(text);
   var body = { text: useLead ? led + ' ' + head : head, model_id: model, voice_settings: vs };
+  var sd = parseInt(s.seed, 10);
+  if (isFinite(sd) && sd >= 0) body.seed = Math.min(4294967295, sd);
   var langTry = LANG_MODELS.indexOf(model) >= 0 || v4; // v4: language_code wird versucht, bei 400 ohne wiederholt
   if (langTry) body.language_code = 'de';
   var voice = String(s.voice_id || '').replace(/[^A-Za-z0-9]/g, '');
