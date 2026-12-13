@@ -31,7 +31,7 @@ button.g{background:#2e7d32}button.o{background:#ef6c00}button.s{background:#374
 <label>Голос</label><select id="voice"></select>
 <label>Свой voice_id (если нужно)</label><input id="voiceId" placeholder="21m00Tcm4TlvDq8ikWAM">
 <label>Модель</label>
-<select id="model"><option value="eleven_multilingual_v2">multilingual v2 (качество)</option><option value="eleven_flash_v2_5">flash v2.5 (дёшево)</option><option value="eleven_v3">v3</option></select>
+<select id="model"><option value="eleven_multilingual_v2">Multilingual v2 — ровная</option><option value="eleven_flash_v2_5">Flash v2.5 — дёшево, немецкий жёстко</option><option value="eleven_turbo_v2_5">Turbo v2.5 — живее</option><option value="eleven_v3">v3 — эмоции (ровность 0/0.5/1)</option><option value="eleven_v4">v4 — новая (только ровность и похожесть)</option><option value="eleven_v4_turbo">v4 Turbo — быстрая</option></select>
 <label>Stability <span class="v" id="vs"></span></label><input type="range" id="stability" min="0" max="1" step="0.05">
 <label>Similarity <span class="v" id="vsi"></span></label><input type="range" id="similarity_boost" min="0" max="1" step="0.05">
 <label>Style <span class="v" id="vst"></span></label><input type="range" id="style" min="0" max="1" step="0.05">
@@ -68,7 +68,7 @@ au.onerror=function(){fetch(au.src).then(function(r){return r.text()}).then(func
 $('bFree').onclick=function(){preview($('free').value)};
 function j(url,cb){fetch(url).then(function(r){return r.text().then(function(t){var d;try{d=JSON.parse(t)}catch(e){d=t}cb(r.ok,d,r.status)})}).catch(function(e){cb(false,e.message,0)})}
 $('bChk').onclick=function(){j('api/stimme?check=1&pin='+pin(),function(ok,d,st){if(!ok)return log('Ошибка '+st+': '+JSON.stringify(d).slice(0,200),'er');(d.keys||d).forEach?(d.keys||d).forEach(function(k){log(JSON.stringify(k),k.error?'er':'ok')}):log(JSON.stringify(d),'ok')})};
-$('bVo').onclick=function(){j('api/stimme?voices=1&pin='+pin(),function(ok,d,st){if(!ok)return log('Ошибка '+st+': '+JSON.stringify(d).slice(0,200),'er');var a=d.voices||d,sel=$('voice');sel.innerHTML='';a.forEach(function(v){var o=document.createElement('option');o.value=v.voice_id||v.id;o.textContent=(v.name||o.value)+(v.category?' ('+v.category+')':'')+(v.labels&&v.labels.accent?' · '+v.labels.accent:'');sel.appendChild(o)});if(!a.some(function(v){return (v.voice_id||v.id)===$('voiceId').value})){var c=document.createElement('option');c.value=$('voiceId').value;c.textContent='(текущий) '+c.value;sel.insertBefore(c,sel.firstChild)}sel.value=$('voiceId').value;log('Голосов: '+a.length,'ok')})};
+$('bVo').onclick=function(){j('api/stimme?voices=1&pin='+pin(),function(ok,d,st){if(!ok)return log('Ошибка '+st+': '+JSON.stringify(d).slice(0,200),'er');if(d.errors)d.errors.forEach(function(e){log(e,'er')});var a=d.voices||d,sel=$('voice');sel.innerHTML='';a.forEach(function(v){var o=document.createElement('option');o.value=v.voice_id||v.id;o.textContent=(v.name||o.value)+(v.category?' ('+v.category+')':'')+(v.labels&&v.labels.accent?' · '+v.labels.accent:'');sel.appendChild(o)});if(!a.some(function(v){return (v.voice_id||v.id)===$('voiceId').value})){var c=document.createElement('option');c.value=$('voiceId').value;c.textContent='(текущий) '+c.value;sel.insertBefore(c,sel.firstChild)}sel.value=$('voiceId').value;log('Голосов: '+a.length,'ok')})};
 $('bCopyS').onclick=function(){var t=JSON.stringify(set());cp(t,'Настройки')};
 $('bCopyP').onclick=function(){var o={};if(DB)for(var k in DB.phrases){var p=DB.phrases[k];o[k]={text:p.text,game:p.game}}cp(JSON.stringify(o),'Фразы')};
 function cp(t,n){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){log(n+' скопированы','ok')}).catch(function(){prompt('Скопируй:',t)})}
@@ -90,7 +90,7 @@ function build(){
  try{$('pin').value=localStorage.getItem('st_pin')||''}catch(e){}
  var x=new XMLHttpRequest();x.open('GET','stimmen.json?'+Date.now());x.onload=function(){try{DB=JSON.parse(x.responseText)}catch(e){return log('stimmen.json ошибка','er')}
   var s=DB.settings;try{s=JSON.parse(localStorage.getItem('st_set'))||s}catch(e){}apply(s);build();log('Фраз: '+Object.keys(DB.phrases).length)};
- x.onerror=function(){log('stimmen.json не загрузился','er')};x.send()})();
+ x.onerror=function(){log('stimmen.json не загрузился','er')};x.send();if($('pin').value)setTimeout(function(){$('bVo').click()},400)})();
 </script>
 <script src="console.js"></script>
 </body></html>

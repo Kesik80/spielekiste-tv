@@ -21,10 +21,18 @@ async function withKeys(fn) {
   return { ok: false, status: last.status, body: last.body };
 }
 
+var LANG_MODELS = ['eleven_v3', 'eleven_flash_v2_5', 'eleven_turbo_v2_5'];
+var PREMADE = [['CwhRBWXzGAHq8TQ4Fs17','Roger'],['FGY2WhTYpPnrIDTdsKH5','Laura'],['TX3LPaxmHKxFdv7VOQHJ','Liam'],['XrExE9yKIg1WjnnlVkGX','Matilda'],['bIHbv24MWmeRgasZH58o','Will'],['cgSgspJ2msm6clMCkdW9','Jessica'],['cjVigY5qzO86Huf0OWal','Eric'],['nPczCjzI2devNBz1zQrb','Brian'],['onwK4e9ZLuTAKqWW03F9','Daniel'],['pFZP5JQG7iQjIQuC4Bku','Lily'],['pqHfZKP75CvOlQylNhV4','Bill'],['21m00Tcm4TlvDq8ikWAM','Rachel']];
+
 async function tts(text, s) {
-  var model = String(s.model_id || 'eleven_multilingual_v2');
-  var body = { text: text, model_id: model, voice_settings: { stability: num(s.stability, .5, 0, 1), similarity_boost: num(s.similarity_boost, .75, 0, 1), style: num(s.style, 0, 0, 1), speed: num(s.speed, 1, .7, 1.2), use_speaker_boost: s.use_speaker_boost !== false } };
-  if (/flash|turbo/.test(model)) body.language_code = 'de';
+  var model = String(s.model_id || 'eleven_multilingual_v2').replace(/[^a-z0-9_]/g, '');
+  var v3 = model === 'eleven_v3', v4 = model.indexOf('eleven_v4') === 0;
+  var st = num(s.stability, .5, 0, 1);
+  if (v3) st = st < .25 ? 0 : st > .75 ? 1 : .5; // v3: nur 0 / 0.5 / 1
+  var vs = { stability: st, similarity_boost: num(s.similarity_boost, .75, 0, 1) };
+  if (!v4) { vs.style = num(s.style, 0, 0, 1); vs.use_speaker_boost = s.use_speaker_boost !== false; var sp = num(s.speed, 1, .7, 1.2); if (sp !== 1) vs.speed = sp; }
+  var body = { text: text, model_id: model, voice_settings: vs };
+  if (LANG_MODELS.indexOf(model) >= 0) body.language_code = 'de';
   var voice = String(s.voice_id || '').replace(/[^A-Za-z0-9]/g, '');
   if (!voice) return { ok: false, status: 400, body: 'voice_id fehlt' };
   return withKeys(async function (key) {
@@ -39,10 +47,18 @@ module.exports = async function (req, res) {
     var q = req.query || Object.fromEntries(new URL(req.url, 'http://x').searchParams);
     if (q.voices) {
       if (!pinOk(q)) return json(res, 401, { error: 'PIN falsch oder STIMME_PIN nicht gesetzt' });
-      var rv = await withKeys(async function (key) { var r = await fetch(API + '/voices', { headers: { 'xi-api-key': key } }); return r.ok ? { ok: true, data: await r.json() } : { ok: false, status: r.status, body: await r.text() }; });
-      if (!rv.ok) return json(res, 502, { error: 'ElevenLabs ' + rv.status, detail: rv.body });
-      var list = (rv.data.voices || []).map(function (v) { return { id: v.voice_id, name: v.name, category: v.category || '', labels: v.labels || {} }; });
+      var ks2 = keys(), seen = {}, list = [], errs = [];
+      for (var vi = 0; vi < ks2.length; vi++) {
+        try {
+          var rr = await fetch(API + '/voices', { headers: { 'xi-api-key': ks2[vi] } });
+          if (!rr.ok) { errs.push('…' + ks2[vi].slice(-4) + ': ' + rr.status); continue; }
+          var dj = await rr.json();
+          (dj.voices || []).forEach(function (v) { if (seen[v.voice_id]) return; seen[v.voice_id] = 1; list.push({ id: v.voice_id, name: v.name, category: v.category || '', labels: v.labels || {} }); });
+        } catch (e) { errs.push(e.message); }
+      }
+      PREMADE.forEach(function (p) { if (!seen[p[0]]) { seen[p[0]] = 1; list.push({ id: p[0], name: p[1], category: 'premade', labels: {} }); } });
       list.sort(function (a, b) { return (a.category === 'premade' ? 0 : 1) - (b.category === 'premade' ? 0 : 1) || a.name.localeCompare(b.name); });
+      if (errs.length) return json(res, 200, { voices: list, errors: errs });
       return json(res, 200, { voices: list });
     }
     if (q.check) {
