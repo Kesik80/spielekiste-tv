@@ -742,10 +742,14 @@
    }
   },
   "ukF_10": {
-   "text": "Де літера И?",
+   "text": "Де літера ы?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "lang": "uk",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "stability": 0.9,
+    "similarity_boost": 0.8,
+    "style": 0.85
    }
   },
   "uk_11": {
