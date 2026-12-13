@@ -18,6 +18,8 @@ button.g{background:#2e7d32}button.o{background:#ef6c00}button.s{background:#374
 .log{font:12px/1.4 monospace;white-space:pre-wrap;color:#b9c4ff;max-height:200px;overflow:auto}
 .ok{color:#6ee07a}.er{color:#ff7b7b}
 .v{float:right;color:#fff}
+button:active{transform:scale(.94);filter:brightness(1.5)}button.busy{opacity:.6;pointer-events:none}
+#toast{position:fixed;left:10px;right:10px;bottom:14px;z-index:50;padding:12px 14px;border-radius:12px;background:#2b3466;color:#fff;font-weight:bold;box-shadow:0 6px 20px #0008;display:none}#toast.ok{background:#2e7d32}#toast.er{background:#c62828}
 </style></head><body>
 <h1>🎙 Мастерская голосов</h1>
 <div id="inst" class="card" style="display:none"><div id="instT" style="margin-bottom:6px"></div><button class="g" id="bInst">Установить на телефон</button> <button class="s" id="bInstX">Скрыть</button></div>
@@ -52,40 +54,43 @@ button.g{background:#2e7d32}button.o{background:#ef6c00}button.s{background:#374
 </div>
 
 <div id="phr"></div>
-<audio id="au"></audio>
+<audio id="au"></audio><div id="toast"></div>
 <script>
 var $=function(i){return document.getElementById(i)},DB=null,au=$('au');
 var DEF={voice_id:"CwhRBWXzGAHq8TQ4Fs17",model_id:"eleven_flash_v2_5",stability:.5,similarity_boost:.75,style:.3,speed:.9,use_speaker_boost:true,lead:"sieben"};
 function pin(){return encodeURIComponent($('pin').value)}
-function log(m,c){var l=$('log');l.innerHTML+='<div class="'+(c||'')+'">'+String(m).replace(/</g,'&lt;')+'</div>';l.scrollTop=1e9}
+var tt=null;function toast(m,c,ms){var t=$('toast');t.textContent=m;t.className=c||'';t.style.display='block';clearTimeout(tt);if(ms!==0)tt=setTimeout(function(){t.style.display='none'},ms||2500)}
+function busy(b,on){if(b)b.classList[on?'add':'remove']('busy')}
+function log(m,c){toast(String(m).slice(0,120),c,c==='er'?6000:2500);var l=$('log');l.innerHTML+='<div class="'+(c||'')+'">'+String(m).replace(/</g,'&lt;')+'</div>';l.scrollTop=1e9}
 function set(){var o={voice_id:$('voiceId').value.trim()||DEF.voice_id,lead:$('lead').value.trim(),seed:$('seedOn').checked?$('seed').value.trim():'',model_id:$('model').value,stability:+$('stability').value,similarity_boost:+$('similarity_boost').value,style:+$('style').value,speed:+$('speed').value,use_speaker_boost:$('boost').checked};return o}
 function apply(s){s=Object.assign({},DEF,s||{});$('voiceId').value=s.voice_id;$('model').value=s.model_id;$('stability').value=s.stability;$('similarity_boost').value=s.similarity_boost;$('style').value=s.style;$('speed').value=s.speed;$('boost').checked=!!s.use_speaker_boost;$('lead').value=s.lead||'';$('seedOn').checked=s.seed!==''&&s.seed!=null&&!isNaN(+s.seed);$('seed').value=$('seedOn').checked?s.seed:($('seed').value||'');labels();marks()}
 function labels(){$('vs').textContent=$('stability').value;$('vsi').textContent=$('similarity_boost').value;$('vst').textContent=$('style').value;$('vsp').textContent=$('speed').value}
 ['stability','similarity_boost','style','speed'].forEach(function(i){$(i).oninput=function(){labels();save()}});
 $('model').onchange=$('boost').onchange=$('lead').onchange=$('seedOn').onchange=$('seed').onchange=save;
-$('seedRoll').onclick=function(){$('seed').value=Math.floor(Math.random()*90000000)+10000000;$('seedOn').checked=true;save()};
-$('seedTest').onclick=function(){var s=set();if(!s.seed){$('seed').value=$('seed').value||String(Math.floor(Math.random()*90000000)+10000000);$('seedOn').checked=true;s=set();save()}var u='api/stimme?'+qs(s,$('free').value);log('Проверка зерна '+s.seed+'…');Promise.all([fetch(u+'&_=1'),fetch(u+'&_=2')]).then(function(rs){if(!rs[0].ok||!rs[1].ok)throw new Error('API '+rs[0].status+'/'+rs[1].status);return Promise.all(rs.map(function(r){return r.arrayBuffer()}))}).then(function(b){var x=new Uint8Array(b[0]),y=new Uint8Array(b[1]),same=x.length===y.length;for(var i=0;same&&i<x.length;i++)if(x[i]!==y[i])same=false;log(same?'✓ два дубля совпали байт в байт — зерно работает':'✗ дубли разные — модель не держит зерно ('+x.length+' и '+y.length+' байт)',same?'ok':'er')}).catch(function(e){log(e.message,'er')})};
+$('seedRoll').onclick=function(){$('seed').value=Math.floor(Math.random()*90000000)+10000000;$('seedOn').checked=true;save();toast('Новое зерно '+$('seed').value,'ok')};
+$('seedTest').onclick=function(){var s=set();if(!s.seed){$('seed').value=$('seed').value||String(Math.floor(Math.random()*90000000)+10000000);$('seedOn').checked=true;s=set();save()}var u='api/stimme?'+qs(s,$('free').value);toast('⏳ Проверка зерна '+s.seed+'…',null,0);Promise.all([fetch(u+'&_=1'),fetch(u+'&_=2')]).then(function(rs){if(!rs[0].ok||!rs[1].ok)throw new Error('API '+rs[0].status+'/'+rs[1].status);return Promise.all(rs.map(function(r){return r.arrayBuffer()}))}).then(function(b){var x=new Uint8Array(b[0]),y=new Uint8Array(b[1]),same=x.length===y.length;for(var i=0;same&&i<x.length;i++)if(x[i]!==y[i])same=false;log(same?'✓ два дубля совпали байт в байт — зерно работает':'✗ дубли разные — модель не держит зерно ('+x.length+' и '+y.length+' байт)',same?'ok':'er')}).catch(function(e){log(e.message,'er')})};
 function marks(){var cur=$('voice').querySelector('.on');$('vcur').textContent=(cur?cur.textContent:($('voiceId').value||'').slice(0,8))+' ▾';Array.prototype.forEach.call($('voice').children,function(b){b.className=b.dataset.id===$('voiceId').value?'on':''})}
-$('voice').onclick=function(e){var b=e.target;if(b.dataset.id){$('voiceId').value=b.dataset.id;marks();save();$('voice').style.display='none'}};
+$('voice').onclick=function(e){var b=e.target;if(b.dataset.id){$('voiceId').value=b.dataset.id;marks();save();$('voice').style.display='none';toast('Голос: '+b.textContent+' ✓','ok')}};
 $('vcur').onclick=function(){var v=$('voice');v.style.display=v.style.display==='none'?'flex':'none'};
 $('pin').onchange=function(){try{localStorage.setItem('st_pin',$('pin').value)}catch(e){}};
 function save(){try{localStorage.setItem('st_set',JSON.stringify(set()))}catch(e){}}
 function qs(s,text){var q='text='+encodeURIComponent(text)+'&pin='+pin();for(var k in s)q+='&'+k+'='+encodeURIComponent(s[k]);return q}
-function play(url){au.src=url;var p=au.play();if(p&&p.catch)p.catch(function(e){log('play: '+e.message,'er')})}
-function preview(text){log('▶ '+text);play('api/stimme?'+qs(set(),text)+'&_='+Date.now())}
+au.onplaying=function(){toast('▶ играет','ok',1500)};au.onended=function(){toast('Готово',null,1000)};au.onwaiting=function(){};
+function play(url){toast('⏳ Загружаю звук…',null,0);au.src=url;var p=au.play();if(p&&p.catch)p.catch(function(e){log('play: '+e.message,'er')})}
+function preview(text){play('api/stimme?'+qs(set(),text)+'&_='+Date.now())}
 au.onerror=function(){fetch(au.src).then(function(r){return r.text()}).then(function(t){log('Ошибка: '+t.slice(0,200),'er')}).catch(function(){})};
 $('bFree').onclick=function(){preview($('free').value)};
 function j(url,cb){fetch(url).then(function(r){return r.text().then(function(t){var d;try{d=JSON.parse(t)}catch(e){d=t}cb(r.ok,d,r.status)})}).catch(function(e){cb(false,e.message,0)})}
-$('bChk').onclick=function(){j('api/stimme?check=1&pin='+pin(),function(ok,d,st){if(!ok)return log('Ошибка '+st+': '+JSON.stringify(d).slice(0,200),'er');(d.keys||d).forEach?(d.keys||d).forEach(function(k){log(JSON.stringify(k),k.error?'er':'ok')}):log(JSON.stringify(d),'ok')})};
-$('bVo').onclick=function(){j('api/stimme?voices=1&pin='+pin(),function(ok,d,st){if(!ok)return log('Ошибка '+st+': '+JSON.stringify(d).slice(0,200),'er');if(d.errors)d.errors.forEach(function(e){log(e,'er')});var a=(d.voices||d).filter(function(v){return v.category==='premade'}),sel=$('voice');sel.innerHTML='';a.forEach(function(v){var o=document.createElement('button');o.dataset.id=v.id;o.textContent=(v.name||v.id).split(/ [-–—] /)[0];o.title=v.name;sel.appendChild(o)});marks();log('Голосов: '+a.length,'ok')})};
+$('bChk').onclick=function(){var b=$('bChk');busy(b,1);toast('⏳ Проверяю ключи…',null,0);j('api/stimme?check=1&pin='+pin(),function(ok,d,st){busy(b,0);if(!ok)return log('Ошибка '+st+': '+JSON.stringify(d).slice(0,200),'er');(d.keys||d).forEach?(d.keys||d).forEach(function(k){log(JSON.stringify(k),k.error?'er':'ok');toast('Ключи проверены ✓','ok')}):log(JSON.stringify(d),'ok')})};
+$('bVo').onclick=function(){var b=$('bVo');busy(b,1);toast('⏳ Загружаю голоса…',null,0);j('api/stimme?voices=1&pin='+pin(),function(ok,d,st){busy(b,0);if(!ok)return log('Ошибка '+st+': '+JSON.stringify(d).slice(0,200),'er');if(d.errors)d.errors.forEach(function(e){log(e,'er')});var a=(d.voices||d).filter(function(v){return v.category==='premade'}),sel=$('voice');sel.innerHTML='';a.forEach(function(v){var o=document.createElement('button');o.dataset.id=v.id;o.textContent=(v.name||v.id).split(/ [-–—] /)[0];o.title=v.name;sel.appendChild(o)});marks();log('Голосов: '+a.length,'ok')})};
 $('bCopyS').onclick=function(){var t=JSON.stringify(set());cp(t,'Настройки')};
 $('bCopyP').onclick=function(){var o={};if(DB)for(var k in DB.phrases){var p=DB.phrases[k];o[k]={text:p.text,game:p.game}}cp(JSON.stringify(o),'Фразы')};
-function cp(t,n){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){log(n+' скопированы','ok')}).catch(function(){prompt('Скопируй:',t)})}
-$('bReset').onclick=function(){apply(DB&&DB.settings);save();log('Сброс к значениям из stimmen.json')};
+function cp(t,n){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(n+' скопированы ✓','ok')}).catch(function(){prompt('Скопируй:',t)})}
+$('bReset').onclick=function(){apply(DB&&DB.settings);save();toast('Сброшено к stimmen.json ✓','ok')};
 $('bWarm').onclick=function(){
- if(!DB)return;var ids=Object.keys(DB.phrases),i=0,bad=0,streak=0,w=$('warm');w.textContent='';
- (function nx(){if(i>=ids.length){w.innerHTML+='\nГотово. Ошибок: '+bad;return}
-  var id=ids[i++];if(streak>=3){w.innerHTML+='\nОстановлено: 3 ошибки подряд. Смени голос или модель (бесплатный тариф: только стандартные голоса) и запусти снова.';return}fetch('api/stimme?id='+id+'&v='+Date.now()).then(function(r){if(!r.ok){bad++;streak++;return r.text().then(function(t){w.innerHTML+='✗ '+id+' '+r.status+' '+t.slice(0,80).replace(/</g,'&lt;')+'\n'})}streak=0;return r.blob().then(function(){w.innerHTML+='✓ '+id+'\n'})}).catch(function(e){bad++;streak++;w.innerHTML+='✗ '+id+' '+e.message+'\n'}).then(function(){w.scrollTop=1e9;nx()})})()};
+ if(!DB)return;busy($('bWarm'),1);var ids=Object.keys(DB.phrases),i=0,bad=0,streak=0,w=$('warm');w.textContent='';
+ (function nx(){if(i>=ids.length){w.innerHTML+='\nГотово. Ошибок: '+bad;busy($('bWarm'),0);toast(bad?'Готово, ошибок: '+bad:'Всё прогрето ✓',bad?'er':'ok',5000);return}
+  var id=ids[i++];toast('⏳ Прогрев '+i+' / '+ids.length+(bad?' · ошибок '+bad:''),bad?'er':null,0);if(streak>=3){busy($('bWarm'),0);toast('Остановлено: 3 ошибки подряд','er',6000);w.innerHTML+='\nОстановлено: 3 ошибки подряд. Смени голос или модель (бесплатный тариф: только стандартные голоса) и запусти снова.';return}fetch('api/stimme?id='+id+'&v='+Date.now()).then(function(r){if(!r.ok){bad++;streak++;return r.text().then(function(t){w.innerHTML+='✗ '+id+' '+r.status+' '+t.slice(0,80).replace(/</g,'&lt;')+'\n'})}streak=0;return r.blob().then(function(){w.innerHTML+='✓ '+id+'\n'})}).catch(function(e){bad++;streak++;w.innerHTML+='✗ '+id+' '+e.message+'\n'}).then(function(){w.scrollTop=1e9;nx()})})()};
 function build(){
  var by={},ids=Object.keys(DB.phrases),h='';
  ids.forEach(function(id){var g=DB.phrases[id].game||'Прочее';(by[g]=by[g]||[]).push(id)});
@@ -93,7 +98,7 @@ function build(){
   by[g].forEach(function(id){h+='<div class="ph"><div class="id">'+id+'</div><div class="row"><textarea data-id="'+id+'" rows="1"></textarea><button data-p="'+id+'">▶</button><button class="g" data-g="'+id+'">как в игре</button></div></div>'});h+='</div>'});
  $('phr').innerHTML=h;
  ids.forEach(function(id){$('phr').querySelector('textarea[data-id="'+id+'"]').value=DB.phrases[id].text});
- $('phr').onclick=function(e){var b=e.target;if(b.dataset.p){preview($('phr').querySelector('textarea[data-id="'+b.dataset.p+'"]').value)}if(b.dataset.g){log('▶ как в игре: '+b.dataset.g);play('api/stimme?id='+b.dataset.g+'&v='+Date.now())}};
+ $('phr').onclick=function(e){var b=e.target;if(b.dataset.p){preview($('phr').querySelector('textarea[data-id="'+b.dataset.p+'"]').value)}if(b.dataset.g){play('api/stimme?id='+b.dataset.g+'&v='+Date.now())}};
  $('phr').oninput=function(e){var t=e.target;if(t.dataset.id)DB.phrases[t.dataset.id].text=t.value}}
 (function init(){
  try{$('pin').value=localStorage.getItem('st_pin')||''}catch(e){}
