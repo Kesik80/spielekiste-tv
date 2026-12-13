@@ -383,8 +383,14 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_06": {
-   "text": "G, wie Giraffe!",
-   "game": "ABC · Deutsch · Buchstabe"
+   "text": "G, wie Giraffee!",
+   "game": "ABC · Deutsch · Buchstabe",
+   "settings": {
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "stability": 0.85,
+    "similarity_boost": 0.8,
+    "style": 0.85
+   }
   },
   "deF_06": {
    "text": "Wo ist das G?",
