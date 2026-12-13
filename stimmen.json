@@ -480,7 +480,13 @@
   },
   "de_15": {
    "text": "P, wie Pilz!",
-   "game": "ABC · Deutsch · Buchstabe"
+   "game": "ABC · Deutsch · Buchstabe",
+   "settings": {
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "stability": 0.85,
+    "similarity_boost": 0.8,
+    "style": 0.85
+   }
   },
   "deF_15": {
    "text": "Wo ist das P?",
