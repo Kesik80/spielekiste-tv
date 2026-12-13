@@ -667,10 +667,14 @@
    }
   },
   "uk_05": {
-   "text": "Д, як Дім!",
+   "text": "Де, як Ді́м!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk"
+    "lang": "uk",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "stability": 0.9,
+    "similarity_boost": 0.8,
+    "style": 0.85
    }
   },
   "ukF_05": {
