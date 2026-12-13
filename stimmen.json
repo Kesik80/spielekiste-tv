@@ -1001,10 +1001,14 @@
    }
   },
   "uk_27": {
-   "text": "Ч, як Чашка!",
+   "text": "Чи, як Чашка!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk"
+    "lang": "uk",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "stability": 0.9,
+    "similarity_boost": 0.8,
+    "style": 0.85
    }
   },
   "ukF_27": {
