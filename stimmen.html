@@ -50,7 +50,7 @@ button:active{transform:scale(.94);filter:brightness(1.5)}button.busy{opacity:.6
 <h2 style="margin-top:0">Проверка и кэш</h2>
 <div class="row"><input id="free" value="Das sind sieben Würfel!"><button class="o" id="bFree">▶</button></div>
 <div><button class="g" id="bWarm">Прогреть все фразы</button><button id="bCopyS">Копировать настройки</button><button id="bCopyP">Копировать фразы</button><button class="s" id="bReset">Сброс</button></div>
-<div style="margin-top:6px"><button class="o" id="bZipMiss">⬇ Скачать недостающие (zip)</button><button class="o" id="bZipAll">⬇ Скачать все (zip)</button></div>
+<div style="margin-top:6px"><button class="o" id="bZipMiss">⬇ Скачать недостающие (zip)</button><button class="o" id="bZipAll">⬇ Скачать все (zip)</button><button class="g" id="bGitMiss">⬆ Загрузить в репозиторий (недостающие)</button><button class="g" id="bGitAll">⬆ в репозиторий: все</button></div>
 <div class="log" id="warm"></div>
 </div>
 
@@ -130,25 +130,32 @@ function zip(files){var enc=new TextEncoder(),parts=[],cd=[],off=0;
  var cs=0;cd.forEach(function(x){cs+=x.length});var e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
  return new Blob(parts.concat(cd,[new Uint8Array(e.buffer)]),{type:'application/zip'})}
 function stamp(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',year:'2-digit',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});var m=('0'+Math.floor(+p.minute/5)*5).slice(-2);return p.day+'.'+p.month+'.'+p.year+'_'+p.hour.replace('24','00')+'.'+m}
-function makeZip(all){
- var btn=$(all?'bZipAll':'bZipMiss');
+function b64(u){var s='',i=0;for(;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)}
+function post(act,body){return fetch('api/stimme-git?act='+act+'&pin='+pin(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||r.status);return d})})}
+function makeZip(all,git){
+ var btn=$(git?(all?'bGitAll':'bGitMiss'):(all?'bZipAll':'bZipMiss'));
  if(!Stimme.ready){toast('Подожди, stimmen.json ещё грузится','er');return}
  busy(btn,1);toast('⏳ Смотрю, чего не хватает…',null,0);
- var x=new XMLHttpRequest();x.open('GET','stimmen/index.json?t='+Date.now());
- x.onload=function(){var idx={};try{if(x.status===200)idx=JSON.parse(x.responseText)}catch(e){}
+ var getIdx=git?post('index').then(function(d){return d.idx||{}}):new Promise(function(ok){var x=new XMLHttpRequest();x.open('GET','stimmen/index.json?t='+Date.now());x.onload=function(){var o={};try{if(x.status===200)o=JSON.parse(x.responseText)}catch(e){}ok(o)};x.onerror=function(){ok({})};x.send()});
+ getIdx.then(function(idx){
   var ids=Object.keys(Stimme.data.phrases),todo=ids.filter(function(id){return all||idx[id]!==Stimme.key(id)});
   if(!todo.length){busy(btn,0);toast('Всё уже в репозитории ✓','ok',4000);return}
-  var files=[],i=0,bad=0,newIdx={};for(var k in idx)newIdx[k]=idx[k];
+  var files=[],i=0,bad=0,newIdx={},patch={};for(var k in idx)newIdx[k]=idx[k];
+  function fail(m){busy(btn,0);toast(m,'er',9000)}
   (function nx(){
-   if(i>=todo.length){busy(btn,0);if(bad){toast('Не скачано: '+bad+'. Zip не создан — повтори','er',7000);return}
-    var enc=new TextEncoder();files.push({name:'stimmen/index.json',data:enc.encode(JSON.stringify(newIdx))});
+   if(i>=todo.length){
+    if(bad)return fail('Не получено: '+bad+'. Ничего не отправлено — повтори');
+    if(git){toast('⏳ Создаю коммит…',null,0);post('commit',{files:files.map(function(f){return{path:f.name,sha:f.sha}}),idxPatch:patch,message:'Озвучка: '+todo.length+' mp3 в stimmen/'}).then(function(d){busy(btn,0);toast('✓ Загружено: '+d.files+' файл., коммит '+d.commit.slice(0,7)+'. Vercel выкатит за минуту','ok',10000)}).catch(function(e){fail(e.message)});return}
+    busy(btn,0);var enc=new TextEncoder();files.push({name:'stimmen/index.json',data:enc.encode(JSON.stringify(newIdx))});
     files.push({name:'COMMIT_MSG.txt',data:enc.encode('Озвучка: '+todo.length+' mp3 в stimmen/\n')});
-    var fn='stimmen_'+stamp()+'.zip',b=zip(files),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000);
+    var fn='stimmen_'+stamp()+'.zip',bl=zip(files),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000);
     toast('Готово: '+fn+' ('+todo.length+' файл.) ✓','ok',8000);return}
    var id=todo[i++];toast('⏳ '+i+' / '+todo.length+' · '+id,null,0);
-   fetch(Stimme.apiUrl(id)).then(function(r){if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(function(b){files.push({name:'stimmen/'+id+'.mp3',data:new Uint8Array(b)});newIdx[id]=Stimme.key(id)}).catch(function(e){bad++;log(id+': '+e.message,'er')}).then(nx)})()};
- x.onerror=function(){busy(btn,0);toast('Сеть недоступна','er')};x.send()}
-$('bZipAll').onclick=function(){makeZip(true)};$('bZipMiss').onclick=function(){makeZip(false)};
+   fetch(Stimme.apiUrl(id)).then(function(r){if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(function(b){var u=new Uint8Array(b);newIdx[id]=patch[id]=Stimme.key(id);
+     if(!git){files.push({name:'stimmen/'+id+'.mp3',data:u});return}
+     return post('blob',{b64:b64(u)}).then(function(d){files.push({name:'stimmen/'+id+'.mp3',sha:d.sha})})}).catch(function(e){bad++;log(id+': '+e.message,'er')}).then(nx)})()
+ }).catch(function(e){fail(e.message)})}
+$('bZipAll').onclick=function(){makeZip(true)};$('bZipMiss').onclick=function(){makeZip(false)};$('bGitAll').onclick=function(){makeZip(true,true)};$('bGitMiss').onclick=function(){makeZip(false,true)};
 Stimme.init(function(){});
 </script>
 <script src="console.js"></script>
