@@ -788,10 +788,14 @@
    }
   },
   "ukF_13": {
-   "text": "Де літера Й?",
+   "text": "Де літера Йй?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "lang": "uk",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "stability": 0.9,
+    "similarity_boost": 0.8,
+    "style": 0.85
    }
   },
   "uk_14": {
