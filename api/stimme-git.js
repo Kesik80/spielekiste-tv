@@ -32,11 +32,25 @@ module.exports = async function (req, res) {
       if (!files.length) return out(res, 400, { error: 'keine Dateien' });
       var idx = await readIdx(), patch = body.idxPatch || {}, k;
       for (k in patch) if (/^[A-Za-z0-9_]+$/.test(k)) idx[k] = String(patch[k]).slice(0, 20);
+      var extra = [];
+      var pp = body.phrasePatch || {}, ppk = Object.keys(pp);
+      if (ppk.length) {
+        var sf = await gh('/contents/stimmen.json?ref=' + encodeURIComponent(branch)), sj = JSON.parse(Buffer.from(sf.content, 'base64').toString('utf8'));
+        ppk.forEach(function (id) {
+          if (!/^[A-Za-z0-9_]+$/.test(id) || !sj.phrases[id]) return;
+          var np = pp[id] || {}, ph = sj.phrases[id];
+          if (typeof np.text === 'string' && np.text.trim()) ph.text = np.text.trim().slice(0, 300);
+          if (np.settings && typeof np.settings === 'object') { var ns = {}; Object.keys(np.settings).forEach(function (k) { if (/^[a-z_]+$/.test(k)) ns[k] = np.settings[k]; }); if (Object.keys(ns).length) ph.settings = ns; else delete ph.settings; }
+        });
+        var sb = await gh('/git/blobs', 'POST', { content: Buffer.from(JSON.stringify(sj, null, 1)).toString('base64'), encoding: 'base64' });
+        extra.push({ path: 'stimmen.json', mode: '100644', type: 'blob', sha: sb.sha });
+      }
       var ib = await gh('/git/blobs', 'POST', { content: Buffer.from(JSON.stringify(idx)).toString('base64'), encoding: 'base64' });
       var ref = await gh('/git/ref/heads/' + encodeURIComponent(branch)), head = ref.object.sha;
       var hc = await gh('/git/commits/' + head);
       var tree = files.map(function (f) { return { path: f.path, mode: '100644', type: 'blob', sha: f.sha }; });
       tree.push({ path: 'stimmen/index.json', mode: '100644', type: 'blob', sha: ib.sha });
+      extra.forEach(function (x) { tree.push(x); });
       var nt = await gh('/git/trees', 'POST', { base_tree: hc.tree.sha, tree: tree });
       var msg = String(body.message || 'Озвучка: ' + files.length + ' mp3 в stimmen/').slice(0, 200) + '\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>';
       var nc = await gh('/git/commits', 'POST', { message: msg, tree: nt.sha, parents: [head] });

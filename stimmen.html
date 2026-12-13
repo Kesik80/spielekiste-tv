@@ -92,14 +92,29 @@ $('bCopyS').onclick=function(){var t=JSON.stringify(set());cp(t,'Настрой�
 $('bCopyP').onclick=function(){var o={};if(DB)for(var k in DB.phrases){var p=DB.phrases[k];o[k]={text:p.text,game:p.game}}cp(JSON.stringify(o),'Фразы')};
 function cp(t,n){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(n+' скопированы ✓','ok')}).catch(function(){prompt('Скопируй:',t)})}
 $('bReset').onclick=function(){apply(DB&&DB.settings);save();toast('Сброшено к stimmen.json ✓','ok')};
+function ov(id){var p=DB.phrases[id],o=Object.assign({},p.settings||{}),r=$('phr'),l=r.querySelector('[data-l="'+id+'"]').value.trim(),sd=r.querySelector('[data-sd="'+id+'"]').value.trim();
+ if(l){o.lead=l;o.lead_all=1}else if(o.lead_all){delete o.lead_all;delete o.lead}
+ if(sd)o.seed=sd;return o}
+function saveOne(id,btn){
+ if(!Stimme.ready)return toast('Подожди, stimmen.json грузится','er');
+ var p=DB.phrases[id],text=$('phr').querySelector('textarea[data-id="'+id+'"]').value.trim();if(!text)return toast('Пустой текст','er');
+ var o=ov(id),eff=Object.assign({},set(),o),base=Stimme.data.settings,stored=Object.assign({},o);
+ ['voice_id','model_id','stability','similarity_boost','style','speed','use_speaker_boost','lead','seed'].forEach(function(k){if(!(k in stored)&&String(eff[k]===undefined?'':eff[k])!==String(base[k]===undefined?'':base[k]))stored[k]=eff[k]});
+ busy(btn,1);toast('⏳ Озвучиваю '+id+'…',null,0);
+ fetch('api/stimme?'+qs(eff,text)+'&_='+Date.now()).then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error('ElevenLabs '+r.status+' '+t.slice(0,120))});return r.arrayBuffer()}).then(function(buf){
+  toast('⏳ Загружаю в репозиторий…',null,0);
+  return post('blob',{b64:b64(new Uint8Array(buf))})}).then(function(bl){
+  var old=Stimme.data.phrases[id];Stimme.data.phrases[id]={text:text,game:p.game,settings:stored};var key=Stimme.key(id),patch={};patch[id]=key;var pp={};pp[id]={text:text,settings:stored};
+  return post('commit',{files:[{path:'stimmen/'+id+'.mp3',sha:bl.sha}],idxPatch:patch,phrasePatch:pp,message:'Озвучка: '+id+' переозвучена'}).catch(function(e){Stimme.data.phrases[id]=old;throw e})}).then(function(d){
+  p.text=text;p.settings=stored;busy(btn,0);toast('✓ '+id+' сохранена, коммит '+d.commit.slice(0,7),'ok',6000);setTimeout(function(){check(true)},1500)}).catch(function(e){busy(btn,0);toast(e.message,'er',9000)})}
 function build(){
  var by={},ids=Object.keys(DB.phrases),h='';
  ids.forEach(function(id){var g=DB.phrases[id].game||'Прочее';(by[g]=by[g]||[]).push(id)});
  Object.keys(by).forEach(function(g){h+='<div class="card"><h2 style="margin-top:0">'+g.replace(/</g,'&lt;')+'</h2>';
-  by[g].forEach(function(id){h+='<div class="ph"><div class="id" data-s="'+id+'">'+id+'</div><div class="row"><textarea data-id="'+id+'" rows="1"></textarea><button data-p="'+id+'">▶</button><button class="g" data-g="'+id+'">как в игре</button></div></div>'});h+='</div>'});
+  by[g].forEach(function(id){h+='<div class="ph"><div class="id" data-s="'+id+'">'+id+'</div><div class="row"><textarea data-id="'+id+'" rows="1"></textarea><button data-p="'+id+'">▶</button><button class="g" data-g="'+id+'">как в игре</button></div><div class="row" style="margin-top:4px"><input data-l="'+id+'" placeholder="невидимое начало"><input data-sd="'+id+'" placeholder="зерно" inputmode="numeric"><button class="o" data-v="'+id+'">💾 Озвучить эту</button></div></div>'});h+='</div>'});
  $('phr').innerHTML=h;
- ids.forEach(function(id){$('phr').querySelector('textarea[data-id="'+id+'"]').value=DB.phrases[id].text});
- $('phr').onclick=function(e){var b=e.target;if(b.dataset.p){preview($('phr').querySelector('textarea[data-id="'+b.dataset.p+'"]').value,(DB.phrases[b.dataset.p]||{}).settings)}if(b.dataset.g){play('api/stimme?id='+b.dataset.g+'&v='+Date.now())}};
+ ids.forEach(function(id){var p=DB.phrases[id],r=$('phr');r.querySelector('textarea[data-id="'+id+'"]').value=p.text;var s=p.settings||{};r.querySelector('[data-l="'+id+'"]').value=s.lead_all?(s.lead||''):'';r.querySelector('[data-sd="'+id+'"]').value=s.seed||''});
+ $('phr').onclick=function(e){var b=e.target;if(b.dataset.p){preview($('phr').querySelector('textarea[data-id="'+b.dataset.p+'"]').value,ov(b.dataset.p))}if(b.dataset.g){play('api/stimme?id='+b.dataset.g+'&v='+Date.now())}if(b.dataset.v)saveOne(b.dataset.v,b)};
  $('phr').oninput=function(e){var t=e.target;if(t.dataset.id)DB.phrases[t.dataset.id].text=t.value}}
 (function init(){
  try{$('pin').value=localStorage.getItem('st_pin')||''}catch(e){}

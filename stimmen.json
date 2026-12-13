@@ -305,7 +305,7 @@
    "game": "Zahlenbauer · Hase"
   },
   "de_00": {
-   "text": "A wie Apfel!",
+   "text": "A, wie Apfel!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_00": {
@@ -313,7 +313,7 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_01": {
-   "text": "B wie Banane!",
+   "text": "B, wie Banane!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_01": {
@@ -321,15 +321,15 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_02": {
-   "text": "C wie Clown!",
+   "text": "Ze, wie Clown!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_02": {
-   "text": "Wo ist das C?",
+   "text": "Wo ist das Ze?",
    "game": "ABC · Deutsch · Frage"
   },
   "de_03": {
-   "text": "D wie Dino!",
+   "text": "D, wie Dino!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_03": {
@@ -337,7 +337,7 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_04": {
-   "text": "E wie Elefant!",
+   "text": "E, wie Elefant!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_04": {
@@ -345,7 +345,7 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_05": {
-   "text": "F wie Fisch!",
+   "text": "F, wie Fisch!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_05": {
@@ -353,7 +353,7 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_06": {
-   "text": "G wie Giraffe!",
+   "text": "G, wie Giraffe!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_06": {
@@ -361,7 +361,7 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_07": {
-   "text": "H wie Hase!",
+   "text": "H, wie Hase!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_07": {
@@ -369,7 +369,7 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_08": {
-   "text": "I wie Igel!",
+   "text": "I, wie Igel!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_08": {
@@ -377,15 +377,15 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_09": {
-   "text": "J wie Jacke!",
+   "text": "Jot, wie Jacke!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_09": {
-   "text": "Wo ist das J?",
+   "text": "Wo ist das Jot?",
    "game": "ABC · Deutsch · Frage"
   },
   "de_10": {
-   "text": "K wie Katze!",
+   "text": "K, wie Katze!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_10": {
@@ -393,7 +393,7 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_11": {
-   "text": "L wie Löwe!",
+   "text": "L, wie Löwe!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_11": {
@@ -401,7 +401,7 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_12": {
-   "text": "M wie Maus!",
+   "text": "M, wie Maus!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_12": {
@@ -409,7 +409,7 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_13": {
-   "text": "N wie Nase!",
+   "text": "N, wie Nase!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_13": {
@@ -417,7 +417,7 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_14": {
-   "text": "O wie Oma!",
+   "text": "O, wie Oma!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_14": {
@@ -425,7 +425,7 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_15": {
-   "text": "P wie Pilz!",
+   "text": "P, wie Pilz!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_15": {
@@ -433,15 +433,15 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_16": {
-   "text": "Q wie Qualle!",
+   "text": "Ku, wie Qualle!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_16": {
-   "text": "Wo ist das Q?",
+   "text": "Wo ist das Ku?",
    "game": "ABC · Deutsch · Frage"
   },
   "de_17": {
-   "text": "R wie Rakete!",
+   "text": "R, wie Rakete!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_17": {
@@ -449,7 +449,7 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_18": {
-   "text": "S wie Sonne!",
+   "text": "S, wie Sonne!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_18": {
@@ -457,7 +457,7 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_19": {
-   "text": "T wie Tiger!",
+   "text": "T, wie Tiger!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_19": {
@@ -465,7 +465,7 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_20": {
-   "text": "U wie Uhr!",
+   "text": "U, wie Uhr!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_20": {
@@ -473,39 +473,39 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_21": {
-   "text": "V wie Vogel!",
+   "text": "Fau, wie Vogel!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_21": {
-   "text": "Wo ist das V?",
+   "text": "Wo ist das Fau?",
    "game": "ABC · Deutsch · Frage"
   },
   "de_22": {
-   "text": "W wie Wal!",
+   "text": "Weh, wie Wal!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_22": {
-   "text": "Wo ist das W?",
+   "text": "Wo ist das Weh?",
    "game": "ABC · Deutsch · Frage"
   },
   "de_23": {
-   "text": "X wie Xylophon!",
+   "text": "Ix, wie Xylophon!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_23": {
-   "text": "Wo ist das X?",
+   "text": "Wo ist das Ix?",
    "game": "ABC · Deutsch · Frage"
   },
   "de_24": {
-   "text": "Y wie Yoga!",
+   "text": "Ypsilon, wie Yoga!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_24": {
-   "text": "Wo ist das Y?",
+   "text": "Wo ist das Ypsilon?",
    "game": "ABC · Deutsch · Frage"
   },
   "de_25": {
-   "text": "Z wie Zebra!",
+   "text": "Z, wie Zebra!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_25": {
@@ -513,7 +513,7 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_26": {
-   "text": "Ä wie Ähre!",
+   "text": "Ä, wie Ähre!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_26": {
@@ -521,7 +521,7 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_27": {
-   "text": "Ö wie Öl!",
+   "text": "Ö, wie Öl!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_27": {
@@ -529,7 +529,7 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_28": {
-   "text": "Ü wie Überraschung!",
+   "text": "Ü, wie Überraschung!",
    "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_28": {
@@ -537,7 +537,7 @@
    "game": "ABC · Deutsch · Frage"
   },
   "uk_00": {
-   "text": "А як Апельсин!",
+   "text": "А, як Апельсин!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -551,7 +551,7 @@
    }
   },
   "uk_01": {
-   "text": "Б як Бджола!",
+   "text": "Б, як Бджола!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -565,7 +565,7 @@
    }
   },
   "uk_02": {
-   "text": "В як Ведмідь!",
+   "text": "В, як Ведмідь!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -579,7 +579,7 @@
    }
   },
   "uk_03": {
-   "text": "Г як Гітара!",
+   "text": "Г, як Гітара!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -593,7 +593,7 @@
    }
   },
   "uk_04": {
-   "text": "Ґ як Ґава!",
+   "text": "Ґ, як Ґава!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -607,7 +607,7 @@
    }
   },
   "uk_05": {
-   "text": "Д як Дім!",
+   "text": "Д, як Дім!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -621,7 +621,7 @@
    }
   },
   "uk_06": {
-   "text": "Е як Ескімо!",
+   "text": "Е, як Ескімо!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -635,7 +635,7 @@
    }
   },
   "uk_07": {
-   "text": "Є як Єнот!",
+   "text": "Є, як Єнот!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -649,7 +649,7 @@
    }
   },
   "uk_08": {
-   "text": "Ж як Жаба!",
+   "text": "Ж, як Жаба!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -663,7 +663,7 @@
    }
   },
   "uk_09": {
-   "text": "З як Зебра!",
+   "text": "З, як Зебра!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -677,7 +677,7 @@
    }
   },
   "uk_10": {
-   "text": "И як у слові Киця!",
+   "text": "И, як у слові Киця!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -691,7 +691,7 @@
    }
   },
   "uk_11": {
-   "text": "І як Індик!",
+   "text": "І, як Індик!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -705,7 +705,7 @@
    }
   },
   "uk_12": {
-   "text": "Ї як Їжак!",
+   "text": "Ї, як Їжак!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -719,7 +719,7 @@
    }
   },
   "uk_13": {
-   "text": "Й як Йогурт!",
+   "text": "Й, як Йогурт!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -733,7 +733,7 @@
    }
   },
   "uk_14": {
-   "text": "К як Крокодил!",
+   "text": "К, як Крокодил!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -747,7 +747,7 @@
    }
   },
   "uk_15": {
-   "text": "Л як Лев!",
+   "text": "Л, як Лев!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -761,7 +761,7 @@
    }
   },
   "uk_16": {
-   "text": "М як Мавпа!",
+   "text": "М, як Мавпа!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -775,7 +775,7 @@
    }
   },
   "uk_17": {
-   "text": "Н як Ніс!",
+   "text": "Н, як Ніс!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -789,7 +789,7 @@
    }
   },
   "uk_18": {
-   "text": "О як Олівець!",
+   "text": "О, як Олівець!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -803,7 +803,7 @@
    }
   },
   "uk_19": {
-   "text": "П як Папуга!",
+   "text": "П, як Папуга!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -817,7 +817,7 @@
    }
   },
   "uk_20": {
-   "text": "Р як Ракета!",
+   "text": "Р, як Ракета!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -831,7 +831,7 @@
    }
   },
   "uk_21": {
-   "text": "С як Сонце!",
+   "text": "С, як Сонце!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -845,7 +845,7 @@
    }
   },
   "uk_22": {
-   "text": "Т як Тигр!",
+   "text": "Т, як Тигр!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -859,7 +859,7 @@
    }
   },
   "uk_23": {
-   "text": "У як Усмішка!",
+   "text": "У, як Усмішка!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -873,7 +873,7 @@
    }
   },
   "uk_24": {
-   "text": "Ф як Футбол!",
+   "text": "Ф, як Футбол!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -887,7 +887,7 @@
    }
   },
   "uk_25": {
-   "text": "Х як Хмара!",
+   "text": "Х, як Хмара!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -901,7 +901,7 @@
    }
   },
   "uk_26": {
-   "text": "Ц як Цибуля!",
+   "text": "Ц, як Цибуля!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -915,7 +915,7 @@
    }
   },
   "uk_27": {
-   "text": "Ч як Чашка!",
+   "text": "Ч, як Чашка!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -929,7 +929,7 @@
    }
   },
   "uk_28": {
-   "text": "Ш як Шапка!",
+   "text": "Ш, як Шапка!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -943,7 +943,7 @@
    }
   },
   "uk_29": {
-   "text": "Щ як Щука!",
+   "text": "Щ, як Щука!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -957,7 +957,7 @@
    }
   },
   "uk_30": {
-   "text": "Ю як Юла!",
+   "text": "Ю, як Юла!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"
@@ -971,7 +971,7 @@
    }
   },
   "uk_31": {
-   "text": "Я як Яблуко!",
+   "text": "Я, як Яблуко!",
    "game": "ABC · Українська · Буква",
    "settings": {
     "lang": "uk"

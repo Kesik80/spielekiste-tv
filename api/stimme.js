@@ -93,11 +93,11 @@ async function tts(text, s) {
   var st = num(s.stability, .5, 0, 1);
   if (v3) st = st < .25 ? 0 : st > .75 ? 1 : .5; // v3: nur 0 / 0.5 / 1
   var vs = { stability: st, similarity_boost: num(s.similarity_boost, .75, 0, 1) };
-  if (!v4) { vs.style = num(s.style, 0, 0, 1); vs.use_speaker_boost = s.use_speaker_boost !== false; var sp = num(s.speed, 1, .7, 1.2); if (sp !== 1) vs.speed = sp; }
+  if (!v4) { vs.style = num(s.style, 0, 0, 1); vs.use_speaker_boost = s.use_speaker_boost !== false && String(s.use_speaker_boost) !== 'false'; var sp = num(s.speed, 1, .7, 1.2); if (sp !== 1) vs.speed = sp; }
   // Kurze Wörter ("elf") liest das Modell sonst englisch: ein deutsches Vorwort wird mitgesprochen und danach aus dem MP3 geschnitten (wie in YEVA)
   var led = String(s.lead || '').replace(/[^\p{L}\p{M} -]/gu, '').trim().slice(0, 30);
   var plain = String(text).replace(/[^\p{L}\p{M}]+/gu, ' ').trim();
-  var useLead = !!led && plain.split(' ').length <= 2;
+  var useLead = !!led && (plain.split(' ').length <= 2 || String(s.lead_all) === '1' || s.lead_all === true);
   if (useLead) led = led.charAt(0).toUpperCase() + led.slice(1);
   var head = String(text);
   var body = { text: useLead ? led + ' ' + head : head, model_id: model, voice_settings: vs };
