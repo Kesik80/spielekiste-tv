@@ -501,8 +501,14 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_20": {
-   "text": "U, wie Uhr!",
-   "game": "ABC · Deutsch · Buchstabe"
+   "text": "Уу, wie Uhr!",
+   "game": "ABC · Deutsch · Buchstabe",
+   "settings": {
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "stability": 0.9,
+    "similarity_boost": 0.8,
+    "style": 0.85
+   }
   },
   "deF_20": {
    "text": "Wo ist das U?",
