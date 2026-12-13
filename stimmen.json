@@ -279,6 +279,30 @@
   "stufe": {
    "text": "Wow! Jetzt wird es ein bisschen schwerer!",
    "game": "Zahlenbauer · Hilfe"
+  },
+  "und": {
+   "text": "und",
+   "game": "Zahlenbauer · Hase"
+  },
+  "sind": {
+   "text": "sind",
+   "game": "Zahlenbauer · Hase"
+  },
+  "wiel": {
+   "text": "Wie viele Würfel siehst du?",
+   "game": "Zahlenbauer · Hase"
+  },
+  "nochmal": {
+   "text": "Zähl noch einmal!",
+   "game": "Zahlenbauer · Hase"
+  },
+  "zus": {
+   "text": "Wie viele sind das zusammen?",
+   "game": "Zahlenbauer · Hase"
+  },
+  "hase_intro": {
+   "text": "Der Hase möchte die Karotte holen. Baue ihm eine Treppe aus Würfeln!",
+   "game": "Zahlenbauer · Hase"
   }
  }
 }
