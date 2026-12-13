@@ -2,12 +2,13 @@
  "v": 1,
  "settings": {
   "voice_id": "21m00Tcm4TlvDq8ikWAM",
-  "model_id": "eleven_multilingual_v2",
+  "model_id": "eleven_flash_v2_5",
   "stability": 0.5,
   "similarity_boost": 0.75,
   "style": 0.3,
   "speed": 0.9,
-  "use_speaker_boost": true
+  "use_speaker_boost": true,
+  "lead": "sieben"
  },
  "phrases": {
   "z1": {

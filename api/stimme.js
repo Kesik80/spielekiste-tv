@@ -21,6 +21,69 @@ async function withKeys(fn) {
   return { ok: false, status: last.status, body: last.body };
 }
 
+function mp3Frames(buf) {
+  const BR1 = [0,32,40,48,56,64,80,96,112,128,160,192,224,256,320,0];   // MPEG1 Layer III
+  const BR2 = [0,8,16,24,32,40,48,56,64,80,96,112,128,144,160,0];       // MPEG2 / 2.5
+  const SR = { 3: [44100,48000,32000], 2: [22050,24000,16000], 0: [11025,12000,8000] };
+  const out = [];
+  let i = 0;
+  if (buf.length > 10 && buf[0] === 0x49 && buf[1] === 0x44 && buf[2] === 0x33) {   // ID3v2
+    i = 10 + (((buf[6] & 0x7f) << 21) | ((buf[7] & 0x7f) << 14) | ((buf[8] & 0x7f) << 7) | (buf[9] & 0x7f));
+  }
+  while (i + 4 <= buf.length) {
+    if (buf[i] !== 0xFF || (buf[i + 1] & 0xE0) !== 0xE0) { i++; continue; }
+    const ver = (buf[i + 1] >> 3) & 3;      // 3 = MPEG1, 2 = MPEG2, 0 = MPEG2.5
+    const layer = (buf[i + 1] >> 1) & 3;    // 1 = Layer III
+    const brIdx = (buf[i + 2] >> 4) & 0xF;
+    const srIdx = (buf[i + 2] >> 2) & 3;
+    const pad = (buf[i + 2] >> 1) & 1;
+    const sr = (SR[ver] || [])[srIdx];
+    const br = (ver === 3 ? BR1[brIdx] : BR2[brIdx]) * 1000;
+    if (layer !== 1 || ver === 1 || !sr || !br) { i++; continue; }
+    const spf = ver === 3 ? 1152 : 576;
+    const len = Math.floor(spf / 8 * br / sr) + pad;
+    if (len < 24 || i + len > buf.length) { i++; continue; }
+    // служебный кадр Xing/Info хранит длительность всего файла —
+    // после обрезки она врала бы, поэтому такой кадр пропускаем
+    const tag = buf.slice(i + 4, i + len).indexOf('Xing') >= 0 ||
+                buf.slice(i + 4, i + len).indexOf('Info') >= 0;
+    if (!(tag && out.length === 0)) out.push({ start: i, len: len, dur: spf / sr });
+    i += len;
+  }
+  return out;
+}
+
+// Вырезать кусок по времени: от fromSec до cutSec, плюс тишина в конце.
+// fromSec отрезает начало («Sieben» перед «plus»), cutSec — хвост («zwei»).
+function mp3Cut(buf, cutSec, padSec, fromSec) {
+  const fr = mp3Frames(buf);
+  if (!fr.length) return buf;
+  const from = Math.max(0, fromSec || 0);
+  const to = cutSec > 0 ? cutSec : Infinity;
+
+  let t = 0, first = -1, upto = fr[fr.length - 1].start + fr[fr.length - 1].len;
+  for (let n = 0; n < fr.length; n++) {
+    const end = t + fr[n].dur;
+    if (first < 0 && end > from) first = n;        // кадр, где начинается нужное
+    if (end >= to) { upto = fr[n].start + fr[n].len; break; }
+    t = end;
+  }
+  if (first < 0) first = 0;
+  const startAt = fr[first].start;
+  if (upto <= startAt) return buf;
+
+  // кадр тишины: тот же заголовок, тело в нулях
+  const hush = Buffer.concat([buf.slice(fr[0].start, fr[0].start + 4), Buffer.alloc(fr[0].len - 4)]);
+  const parts = [];
+  // после обрезки начала декодеру нужен разгон: первые кадры опираются
+  // на предыдущие, и без запаса в начале слышен щелчок
+  if (first > 0) { parts.push(hush, hush); }
+  parts.push(buf.slice(startAt, upto));
+  const need = Math.max(0, Math.round((padSec || 0) / fr[0].dur));
+  for (let n = 0; n < Math.min(need, 20); n++) parts.push(hush);
+  return Buffer.concat(parts);
+}
+
 var LANG_MODELS = ['eleven_v3', 'eleven_flash_v2_5', 'eleven_turbo_v2_5'];
 var PREMADE = [['CwhRBWXzGAHq8TQ4Fs17','Roger'],['FGY2WhTYpPnrIDTdsKH5','Laura'],['TX3LPaxmHKxFdv7VOQHJ','Liam'],['XrExE9yKIg1WjnnlVkGX','Matilda'],['bIHbv24MWmeRgasZH58o','Will'],['cgSgspJ2msm6clMCkdW9','Jessica'],['cjVigY5qzO86Huf0OWal','Eric'],['nPczCjzI2devNBz1zQrb','Brian'],['onwK4e9ZLuTAKqWW03F9','Daniel'],['pFZP5JQG7iQjIQuC4Bku','Lily'],['pqHfZKP75CvOlQylNhV4','Bill'],['21m00Tcm4TlvDq8ikWAM','Rachel']];
 
@@ -31,14 +94,35 @@ async function tts(text, s) {
   if (v3) st = st < .25 ? 0 : st > .75 ? 1 : .5; // v3: nur 0 / 0.5 / 1
   var vs = { stability: st, similarity_boost: num(s.similarity_boost, .75, 0, 1) };
   if (!v4) { vs.style = num(s.style, 0, 0, 1); vs.use_speaker_boost = s.use_speaker_boost !== false; var sp = num(s.speed, 1, .7, 1.2); if (sp !== 1) vs.speed = sp; }
-  var body = { text: text, model_id: model, voice_settings: vs };
+  // Kurze Wörter ("elf") liest das Modell sonst englisch: ein deutsches Vorwort wird mitgesprochen und danach aus dem MP3 geschnitten (wie in YEVA)
+  var led = String(s.lead || '').replace(/[^\p{L}\p{M} -]/gu, '').trim().slice(0, 30);
+  var plain = String(text).replace(/[^\p{L}\p{M}]+/gu, ' ').trim();
+  var useLead = !!led && plain.split(' ').length <= 2;
+  if (useLead) led = led.charAt(0).toUpperCase() + led.slice(1);
+  var head = String(text);
+  var body = { text: useLead ? led + ' ' + head : head, model_id: model, voice_settings: vs };
   if (LANG_MODELS.indexOf(model) >= 0) body.language_code = 'de';
   var voice = String(s.voice_id || '').replace(/[^A-Za-z0-9]/g, '');
   if (!voice) return { ok: false, status: 400, body: 'voice_id fehlt' };
   return withKeys(async function (key) {
-    var r = await fetch(API + '/text-to-speech/' + voice + '?output_format=mp3_44100_64', { method: 'POST', headers: { 'xi-api-key': key, 'Content-Type': 'application/json', Accept: 'audio/mpeg' }, body: JSON.stringify(body) });
+    var r = await fetch(API + '/text-to-speech/' + voice + (useLead ? '/with-timestamps' : '') + '?output_format=mp3_44100_128', { method: 'POST', headers: { 'xi-api-key': key, 'Content-Type': 'application/json', Accept: useLead ? 'application/json' : 'audio/mpeg' }, body: JSON.stringify(body) });
     if (!r.ok) return { ok: false, status: r.status, body: (await r.text()).slice(0, 300) };
-    return { ok: true, buf: Buffer.from(await r.arrayBuffer()) };
+    if (!useLead) return { ok: true, buf: Buffer.from(await r.arrayBuffer()) };
+    var j = await r.json();
+    var raw = Buffer.from(j.audio_base_64 || j.audio_base64 || '', 'base64');
+    var al = j.alignment || j.normalized_alignment || {};
+    var chars = al.characters || [], starts = al.character_start_times_seconds || [], ends = al.character_end_times_seconds || [];
+    var from = 0;
+    if (chars.length && starts.length === chars.length && ends.length === chars.length) {
+      var spoken = chars.join(''), li = spoken.indexOf(led), wi = li >= 0 ? spoken.indexOf(head, li + led.length) : -1;
+      if (wi >= 1) {
+        var ws = starts[wi], le = wi >= 2 ? ends[wi - 2] : 0;
+        from = Math.max(le + 0.01, ws - 0.12);
+        if (!(from < ws)) from = Math.max(0, ws - 0.02);
+        if (from < 0.02) from = 0;
+      }
+    }
+    return { ok: true, buf: from > 0 ? mp3Cut(raw, 0, 0.3, from) : raw };
   });
 }
 
