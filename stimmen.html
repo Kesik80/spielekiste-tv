@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Мастерская голосов</title>
+<link rel="manifest" href="/stimmen.webmanifest"><meta name="theme-color" content="#12172b"><link rel="icon" href="stimmen-192.png"><link rel="apple-touch-icon" href="stimmen-192.png"><meta name="mobile-web-app-capable" content="yes">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#12172b;color:#e8ecff;font:16px/1.4 sans-serif;padding:12px 12px 80px}
 h1{font-size:22px;margin:4px 0 10px}h2{font-size:17px;margin:18px 0 8px;color:#9fb0ff}
@@ -10,7 +11,7 @@ input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px soli
 input[type=range]{padding:0}
 button{padding:10px 14px;border:0;border-radius:10px;background:#5c6bc0;color:#fff;font:inherit;font-weight:bold;margin:4px 4px 0 0}
 button.g{background:#2e7d32}button.o{background:#ef6c00}button.s{background:#37406e}
-#voice{display:flex;flex-wrap:wrap;gap:6px}#voice button{margin:0;padding:6px 10px;font-size:14px;background:#2b3466;font-weight:normal}#voice button.on{background:#ef6c00;font-weight:bold}
+#voice{display:flex;flex-wrap:wrap;gap:6px}#voice{margin-top:6px}#voice button{margin:0;padding:3px 8px;font-size:12px;background:#2b3466;font-weight:normal}#voice button.on{background:#ef6c00;font-weight:bold}
 .row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>button{flex:0 0 auto}
 .ph{border-top:1px solid #2c3560;padding:8px 0}.ph .id{font-size:12px;color:#7f8fd0}
 .ph .row textarea{min-height:44px;resize:vertical}
@@ -19,6 +20,7 @@ button.g{background:#2e7d32}button.o{background:#ef6c00}button.s{background:#374
 .v{float:right;color:#fff}
 </style></head><body>
 <h1>🎙 Мастерская голосов</h1>
+<div id="inst" class="card" style="display:none"><div id="instT" style="margin-bottom:6px"></div><button class="g" id="bInst">Установить на телефон</button> <button class="s" id="bInstX">Скрыть</button></div>
 
 <div class="card">
 <label>PIN (переменная STIMME_PIN в Vercel)</label>
@@ -29,7 +31,7 @@ button.g{background:#2e7d32}button.o{background:#ef6c00}button.s{background:#374
 
 <div class="card">
 <h2 style="margin-top:0">Голос и настройки</h2>
-<label>Голос (стандартные)</label><div id="voice"></div><input id="voiceId" type="hidden">
+<label>Голос (стандартные)</label><button class="s" id="vcur" style="width:100%;text-align:left;margin:0">Rachel ▾</button><div id="voice" style="display:none"></div><input id="voiceId" type="hidden">
 <label>Модель</label>
 <select id="model"><option value="eleven_flash_v2_5">Flash v2.5 — дёшево, немецкий жёстко</option><option value="eleven_multilingual_v2">Multilingual v2 — ровная</option><option value="eleven_turbo_v2_5">Turbo v2.5 — живее</option><option value="eleven_v3">v3 — эмоции (ровность 0/0.5/1)</option><option value="eleven_v4">v4 — новая (только ровность и похожесть)</option><option value="eleven_v4_turbo">v4 Turbo — быстрая</option></select>
 <label>Stability <span class="v" id="vs"></span></label><input type="range" id="stability" min="0" max="1" step="0.05">
@@ -59,8 +61,9 @@ function apply(s){s=Object.assign({},DEF,s||{});$('voiceId').value=s.voice_id;$(
 function labels(){$('vs').textContent=$('stability').value;$('vsi').textContent=$('similarity_boost').value;$('vst').textContent=$('style').value;$('vsp').textContent=$('speed').value}
 ['stability','similarity_boost','style','speed'].forEach(function(i){$(i).oninput=function(){labels();save()}});
 $('model').onchange=$('boost').onchange=$('lead').onchange=save;
-function marks(){Array.prototype.forEach.call($('voice').children,function(b){b.className=b.dataset.id===$('voiceId').value?'on':''})}
-$('voice').onclick=function(e){var b=e.target;if(b.dataset.id){$('voiceId').value=b.dataset.id;marks();save()}};
+function marks(){var cur=$('voice').querySelector('.on');$('vcur').textContent=(cur?cur.textContent:($('voiceId').value||'').slice(0,8))+' ▾';Array.prototype.forEach.call($('voice').children,function(b){b.className=b.dataset.id===$('voiceId').value?'on':''})}
+$('voice').onclick=function(e){var b=e.target;if(b.dataset.id){$('voiceId').value=b.dataset.id;marks();save();$('voice').style.display='none'}};
+$('vcur').onclick=function(){var v=$('voice');v.style.display=v.style.display==='none'?'flex':'none'};
 $('pin').onchange=function(){try{localStorage.setItem('st_pin',$('pin').value)}catch(e){}};
 function save(){try{localStorage.setItem('st_set',JSON.stringify(set()))}catch(e){}}
 function qs(s,text){var q='text='+encodeURIComponent(text)+'&pin='+pin();for(var k in s)q+='&'+k+'='+encodeURIComponent(s[k]);return q}
@@ -93,6 +96,15 @@ function build(){
  var x=new XMLHttpRequest();x.open('GET','stimmen.json?'+Date.now());x.onload=function(){try{DB=JSON.parse(x.responseText)}catch(e){return log('stimmen.json ошибка','er')}
   var s=DB.settings;try{s=JSON.parse(localStorage.getItem('st_set'))||s}catch(e){}apply(s);build();log('Фраз: '+Object.keys(DB.phrases).length)};
  x.onerror=function(){log('stimmen.json не загрузился','er')};x.send();if($('pin').value)setTimeout(function(){$('bVo').click()},400)})();
+
+(function(){var ev=null,box=$('inst'),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('/stimmen-sw.js').catch(function(e){log('sw: '+e.message,'er')});
+ if(standalone)return;try{if(localStorage.getItem('st_instx')==='1')return}catch(e){}
+ $('instT').textContent='Ярлык на главный экран: мастерская откроется как приложение.';box.style.display='block';
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e});
+ $('bInst').onclick=function(){if(ev){ev.prompt();ev.userChoice.then(function(){box.style.display='none'})}else{$('instT').textContent='Открой меню браузера ⋮ → «Установить приложение» или «Добавить на главный экран».'}};
+ $('bInstX').onclick=function(){box.style.display='none';try{localStorage.setItem('st_instx','1')}catch(e){}};
+ window.addEventListener('appinstalled',function(){box.style.display='none'})})();
 </script>
 <script src="console.js"></script>
 </body></html>
