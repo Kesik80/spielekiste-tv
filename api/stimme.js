@@ -85,7 +85,7 @@ function mp3Cut(buf, cutSec, padSec, fromSec) {
 }
 
 var LANG_MODELS = ['eleven_v3', 'eleven_flash_v2_5', 'eleven_turbo_v2_5'];
-var PREMADE = [['CwhRBWXzGAHq8TQ4Fs17','Roger'],['FGY2WhTYpPnrIDTdsKH5','Laura'],['TX3LPaxmHKxFdv7VOQHJ','Liam'],['XrExE9yKIg1WjnnlVkGX','Matilda'],['bIHbv24MWmeRgasZH58o','Will'],['cgSgspJ2msm6clMCkdW9','Jessica'],['cjVigY5qzO86Huf0OWal','Eric'],['nPczCjzI2devNBz1zQrb','Brian'],['onwK4e9ZLuTAKqWW03F9','Daniel'],['pFZP5JQG7iQjIQuC4Bku','Lily'],['pqHfZKP75CvOlQylNhV4','Bill'],['21m00Tcm4TlvDq8ikWAM','Rachel']];
+var PREMADE = [['CwhRBWXzGAHq8TQ4Fs17','Roger'],['FGY2WhTYpPnrIDTdsKH5','Laura'],['TX3LPaxmHKxFdv7VOQHJ','Liam'],['XrExE9yKIg1WjnnlVkGX','Matilda'],['bIHbv24MWmeRgasZH58o','Will'],['cgSgspJ2msm6clMCkdW9','Jessica'],['cjVigY5qzO86Huf0OWal','Eric'],['nPczCjzI2devNBz1zQrb','Brian'],['onwK4e9ZLuTAKqWW03F9','Daniel'],['pFZP5JQG7iQjIQuC4Bku','Lily'],['pqHfZKP75CvOlQylNhV4','Bill']];
 
 async function tts(text, s) {
   var model = String(s.model_id || 'eleven_multilingual_v2').replace(/[^a-z0-9_]/g, '');

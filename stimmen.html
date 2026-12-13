@@ -55,7 +55,7 @@ button.g{background:#2e7d32}button.o{background:#ef6c00}button.s{background:#374
 <audio id="au"></audio>
 <script>
 var $=function(i){return document.getElementById(i)},DB=null,au=$('au');
-var DEF={voice_id:"21m00Tcm4TlvDq8ikWAM",model_id:"eleven_flash_v2_5",stability:.5,similarity_boost:.75,style:.3,speed:.9,use_speaker_boost:true,lead:"sieben"};
+var DEF={voice_id:"CwhRBWXzGAHq8TQ4Fs17",model_id:"eleven_flash_v2_5",stability:.5,similarity_boost:.75,style:.3,speed:.9,use_speaker_boost:true,lead:"sieben"};
 function pin(){return encodeURIComponent($('pin').value)}
 function log(m,c){var l=$('log');l.innerHTML+='<div class="'+(c||'')+'">'+String(m).replace(/</g,'&lt;')+'</div>';l.scrollTop=1e9}
 function set(){var o={voice_id:$('voiceId').value.trim()||DEF.voice_id,lead:$('lead').value.trim(),seed:$('seedOn').checked?$('seed').value.trim():'',model_id:$('model').value,stability:+$('stability').value,similarity_boost:+$('similarity_boost').value,style:+$('style').value,speed:+$('speed').value,use_speaker_boost:$('boost').checked};return o}
@@ -83,9 +83,9 @@ $('bCopyP').onclick=function(){var o={};if(DB)for(var k in DB.phrases){var p=DB.
 function cp(t,n){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){log(n+' скопированы','ok')}).catch(function(){prompt('Скопируй:',t)})}
 $('bReset').onclick=function(){apply(DB&&DB.settings);save();log('Сброс к значениям из stimmen.json')};
 $('bWarm').onclick=function(){
- if(!DB)return;var ids=Object.keys(DB.phrases),i=0,bad=0,w=$('warm');w.textContent='';
+ if(!DB)return;var ids=Object.keys(DB.phrases),i=0,bad=0,streak=0,w=$('warm');w.textContent='';
  (function nx(){if(i>=ids.length){w.innerHTML+='\nГотово. Ошибок: '+bad;return}
-  var id=ids[i++];fetch('api/stimme?id='+id+'&v='+Date.now()).then(function(r){if(!r.ok){bad++;return r.text().then(function(t){w.innerHTML+='✗ '+id+' '+r.status+' '+t.slice(0,80).replace(/</g,'&lt;')+'\n'})}return r.blob().then(function(){w.innerHTML+='✓ '+id+'\n'})}).catch(function(e){bad++;w.innerHTML+='✗ '+id+' '+e.message+'\n'}).then(function(){w.scrollTop=1e9;nx()})})()};
+  var id=ids[i++];if(streak>=3){w.innerHTML+='\nОстановлено: 3 ошибки подряд. Смени голос или модель (бесплатный тариф: только стандартные голоса) и запусти снова.';return}fetch('api/stimme?id='+id+'&v='+Date.now()).then(function(r){if(!r.ok){bad++;streak++;return r.text().then(function(t){w.innerHTML+='✗ '+id+' '+r.status+' '+t.slice(0,80).replace(/</g,'&lt;')+'\n'})}streak=0;return r.blob().then(function(){w.innerHTML+='✓ '+id+'\n'})}).catch(function(e){bad++;streak++;w.innerHTML+='✗ '+id+' '+e.message+'\n'}).then(function(){w.scrollTop=1e9;nx()})})()};
 function build(){
  var by={},ids=Object.keys(DB.phrases),h='';
  ids.forEach(function(id){var g=DB.phrases[id].game||'Прочее';(by[g]=by[g]||[]).push(id)});
