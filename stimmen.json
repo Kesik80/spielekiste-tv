@@ -303,6 +303,738 @@
   "hase_intro": {
    "text": "Der Hase möchte die Karotte holen. Baue ihm eine Treppe aus Würfeln!",
    "game": "Zahlenbauer · Hase"
+  },
+  "de_00": {
+   "text": "A wie Apfel!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_00": {
+   "text": "Wo ist das A?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_01": {
+   "text": "B wie Banane!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_01": {
+   "text": "Wo ist das B?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_02": {
+   "text": "C wie Clown!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_02": {
+   "text": "Wo ist das C?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_03": {
+   "text": "D wie Dino!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_03": {
+   "text": "Wo ist das D?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_04": {
+   "text": "E wie Elefant!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_04": {
+   "text": "Wo ist das E?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_05": {
+   "text": "F wie Fisch!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_05": {
+   "text": "Wo ist das F?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_06": {
+   "text": "G wie Giraffe!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_06": {
+   "text": "Wo ist das G?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_07": {
+   "text": "H wie Hase!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_07": {
+   "text": "Wo ist das H?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_08": {
+   "text": "I wie Igel!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_08": {
+   "text": "Wo ist das I?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_09": {
+   "text": "J wie Jacke!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_09": {
+   "text": "Wo ist das J?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_10": {
+   "text": "K wie Katze!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_10": {
+   "text": "Wo ist das K?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_11": {
+   "text": "L wie Löwe!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_11": {
+   "text": "Wo ist das L?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_12": {
+   "text": "M wie Maus!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_12": {
+   "text": "Wo ist das M?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_13": {
+   "text": "N wie Nase!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_13": {
+   "text": "Wo ist das N?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_14": {
+   "text": "O wie Oma!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_14": {
+   "text": "Wo ist das O?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_15": {
+   "text": "P wie Pilz!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_15": {
+   "text": "Wo ist das P?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_16": {
+   "text": "Q wie Qualle!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_16": {
+   "text": "Wo ist das Q?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_17": {
+   "text": "R wie Rakete!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_17": {
+   "text": "Wo ist das R?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_18": {
+   "text": "S wie Sonne!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_18": {
+   "text": "Wo ist das S?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_19": {
+   "text": "T wie Tiger!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_19": {
+   "text": "Wo ist das T?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_20": {
+   "text": "U wie Uhr!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_20": {
+   "text": "Wo ist das U?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_21": {
+   "text": "V wie Vogel!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_21": {
+   "text": "Wo ist das V?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_22": {
+   "text": "W wie Wal!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_22": {
+   "text": "Wo ist das W?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_23": {
+   "text": "X wie Xylophon!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_23": {
+   "text": "Wo ist das X?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_24": {
+   "text": "Y wie Yoga!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_24": {
+   "text": "Wo ist das Y?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_25": {
+   "text": "Z wie Zebra!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_25": {
+   "text": "Wo ist das Z?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_26": {
+   "text": "Ä wie Ähre!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_26": {
+   "text": "Wo ist das Ä?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_27": {
+   "text": "Ö wie Öl!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_27": {
+   "text": "Wo ist das Ö?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "de_28": {
+   "text": "Ü wie Überraschung!",
+   "game": "ABC · Deutsch · Buchstabe"
+  },
+  "deF_28": {
+   "text": "Wo ist das Ü?",
+   "game": "ABC · Deutsch · Frage"
+  },
+  "uk_00": {
+   "text": "А як Апельсин!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_00": {
+   "text": "Де літера А?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_01": {
+   "text": "Б як Бджола!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_01": {
+   "text": "Де літера Б?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_02": {
+   "text": "В як Ведмідь!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_02": {
+   "text": "Де літера В?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_03": {
+   "text": "Г як Гітара!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_03": {
+   "text": "Де літера Г?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_04": {
+   "text": "Ґ як Ґава!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_04": {
+   "text": "Де літера Ґ?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_05": {
+   "text": "Д як Дім!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_05": {
+   "text": "Де літера Д?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_06": {
+   "text": "Е як Ескімо!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_06": {
+   "text": "Де літера Е?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_07": {
+   "text": "Є як Єнот!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_07": {
+   "text": "Де літера Є?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_08": {
+   "text": "Ж як Жаба!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_08": {
+   "text": "Де літера Ж?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_09": {
+   "text": "З як Зебра!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_09": {
+   "text": "Де літера З?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_10": {
+   "text": "И як у слові Киця!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_10": {
+   "text": "Де літера И?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_11": {
+   "text": "І як Індик!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_11": {
+   "text": "Де літера І?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_12": {
+   "text": "Ї як Їжак!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_12": {
+   "text": "Де літера Ї?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_13": {
+   "text": "Й як Йогурт!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_13": {
+   "text": "Де літера Й?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_14": {
+   "text": "К як Крокодил!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_14": {
+   "text": "Де літера К?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_15": {
+   "text": "Л як Лев!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_15": {
+   "text": "Де літера Л?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_16": {
+   "text": "М як Мавпа!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_16": {
+   "text": "Де літера М?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_17": {
+   "text": "Н як Ніс!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_17": {
+   "text": "Де літера Н?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_18": {
+   "text": "О як Олівець!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_18": {
+   "text": "Де літера О?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_19": {
+   "text": "П як Папуга!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_19": {
+   "text": "Де літера П?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_20": {
+   "text": "Р як Ракета!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_20": {
+   "text": "Де літера Р?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_21": {
+   "text": "С як Сонце!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_21": {
+   "text": "Де літера С?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_22": {
+   "text": "Т як Тигр!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_22": {
+   "text": "Де літера Т?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_23": {
+   "text": "У як Усмішка!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_23": {
+   "text": "Де літера У?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_24": {
+   "text": "Ф як Футбол!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_24": {
+   "text": "Де літера Ф?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_25": {
+   "text": "Х як Хмара!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_25": {
+   "text": "Де літера Х?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_26": {
+   "text": "Ц як Цибуля!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_26": {
+   "text": "Де літера Ц?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_27": {
+   "text": "Ч як Чашка!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_27": {
+   "text": "Де літера Ч?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_28": {
+   "text": "Ш як Шапка!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_28": {
+   "text": "Де літера Ш?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_29": {
+   "text": "Щ як Щука!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_29": {
+   "text": "Де літера Щ?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_30": {
+   "text": "Ю як Юла!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_30": {
+   "text": "Де літера Ю?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_31": {
+   "text": "Я як Яблуко!",
+   "game": "ABC · Українська · Буква",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "ukF_31": {
+   "text": "Де літера Я?",
+   "game": "ABC · Українська · Питання",
+   "settings": {
+    "lang": "uk"
+   }
+  },
+  "uk_lob_1": {
+   "text": "Молодець!",
+   "game": "ABC · Українська · Похвала",
+   "settings": {
+    "lang": "uk",
+    "lead": ""
+   }
+  },
+  "uk_lob_2": {
+   "text": "Чудово!",
+   "game": "ABC · Українська · Похвала",
+   "settings": {
+    "lang": "uk",
+    "lead": ""
+   }
+  },
+  "uk_lob_3": {
+   "text": "Гарна робота!",
+   "game": "ABC · Українська · Похвала",
+   "settings": {
+    "lang": "uk",
+    "lead": ""
+   }
+  },
+  "uk_lob_4": {
+   "text": "Браво!",
+   "game": "ABC · Українська · Похвала",
+   "settings": {
+    "lang": "uk",
+    "lead": ""
+   }
+  },
+  "uk_lob_5": {
+   "text": "Ти вмієш!",
+   "game": "ABC · Українська · Похвала",
+   "settings": {
+    "lang": "uk",
+    "lead": ""
+   }
+  },
+  "uk_nochmal": {
+   "text": "Спробуй ще раз!",
+   "game": "ABC · Українська · Похвала",
+   "settings": {
+    "lang": "uk",
+    "lead": ""
+   }
+  },
+  "de_nochmal": {
+   "text": "Versuch es noch einmal!",
+   "game": "ABC · Deutsch · Lob"
   }
  }
 }

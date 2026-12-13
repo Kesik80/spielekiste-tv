@@ -104,7 +104,7 @@ async function tts(text, s) {
   var sd = parseInt(s.seed, 10);
   if (isFinite(sd) && sd >= 0) body.seed = Math.min(4294967295, sd);
   var langTry = LANG_MODELS.indexOf(model) >= 0 || v4; // v4: language_code wird versucht, bei 400 ohne wiederholt
-  if (langTry) body.language_code = 'de';
+  if (langTry) body.language_code = /^[a-z]{2}$/.test(String(s.lang || '')) ? s.lang : 'de';
   var voice = String(s.voice_id || '').replace(/[^A-Za-z0-9]/g, '');
   if (!voice) return { ok: false, status: 400, body: 'voice_id fehlt' };
   return withKeys(async function (key) {

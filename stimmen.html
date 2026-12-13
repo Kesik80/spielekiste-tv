@@ -78,7 +78,7 @@ function save(){try{localStorage.setItem('st_set',JSON.stringify(set()))}catch(e
 function qs(s,text){var q='text='+encodeURIComponent(text)+'&pin='+pin();for(var k in s)q+='&'+k+'='+encodeURIComponent(s[k]);return q}
 au.onplaying=function(){toast('▶ играет','ok',1500)};au.onended=function(){toast('Готово',null,1000)};au.onwaiting=function(){};
 function play(url){toast('⏳ Загружаю звук…',null,0);au.src=url;var p=au.play();if(p&&p.catch)p.catch(function(e){log('play: '+e.message,'er')})}
-function preview(text){play('api/stimme?'+qs(set(),text)+'&_='+Date.now())}
+function preview(text,over){play('api/stimme?'+qs(Object.assign(set(),over||{}),text)+'&_='+Date.now())}
 au.onerror=function(){fetch(au.src).then(function(r){return r.text()}).then(function(t){log('Ошибка: '+t.slice(0,200),'er')}).catch(function(){})};
 $('bFree').onclick=function(){preview($('free').value)};
 function j(url,cb){fetch(url).then(function(r){return r.text().then(function(t){var d;try{d=JSON.parse(t)}catch(e){d=t}cb(r.ok,d,r.status)})}).catch(function(e){cb(false,e.message,0)})}
@@ -99,7 +99,7 @@ function build(){
   by[g].forEach(function(id){h+='<div class="ph"><div class="id">'+id+'</div><div class="row"><textarea data-id="'+id+'" rows="1"></textarea><button data-p="'+id+'">▶</button><button class="g" data-g="'+id+'">как в игре</button></div></div>'});h+='</div>'});
  $('phr').innerHTML=h;
  ids.forEach(function(id){$('phr').querySelector('textarea[data-id="'+id+'"]').value=DB.phrases[id].text});
- $('phr').onclick=function(e){var b=e.target;if(b.dataset.p){preview($('phr').querySelector('textarea[data-id="'+b.dataset.p+'"]').value)}if(b.dataset.g){play('api/stimme?id='+b.dataset.g+'&v='+Date.now())}};
+ $('phr').onclick=function(e){var b=e.target;if(b.dataset.p){preview($('phr').querySelector('textarea[data-id="'+b.dataset.p+'"]').value,(DB.phrases[b.dataset.p]||{}).settings)}if(b.dataset.g){play('api/stimme?id='+b.dataset.g+'&v='+Date.now())}};
  $('phr').oninput=function(e){var t=e.target;if(t.dataset.id)DB.phrases[t.dataset.id].text=t.value}}
 (function init(){
  try{$('pin').value=localStorage.getItem('st_pin')||''}catch(e){}
