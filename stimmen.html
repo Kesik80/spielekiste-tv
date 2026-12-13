@@ -92,9 +92,9 @@ $('bCopyS').onclick=function(){var t=JSON.stringify(set());cp(t,'Настрой�
 $('bCopyP').onclick=function(){var o={};if(DB)for(var k in DB.phrases){var p=DB.phrases[k];o[k]={text:p.text,game:p.game}}cp(JSON.stringify(o),'Фразы')};
 function cp(t,n){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(n+' скопированы ✓','ok')}).catch(function(){prompt('Скопируй:',t)})}
 $('bReset').onclick=function(){apply(DB&&DB.settings);save();toast('Сброшено к stimmen.json ✓','ok')};
-function ov(id){var p=DB.phrases[id],o=Object.assign({},p.settings||{}),r=$('phr'),l=r.querySelector('[data-l="'+id+'"]').value.trim(),sd=r.querySelector('[data-sd="'+id+'"]').value.trim();
+function ov(id){var p=DB.phrases[id],o=Object.assign({},p.settings||{}),r=$('phr'),l=r.querySelector('[data-l="'+id+'"]').value.trim();
  if(l){o.lead=l;o.lead_all=1}else if(o.lead_all){delete o.lead_all;delete o.lead}
- if(sd)o.seed=sd;return o}
+ return o}
 function saveOne(id,btn){
  if(!Stimme.ready)return toast('Подожди, stimmen.json грузится','er');
  var p=DB.phrases[id],text=$('phr').querySelector('textarea[data-id="'+id+'"]').value.trim();if(!text)return toast('Пустой текст','er');
@@ -111,9 +111,9 @@ function build(){
  var by={},ids=Object.keys(DB.phrases),h='';
  ids.forEach(function(id){var g=DB.phrases[id].game||'Прочее';(by[g]=by[g]||[]).push(id)});
  Object.keys(by).forEach(function(g){h+='<div class="card"><h2 style="margin-top:0">'+g.replace(/</g,'&lt;')+'</h2>';
-  by[g].forEach(function(id){h+='<div class="ph"><div class="id" data-s="'+id+'">'+id+'</div><div class="row"><textarea data-id="'+id+'" rows="1"></textarea><button data-p="'+id+'">▶</button><button class="g" data-g="'+id+'">как в игре</button></div><div class="row" style="margin-top:4px"><input data-l="'+id+'" placeholder="невидимое начало"><input data-sd="'+id+'" placeholder="зерно" inputmode="numeric"><button class="o" data-v="'+id+'">💾 Озвучить эту</button></div></div>'});h+='</div>'});
+  by[g].forEach(function(id){h+='<div class="ph"><div class="id" data-s="'+id+'">'+id+'</div><div class="row"><textarea data-id="'+id+'" rows="1"></textarea><button data-p="'+id+'">▶</button><button class="g" data-g="'+id+'">как в игре</button></div><div class="row" style="margin-top:4px"><input data-l="'+id+'" placeholder="невидимое начало"><button class="o" data-v="'+id+'">💾 Озвучить эту</button></div></div>'});h+='</div>'});
  $('phr').innerHTML=h;
- ids.forEach(function(id){var p=DB.phrases[id],r=$('phr');r.querySelector('textarea[data-id="'+id+'"]').value=p.text;var s=p.settings||{};r.querySelector('[data-l="'+id+'"]').value=s.lead_all?(s.lead||''):'';r.querySelector('[data-sd="'+id+'"]').value=s.seed||''});
+ ids.forEach(function(id){var p=DB.phrases[id],r=$('phr');r.querySelector('textarea[data-id="'+id+'"]').value=p.text;var s=p.settings||{};r.querySelector('[data-l="'+id+'"]').value=s.lead_all?(s.lead||''):''});
  $('phr').onclick=function(e){var b=e.target;if(b.dataset.p){preview($('phr').querySelector('textarea[data-id="'+b.dataset.p+'"]').value,ov(b.dataset.p))}if(b.dataset.g){play('api/stimme?id='+b.dataset.g+'&v='+Date.now())}if(b.dataset.v)saveOne(b.dataset.v,b)};
  $('phr').oninput=function(e){var t=e.target;if(t.dataset.id)DB.phrases[t.dataset.id].text=t.value}}
 (function init(){
