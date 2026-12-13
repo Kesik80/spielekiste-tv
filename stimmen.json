@@ -400,7 +400,13 @@
   },
   "de_08": {
    "text": "I, wie Igel!",
-   "game": "ABC · Deutsch · Buchstabe"
+   "game": "ABC · Deutsch · Buchstabe",
+   "settings": {
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "stability": 0.9,
+    "similarity_boost": 0.8,
+    "style": 0.85
+   }
   },
   "deF_08": {
    "text": "Wo ist das I?",
