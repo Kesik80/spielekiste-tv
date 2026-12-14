@@ -1,7 +1,8 @@
 // Spielekiste · Stimmen ins Repo schreiben (ein Commit für alle Dateien -> nur ein Vercel-Deploy)
 // POST ?act=index&pin=      -> { idx }   aktueller stimmen/index.json aus dem Repo
 // POST ?act=blob&pin=       -> { sha }   body { b64 }
-// POST ?act=commit&pin=     -> { commit } body { files:[{path,sha}], idxPatch:{id:hash}, message }
+// POST ?act=meta&pin=       -> { meta }  stimmen/meta.json (womit jede Stimme erzeugt wurde)
+// POST ?act=commit&pin=     -> { commit } body { files:[{path,sha}], idxPatch:{id:hash}, phrasePatch, metaPatch:{id:{voice,model,...}}, message }
 // Env: GITHUB_TOKEN (Contents: Read & Write), STIMME_PIN, optional GITHUB_REPO (Standard Kesik80/spielekiste-tv), GITHUB_BRANCH (main)
 function out(res, code, obj) { res.statusCode = code; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(obj)); }
 module.exports = async function (req, res) {
@@ -21,7 +22,9 @@ module.exports = async function (req, res) {
     };
     var body = req.body; if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } } body = body || {};
     var readIdx = async function () { try { var f = await gh('/contents/stimmen/index.json?ref=' + encodeURIComponent(branch)); return JSON.parse(Buffer.from(f.content, 'base64').toString('utf8')); } catch (e) { if (e.status === 404) return {}; throw e; } };
+    var readMeta = async function () { try { var f = await gh('/contents/stimmen/meta.json?ref=' + encodeURIComponent(branch)); return JSON.parse(Buffer.from(f.content, 'base64').toString('utf8')); } catch (e) { if (e.status === 404) return {}; throw e; } };
     if (q.act === 'index') return out(res, 200, { idx: await readIdx() });
+    if (q.act === 'meta') return out(res, 200, { meta: await readMeta() });
     if (q.act === 'blob') {
       if (!body.b64 || String(body.b64).length > 3000000) return out(res, 400, { error: 'b64 fehlt oder zu gross' });
       var b = await gh('/git/blobs', 'POST', { content: body.b64, encoding: 'base64' });
@@ -33,6 +36,22 @@ module.exports = async function (req, res) {
       var idx = await readIdx(), patch = body.idxPatch || {}, k;
       for (k in patch) if (/^[A-Za-z0-9_]+$/.test(k)) idx[k] = String(patch[k]).slice(0, 20);
       var extra = [];
+      var mp = body.metaPatch || {}, mpk = Object.keys(mp);
+      if (mpk.length) {
+        var meta = await readMeta();
+        mpk.forEach(function (id) {
+          if (!/^[A-Za-z0-9_]+$/.test(id) || !mp[id] || typeof mp[id] !== 'object') return;
+          var m = {}, src = mp[id];
+          ['text', 'voice', 'voice_id', 'model_id', 'lead', 'lang', 'at'].forEach(function (k) { if (typeof src[k] === 'string') m[k] = src[k].slice(0, k === 'text' ? 300 : 100); });
+          ['stability', 'similarity_boost', 'style', 'speed'].forEach(function (k) { if (typeof src[k] === 'number' && isFinite(src[k])) m[k] = src[k]; });
+          if (typeof src.use_speaker_boost === 'boolean') m.use_speaker_boost = src.use_speaker_boost;
+          if (typeof src.lead_all === 'boolean') m.lead_all = src.lead_all;
+          if (src.seed !== undefined && src.seed !== null && src.seed !== '') m.seed = String(src.seed).slice(0, 20);
+          meta[id] = m;
+        });
+        var mb = await gh('/git/blobs', 'POST', { content: Buffer.from(JSON.stringify(meta)).toString('base64'), encoding: 'base64' });
+        extra.push({ path: 'stimmen/meta.json', mode: '100644', type: 'blob', sha: mb.sha });
+      }
       var pp = body.phrasePatch || {}, ppk = Object.keys(pp);
       if (ppk.length) {
         var sf = await gh('/contents/stimmen.json?ref=' + encodeURIComponent(branch)), sj = JSON.parse(Buffer.from(sf.content, 'base64').toString('utf8'));
