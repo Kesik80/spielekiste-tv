@@ -32,7 +32,7 @@ module.exports = async function (req, res) {
     }
     if (q.act === 'commit') {
       var files = (body.files || []).filter(function (f) { return /^stimmen\/[A-Za-z0-9_]+\.mp3$/.test(f.path) && /^[0-9a-f]{40}$/.test(f.sha); });
-      if (!files.length) return out(res, 400, { error: 'keine Dateien' });
+      if (!files.length && !Object.keys(body.phrasePatch || {}).length) return out(res, 400, { error: 'keine Dateien' });
       var idx = await readIdx(), patch = body.idxPatch || {}, k;
       for (k in patch) if (/^[A-Za-z0-9_]+$/.test(k)) idx[k] = String(patch[k]).slice(0, 20);
       var extra = [];
