@@ -14,7 +14,7 @@ button.g{background:#2e7d32}button.o{background:#ef6c00}button.s{background:#374
 #voice{display:flex;flex-wrap:wrap;gap:6px}
 .row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>button{flex:0 0 auto}
 .ph{border-top:1px solid #2c3560;padding:8px 0}.ph .id{font-size:12px;color:#7f8fd0}
-.ph .mt{font-size:12px;color:#9fb0ff;margin-top:6px;line-height:1.5}.ph .ib.o:not(.rdy){opacity:.4}.ph .ib.dr{box-shadow:0 0 0 2px #6ee07a inset}.ph .mb{padding:4px 10px;font-size:12px;margin:4px 0 0}.ph .row textarea{min-height:44px;resize:vertical}.ph .ib{width:36px;min-width:36px;height:40px;padding:0;font-size:17px;line-height:1;margin:0 0 0 -2px;border-radius:9px}.ph .row{align-items:flex-start}
+.ph .mt span{white-space:pre-line}.ph .mt{font-size:12px;color:#9fb0ff;margin-top:6px;line-height:1.5}.ph .ib.o:not(.rdy){opacity:.4}.ph .ib.dr{box-shadow:0 0 0 2px #6ee07a inset}.ph .mb{padding:4px 10px;font-size:12px;margin:4px 0 0}.ph .row textarea{min-height:44px;resize:vertical}.ph .ib{width:36px;min-width:36px;height:40px;padding:0;font-size:17px;line-height:1;margin:0 0 0 -2px;border-radius:9px}.ph .row{align-items:flex-start}
 .log{font:12px/1.4 monospace;white-space:pre-wrap;color:#b9c4ff;max-height:200px;overflow:auto}
 .ok{color:#6ee07a}.er{color:#ff7b7b}
 .v{float:right;color:#fff}
@@ -95,33 +95,33 @@ $('bReset').onclick=function(){apply(DB&&DB.settings);save();toast('Сброше
 function ov(id){var p=DB.phrases[id],o=Object.assign({},p.settings||{}),r=$('phr'),l=r.querySelector('[data-l="'+id+'"]').value.trim();
  if(l){o.lead=l;o.lead_all=1}else if(o.lead_all){delete o.lead_all;delete o.lead}
  return o}
-var META={};
+var META={},LM={};
 function metaOf(id,eff,text){var vn=vnames()[eff.voice_id]||'',m={text:text,voice:vn,voice_id:eff.voice_id,model_id:eff.model_id,stability:+eff.stability,similarity_boost:+eff.similarity_boost,style:+eff.style,speed:+eff.speed,use_speaker_boost:eff.use_speaker_boost===true||eff.use_speaker_boost==='true'||eff.use_speaker_boost===1,at:new Date().toISOString()};
  if(eff.seed!==undefined&&eff.seed!==null&&eff.seed!=='')m.seed=String(eff.seed);if(eff.lead)m.lead=eff.lead;if(eff.lead_all)m.lead_all=true;if(eff.lang)m.lang=eff.lang;return m}
 function effOf(id){return Object.assign({},Stimme.data.settings,Stimme.data.phrases[id].settings)}
 function metaLine(m){if(!m)return'Нет данных: озвучена до появления этой записи. Нажми ↻, послушай, затем ⬆ — данные запишутся.';var d=m.at?new Date(m.at):null,ds=d&&!isNaN(d)?pad2(d.getDate())+'.'+pad2(d.getMonth()+1)+'.'+String(d.getFullYear()).slice(2)+' '+pad2(d.getHours())+':'+pad2(d.getMinutes()):'';
  return (m.voice||m.voice_id)+' · '+m.model_id+' · стаб '+m.stability+' · сходство '+m.similarity_boost+' · стиль '+m.style+' · скорость '+m.speed+' · boost '+(m.use_speaker_boost?'да':'нет')+' · зерно '+(m.seed||'нет')+(m.lead?' · начало «'+m.lead+'»'+(m.lead_all?' (для всех)':' (коротким)'):'')+(m.lang?' · язык '+m.lang:'')+(ds?' · '+ds:'')}
 function pad2(n){return n<10?'0'+n:''+n}
-function showMeta(id){var el=document.querySelector('[data-m="'+id+'"]');if(el)el.textContent=metaLine(META[id])}
-function loadMeta(){post('meta').then(function(d){META=d.meta||{}}).catch(function(){return fetch('stimmen/meta.json?t='+Date.now()).then(function(r){return r.ok?r.json():{}}).then(function(o){META=o}).catch(function(){})}).then(function(){Object.keys(Stimme.data.phrases).forEach(showMeta)})}
+function showMeta(id){var el=document.querySelector('[data-m="'+id+'"]');if(!el)return;var d=DR[id],t=metaLine(META[id]);if(d&&d.on)t='Дубль (ещё не в репозитории):\n'+metaLine(d.meta)+'\n\nВ репозитории сейчас:\n'+t;el.textContent=t}
+function loadMeta(){post('meta').then(function(d){META=d.meta||{}}).catch(function(){return fetch('stimmen/meta.json?t='+Date.now()).then(function(r){return r.ok?r.json():{}}).then(function(o){META=o}).catch(function(){})}).then(function(){for(var k in LM)if(!META[k]||(META[k].at||'')<(LM[k].at||''))META[k]=LM[k];Object.keys(Stimme.data.phrases).forEach(showMeta)})}
 var DR={};
 function sig(id){var t=$('phr').querySelector('textarea[data-id="'+id+'"]').value.trim();return JSON.stringify([t,Object.assign({},set(),ov(id))])}
-function mark(id,on){var b=$('phr').querySelector('[data-v="'+id+'"]'),r=$('phr').querySelector('[data-p="'+id+'"]');if(b)b.classList[on?'add':'remove']('rdy');if(r)r.classList[on?'add':'remove']('dr')}
+function mark(id,on){if(DR[id])DR[id].on=on;showMeta(id);var b=$('phr').querySelector('[data-v="'+id+'"]'),r=$('phr').querySelector('[data-p="'+id+'"]');if(b)b.classList[on?'add':'remove']('rdy');if(r)r.classList[on?'add':'remove']('dr')}
 function draft(id,btn){var text=$('phr').querySelector('textarea[data-id="'+id+'"]').value.trim();if(!text)return toast('Пустой текст','er');var sg=sig(id),eff=Object.assign({},set(),ov(id));busy(btn,1);toast('⏳ Озвучиваю '+id+'…',null,0);
- fetch('api/stimme?'+qs(eff,text)+'&_='+Date.now()).then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error('ElevenLabs '+r.status+' '+t.slice(0,120))});return r.arrayBuffer()}).then(function(buf){busy(btn,0);if(DR[id]&&DR[id].url)URL.revokeObjectURL(DR[id].url);var u=URL.createObjectURL(new Blob([buf],{type:'audio/mpeg'}));DR[id]={sig:sg,buf:buf,url:u};mark(id,true);toast('Дубль готов ▶ — если нравится, жми ⬆','ok',5000);au.src=u;var p=au.play();if(p&&p.catch)p.catch(function(){})}).catch(function(e){busy(btn,0);toast(e.message,'er',9000)})}
+ fetch('api/stimme?'+qs(eff,text)+'&_='+Date.now()).then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error('ElevenLabs '+r.status+' '+t.slice(0,120))});return r.arrayBuffer()}).then(function(buf){busy(btn,0);if(DR[id]&&DR[id].url)URL.revokeObjectURL(DR[id].url);var u=URL.createObjectURL(new Blob([buf],{type:'audio/mpeg'}));DR[id]={sig:sg,buf:buf,url:u,meta:metaOf(id,eff,text)};mark(id,true);var lw=$('phr').querySelector('[data-lw="'+id+'"]');if(lw)lw.style.display='block';toast('Дубль готов ▶ — если нравится, жми ⬆','ok',5000);au.src=u;var p=au.play();if(p&&p.catch)p.catch(function(){})}).catch(function(e){busy(btn,0);toast(e.message,'er',9000)})}
 function saveOne(id,btn){
  if(!Stimme.ready)return toast('Подожди, stimmen.json грузится','er');
  var p=DB.phrases[id],text=$('phr').querySelector('textarea[data-id="'+id+'"]').value.trim();if(!text)return toast('Пустой текст','er');
  var o=ov(id),eff=Object.assign({},set(),o),base=Stimme.data.settings,stored=Object.assign({},o);
  ['voice_id','model_id','stability','similarity_boost','style','speed','use_speaker_boost','lead','seed'].forEach(function(k){if(!(k in stored)&&String(eff[k]===undefined?'':eff[k])!==String(base[k]===undefined?'':base[k]))stored[k]=eff[k]});
- var mm=metaOf(id,eff,text),mpatch,dr=DR[id];if(!dr||dr.sig!==sig(id))return toast(dr?'Текст или настройки изменились — нажми ↻ ещё раз и послушай':'Сначала ↻ — послушай, потом ⬆','er',6000);
+ var dr=DR[id],mm=dr&&dr.meta,mpatch;if(!dr||dr.sig!==sig(id))return toast(dr?'Текст или настройки изменились — нажми ↻ ещё раз и послушай':'Сначала ↻ — послушай, потом ⬆','er',6000);
  busy(btn,1);toast('⏳ Отправляю '+id+'…',null,0);
  Promise.resolve(dr.buf).then(function(buf){
   toast('⏳ Загружаю в репозиторий…',null,0);
   return post('blob',{b64:b64(new Uint8Array(buf))})}).then(function(bl){
   var old=Stimme.data.phrases[id];Stimme.data.phrases[id]={text:text,game:p.game,settings:stored};var key=Stimme.key(id),patch={};patch[id]=key;var pp={};pp[id]={text:text,settings:stored};mpatch={};mpatch[id]=mm;
   return post('commit',{files:[{path:'stimmen/'+id+'.mp3',sha:bl.sha}],idxPatch:patch,phrasePatch:pp,metaPatch:mpatch,message:'Озвучка: '+id+' переозвучена'}).catch(function(e){Stimme.data.phrases[id]=old;throw e})}).then(function(d){
-  p.text=text;p.settings=stored;META[id]=mm;delete DR[id];mark(id,false);showMeta(id);busy(btn,0);toast('✓ '+id+' сохранена, коммит '+d.commit.slice(0,7),'ok',6000);setTimeout(function(){check(true)},1500)}).catch(function(e){busy(btn,0);toast(e.message,'er',9000)})}
+  p.text=text;p.settings=stored;META[id]=LM[id]=mm;delete DR[id];mark(id,false);busy(btn,0);toast('✓ '+id+' сохранена, коммит '+d.commit.slice(0,7),'ok',6000);setTimeout(function(){check(true)},1500)}).catch(function(e){busy(btn,0);toast(e.message,'er',9000)})}
 function build(){
  var by={},ids=Object.keys(DB.phrases),h='';
  ids.forEach(function(id){var g=DB.phrases[id].game||'Прочее';(by[g]=by[g]||[]).push(id)});
