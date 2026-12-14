@@ -38,11 +38,13 @@ button:active{transform:scale(.94);filter:brightness(1.5)}button.busy{opacity:.6
 <label>Голос (стандартные)</label><select id="voice" style="display:none"></select><button type="button" id="vBtn" class="vb"></button><div id="vList" class="vl" style="display:none"></div><input id="voiceId" type="hidden">
 <label>Модель</label>
 <select id="model"><option value="eleven_flash_v2_5">Flash v2.5 — дёшево, немецкий жёстко</option><option value="eleven_multilingual_v2">Multilingual v2 — ровная</option><option value="eleven_turbo_v2_5">Turbo v2.5 — живее</option><option value="eleven_v3">v3 — эмоции (ровность 0/0.5/1)</option><option value="eleven_v4">v4 — новая (только ровность и похожесть)</option><option value="eleven_v4_turbo">v4 Turbo — быстрая</option></select>
+<details id="par" style="margin-top:10px"><summary id="parS" style="color:#9fb0ff;font-size:14px"></summary>
 <label>Stability <span class="v" id="vs"></span></label><input type="range" id="stability" min="0" max="1" step="0.05">
 <label>Similarity <span class="v" id="vsi"></span></label><input type="range" id="similarity_boost" min="0" max="1" step="0.05">
 <label>Style <span class="v" id="vst"></span></label><input type="range" id="style" min="0" max="1" step="0.05">
 <label>Speed <span class="v" id="vsp"></span></label><input type="range" id="speed" min="0.7" max="1.2" step="0.05">
 <label><input type="checkbox" id="boost" style="width:auto"> Speaker boost</label>
+</details>
 <label style="display:flex;gap:8px;align-items:center;color:#e8ecff;font-size:15px"><input type="checkbox" id="seedOn" style="width:auto"> Одно зерно на всю запись <span style="color:#9fb0ff;font-size:12px">повтор звучит так же</span></label>
 <div class="row"><input id="seed" inputmode="numeric" placeholder="число"><button class="s" id="seedRoll">🎲</button><button class="s" id="seedTest">Проверить</button></div>
 <label>Начало для коротких слов (говорится и вырезается; лечит «elf» по-английски)</label><input id="lead" placeholder="sieben, пусто = выкл">
@@ -69,9 +71,9 @@ function busy(b,on){if(b)b.classList[on?'add':'remove']('busy')}
 function log(m,c){toast(String(m).slice(0,120),c,c==='er'?6000:2500);var l=$('log');l.innerHTML+='<div class="'+(c||'')+'">'+String(m).replace(/</g,'&lt;')+'</div>';l.scrollTop=1e9}
 function set(){var o={voice_id:$('voiceId').value.trim()||DEF.voice_id,lead:$('lead').value.trim(),seed:$('seedOn').checked?$('seed').value.trim():'',model_id:$('model').value,stability:+$('stability').value,similarity_boost:+$('similarity_boost').value,style:+$('style').value,speed:+$('speed').value,use_speaker_boost:$('boost').checked};return o}
 function apply(s){s=Object.assign({},DEF,s||{});$('voiceId').value=s.voice_id;$('model').value=s.model_id;$('stability').value=s.stability;$('similarity_boost').value=s.similarity_boost;$('style').value=s.style;$('speed').value=s.speed;$('boost').checked=!!s.use_speaker_boost;$('lead').value=s.lead||'';$('seedOn').checked=s.seed!==''&&s.seed!=null&&!isNaN(+s.seed);$('seed').value=$('seedOn').checked?s.seed:($('seed').value||'');labels();marks();mpick()}
-function labels(){$('vs').textContent=$('stability').value;$('vsi').textContent=$('similarity_boost').value;$('vst').textContent=$('style').value;$('vsp').textContent=$('speed').value}
+function labels(){$('parS').textContent='Параметры: стаб '+$('stability').value+' · сходство '+$('similarity_boost').value+' · стиль '+$('style').value+' · скорость '+$('speed').value+' · boost '+($('boost').checked?'да':'нет');$('vs').textContent=$('stability').value;$('vsi').textContent=$('similarity_boost').value;$('vst').textContent=$('style').value;$('vsp').textContent=$('speed').value}
 ['stability','similarity_boost','style','speed'].forEach(function(i){$(i).oninput=function(){labels();save()}});
-$('model').onchange=$('boost').onchange=$('lead').onchange=$('seedOn').onchange=$('seed').onchange=save;
+$('boost').addEventListener('change',labels);$('model').onchange=$('boost').onchange=$('lead').onchange=$('seedOn').onchange=$('seed').onchange=save;
 $('seedRoll').onclick=function(){$('seed').value=Math.floor(Math.random()*90000000)+10000000;$('seedOn').checked=true;save();toast('Новое зерно '+$('seed').value,'ok')};
 $('seedTest').onclick=function(){var s=set();if(!s.seed){$('seed').value=$('seed').value||String(Math.floor(Math.random()*90000000)+10000000);$('seedOn').checked=true;s=set();save()}var u='api/stimme?'+qs(s,$('free').value);toast('⏳ Проверка зерна '+s.seed+'…',null,0);Promise.all([fetch(u+'&_=1'),fetch(u+'&_=2')]).then(function(rs){if(!rs[0].ok||!rs[1].ok)throw new Error('API '+rs[0].status+'/'+rs[1].status);return Promise.all(rs.map(function(r){return r.arrayBuffer()}))}).then(function(b){var x=new Uint8Array(b[0]),y=new Uint8Array(b[1]),same=x.length===y.length;for(var i=0;same&&i<x.length;i++)if(x[i]!==y[i])same=false;log(same?'✓ два дубля совпали байт в байт — зерно работает':'✗ дубли разные — модель не держит зерно ('+x.length+' и '+y.length+' байт)',same?'ok':'er')}).catch(function(e){log(e.message,'er')})};
 function vtags(){try{return JSON.parse(localStorage.getItem('st_vtag'))||{}}catch(e){return{}}}
