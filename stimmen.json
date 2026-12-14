@@ -331,9 +331,7 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "style": 0.85
    }
   },
   "deF_00": {
@@ -347,9 +345,7 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "style": 0.85
    }
   },
   "deF_01": {
@@ -363,9 +359,7 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "style": 0.85
    }
   },
   "deF_02": {
@@ -374,11 +368,7 @@
   },
   "de_03": {
    "text": "D, wie Dino!",
-   "game": "ABC · Deutsch · Buchstabe",
-   "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
-   }
+   "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_03": {
    "text": "Wo ist das D?",
@@ -391,9 +381,7 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.85,
     "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "style": 0.85
    }
   },
   "deF_04": {
@@ -402,11 +390,7 @@
   },
   "de_05": {
    "text": "F, wie Fisch!",
-   "game": "ABC · Deutsch · Buchstabe",
-   "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
-   }
+   "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_05": {
    "text": "Wo ist das F?",
@@ -419,9 +403,7 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.85,
     "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "style": 0.85
    }
   },
   "deF_06": {
@@ -435,9 +417,7 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "style": 0.85
    }
   },
   "deF_07": {
@@ -451,9 +431,7 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "style": 0.85
    }
   },
   "deF_08": {
@@ -462,11 +440,7 @@
   },
   "de_09": {
    "text": "Jot, wie Jacke!",
-   "game": "ABC · Deutsch · Buchstabe",
-   "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
-   }
+   "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_09": {
    "text": "Wo ist das Jot?",
@@ -479,9 +453,7 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.85,
     "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "style": 0.85
    }
   },
   "deF_10": {
@@ -490,11 +462,7 @@
   },
   "de_11": {
    "text": "L, wie Löwe!",
-   "game": "ABC · Deutsch · Buchstabe",
-   "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
-   }
+   "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_11": {
    "text": "Wo ist das L?",
@@ -502,11 +470,7 @@
   },
   "de_12": {
    "text": "M, wie Maus!",
-   "game": "ABC · Deutsch · Buchstabe",
-   "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
-   }
+   "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_12": {
    "text": "Wo ist das M?",
@@ -514,11 +478,7 @@
   },
   "de_13": {
    "text": "N, wie Nase!",
-   "game": "ABC · Deutsch · Buchstabe",
-   "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
-   }
+   "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_13": {
    "text": "Wo ist das N?",
@@ -526,11 +486,7 @@
   },
   "de_14": {
    "text": "O, wie Oma!",
-   "game": "ABC · Deutsch · Buchstabe",
-   "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
-   }
+   "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_14": {
    "text": "Wo ist das O?",
@@ -543,9 +499,7 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.85,
     "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "style": 0.85
    }
   },
   "deF_15": {
@@ -554,11 +508,7 @@
   },
   "de_16": {
    "text": "Ku, wie Qualle!",
-   "game": "ABC · Deutsch · Buchstabe",
-   "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
-   }
+   "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_16": {
    "text": "Wo ist das Ku?",
@@ -566,11 +516,7 @@
   },
   "de_17": {
    "text": "R, wie Rakete!",
-   "game": "ABC · Deutsch · Buchstabe",
-   "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
-   }
+   "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_17": {
    "text": "Wo ist das R?",
@@ -578,11 +524,7 @@
   },
   "de_18": {
    "text": "S, wie Sonne!",
-   "game": "ABC · Deutsch · Buchstabe",
-   "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
-   }
+   "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_18": {
    "text": "Wo ist das S?",
@@ -590,11 +532,7 @@
   },
   "de_19": {
    "text": "T, wie Tiger!",
-   "game": "ABC · Deutsch · Buchstabe",
-   "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
-   }
+   "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_19": {
    "text": "Wo ist das T?",
@@ -607,9 +545,7 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "style": 0.85
    }
   },
   "deF_20": {
@@ -618,11 +554,7 @@
   },
   "de_21": {
    "text": "Fau, wie Vogel!",
-   "game": "ABC · Deutsch · Buchstabe",
-   "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
-   }
+   "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_21": {
    "text": "Wo ist das Fau?",
@@ -630,11 +562,7 @@
   },
   "de_22": {
    "text": "Weh, wie Wal!",
-   "game": "ABC · Deutsch · Buchstabe",
-   "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
-   }
+   "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_22": {
    "text": "Wo ist das Weh?",
@@ -642,11 +570,7 @@
   },
   "de_23": {
    "text": "Ix, wie Xylophon!",
-   "game": "ABC · Deutsch · Buchstabe",
-   "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
-   }
+   "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_23": {
    "text": "Wo ist das Ix?",
@@ -659,9 +583,7 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "style": 0.85
    }
   },
   "deF_24": {
@@ -670,11 +592,7 @@
   },
   "de_25": {
    "text": "Z, wie Zebra!",
-   "game": "ABC · Deutsch · Buchstabe",
-   "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
-   }
+   "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_25": {
    "text": "Wo ist das Z?",
@@ -682,11 +600,7 @@
   },
   "de_26": {
    "text": "Ä, wie Ähre!",
-   "game": "ABC · Deutsch · Buchstabe",
-   "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
-   }
+   "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_26": {
    "text": "Wo ist das Ä?",
@@ -694,11 +608,7 @@
   },
   "de_27": {
    "text": "Ö, wie Öl!",
-   "game": "ABC · Deutsch · Buchstabe",
-   "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
-   }
+   "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_27": {
    "text": "Wo ist das Ö?",
@@ -706,11 +616,7 @@
   },
   "de_28": {
    "text": "Ü, wie Überraschung!",
-   "game": "ABC · Deutsch · Buchstabe",
-   "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
-   }
+   "game": "ABC · Deutsch · Buchstabe"
   },
   "deF_28": {
    "text": "Wo ist das Ü?",
