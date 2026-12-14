@@ -25,7 +25,14 @@
   },
   "z2": {
    "text": "zwei.",
-   "game": "Zahlenbauer · Zählen"
+   "game": "Zahlenbauer · Zählen",
+   "settings": {
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "stability": 0.85,
+    "similarity_boost": 0.8,
+    "style": 0.95,
+    "speed": 1.2
+   }
   },
   "z3": {
    "text": "drei.",
