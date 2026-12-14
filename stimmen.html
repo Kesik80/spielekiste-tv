@@ -14,7 +14,7 @@ button.g{background:#2e7d32}button.o{background:#ef6c00}button.s{background:#374
 #voice{display:flex;flex-wrap:wrap;gap:6px}
 .row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>button{flex:0 0 auto}
 .ph{border-top:1px solid #2c3560;padding:8px 0}.ph .id{font-size:12px;color:#7f8fd0}
-.ph .row textarea{min-height:44px;resize:vertical}.ph .ib{width:44px;min-width:44px;padding:10px 0;font-size:18px;margin:0 0 0 4px}.ph .row{align-items:flex-start}
+.ph .row textarea{min-height:44px;resize:vertical}.ph .ib{width:36px;min-width:36px;height:40px;padding:0;font-size:17px;line-height:1;margin:0 0 0 -2px;border-radius:9px}.ph .row{align-items:flex-start}
 .log{font:12px/1.4 monospace;white-space:pre-wrap;color:#b9c4ff;max-height:200px;overflow:auto}
 .ok{color:#6ee07a}.er{color:#ff7b7b}
 .v{float:right;color:#fff}
@@ -111,7 +111,7 @@ function build(){
  var by={},ids=Object.keys(DB.phrases),h='';
  ids.forEach(function(id){var g=DB.phrases[id].game||'Прочее';(by[g]=by[g]||[]).push(id)});
  Object.keys(by).forEach(function(g){h+='<div class="card"><h2 style="margin-top:0">'+g.replace(/</g,'&lt;')+'</h2>';
-  by[g].forEach(function(id){h+='<div class="ph"><div class="id" data-s="'+id+'">'+id+'</div><div class="row"><textarea data-id="'+id+'" rows="1"></textarea><button class="ib g" data-g="'+id+'" title="как в игре">▶</button><button class="ib" data-p="'+id+'" title="пробный дубль с текущими настройками">↻</button><button class="ib o" data-v="'+id+'" title="озвучить и сохранить в репозиторий">➤</button><button class="ib s" data-t="'+id+'" title="невидимое начало">⋯</button></div><div class="row lead" data-lw="'+id+'" style="margin-top:4px;display:none"><input data-l="'+id+'" placeholder="невидимое начало (говорится и вырезается)"></div></div>'});h+='</div>'});
+  by[g].forEach(function(id){h+='<div class="ph"><div class="id" data-s="'+id+'">'+id+'</div><div class="row"><textarea data-id="'+id+'" rows="1"></textarea><button class="ib g" data-g="'+id+'" title="как в игре">▶</button><button class="ib" data-p="'+id+'" title="пробный дубль с текущими настройками">↻</button><button class="ib o" data-v="'+id+'" title="озвучить и сохранить в репозиторий">⬆</button><button class="ib s" data-t="'+id+'" title="невидимое начало">⋯</button></div><div class="row lead" data-lw="'+id+'" style="margin-top:4px;display:none"><input data-l="'+id+'" placeholder="невидимое начало (говорится и вырезается)"></div></div>'});h+='</div>'});
  $('phr').innerHTML=h;
  ids.forEach(function(id){var p=DB.phrases[id],r=$('phr');r.querySelector('textarea[data-id="'+id+'"]').value=p.text;var s=p.settings||{};var lv=s.lead_all?(s.lead||''):'';r.querySelector('[data-l="'+id+'"]').value=lv;if(lv)r.querySelector('[data-lw="'+id+'"]').style.display='flex'});
  $('phr').onclick=function(e){var b=e.target;if(b.dataset.p){preview($('phr').querySelector('textarea[data-id="'+b.dataset.p+'"]').value,ov(b.dataset.p))}if(b.dataset.g){play('api/stimme?id='+b.dataset.g+'&v='+Date.now())}if(b.dataset.v)saveOne(b.dataset.v,b);if(b.dataset.t){var w=$('phr').querySelector('[data-lw="'+b.dataset.t+'"]');w.style.display=w.style.display==='none'?'flex':'none'}};
