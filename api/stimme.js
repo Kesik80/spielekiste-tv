@@ -142,7 +142,7 @@ module.exports = async function (req, res) {
           var rr = await fetch(API + '/voices', { headers: { 'xi-api-key': ks2[vi] } });
           if (!rr.ok) { errs.push('…' + ks2[vi].slice(-4) + ': ' + rr.status); continue; }
           var dj = await rr.json();
-          (dj.voices || []).forEach(function (v) { if (seen[v.voice_id]) return; seen[v.voice_id] = 1; list.push({ id: v.voice_id, name: v.name, category: v.category || '', labels: v.labels || {} }); });
+          (dj.voices || []).forEach(function (v) { if (seen[v.voice_id]) return; seen[v.voice_id] = 1; list.push({ id: v.voice_id, name: v.name, category: v.category || '', labels: v.labels || {}, langs: (v.verified_languages || []).map(function (x) { return String((x && (x.locale || x.language)) || x || '').toLowerCase().slice(0, 2); }) }); });
         } catch (e) { errs.push(e.message); }
       }
       PREMADE.forEach(function (p) { if (!seen[p[0]]) { seen[p[0]] = 1; list.push({ id: p[0], name: p[1], category: 'premade', labels: {} }); } });
