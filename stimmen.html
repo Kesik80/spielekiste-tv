@@ -3,6 +3,7 @@
 <title>Мастерская голосов</title>
 <link rel="manifest" href="/stimmen.webmanifest"><meta name="theme-color" content="#12172b"><link rel="icon" href="stimmen-192.png"><link rel="apple-touch-icon" href="stimmen-192.png"><meta name="mobile-web-app-capable" content="yes">
 <style>
+.vb{width:100%;text-align:left;background:#0e1326;border:1px solid #39426e;font-weight:normal;margin:0;padding:10px 12px;position:relative}.vb:after{content:'▾';position:absolute;right:12px;color:#9fb0ff}.vl{background:#0e1326;border:1px solid #39426e;border-radius:10px;margin-top:4px;max-height:46vh;overflow:auto}.vl div{padding:7px 12px;font-size:15px;color:#e8ecff;border-bottom:1px solid #1d2442;line-height:1.25}.vl div:last-child{border:0}.vl div.on{background:#2a3470;color:#fff;font-weight:bold}
 :root{color-scheme:dark}select option{background:#1d2442;color:#fff}
 *{box-sizing:border-box}body{margin:0;background:#12172b;color:#e8ecff;font:16px/1.4 sans-serif;padding:12px 12px 80px}
 h1{font-size:22px;margin:4px 0 10px}h2{font-size:17px;margin:18px 0 8px;color:#9fb0ff}
@@ -34,7 +35,7 @@ button:active{transform:scale(.94);filter:brightness(1.5)}button.busy{opacity:.6
 
 <div class="card">
 <h2 style="margin-top:0">Голос и настройки</h2>
-<label>Голос (стандартные)</label><select id="voice"></select><input id="voiceId" type="hidden">
+<label>Голос (стандартные)</label><select id="voice" style="display:none"></select><button type="button" id="vBtn" class="vb"></button><div id="vList" class="vl" style="display:none"></div><input id="voiceId" type="hidden">
 <label>Модель</label>
 <select id="model"><option value="eleven_flash_v2_5">Flash v2.5 — дёшево, немецкий жёстко</option><option value="eleven_multilingual_v2">Multilingual v2 — ровная</option><option value="eleven_turbo_v2_5">Turbo v2.5 — живее</option><option value="eleven_v3">v3 — эмоции (ровность 0/0.5/1)</option><option value="eleven_v4">v4 — новая (только ровность и похожесть)</option><option value="eleven_v4_turbo">v4 Turbo — быстрая</option></select>
 <label>Stability <span class="v" id="vs"></span></label><input type="range" id="stability" min="0" max="1" step="0.05">
@@ -77,7 +78,11 @@ function vtags(){try{return JSON.parse(localStorage.getItem('st_vtag'))||{}}catc
 function vnames(){try{return JSON.parse(localStorage.getItem('st_vnames'))||{}}catch(e){return{}}}
 function fillVoices(list){var sel=$('voice');sel.innerHTML='';list.forEach(function(v){var o=document.createElement('option');o.value=v.id;o.textContent=v.name+(v.de?' (de)':'');sel.appendChild(o)});marks()}
 function marks(){var sel=$('voice'),id=$('voiceId').value,i,f=false;for(i=0;i<sel.options.length;i++)if(sel.options[i].value===id)f=true;
- if(!f&&id){var o=document.createElement('option');o.value=id;o.textContent=(vnames()[id]||id)+(vtags()[id]?' (de)':'');sel.insertBefore(o,sel.firstChild)}sel.value=id}
+ if(!f&&id){var o=document.createElement('option');o.value=id;o.textContent=(vnames()[id]||id)+(vtags()[id]?' (de)':'');sel.insertBefore(o,sel.firstChild)}sel.value=id;pick()}
+function pick(){var sel=$('voice'),h=[],i;for(i=0;i<sel.options.length;i++)h.push('<div data-v="'+sel.options[i].value+'"'+(sel.options[i].value===sel.value?' class="on"':'')+'>'+sel.options[i].textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>');$('vList').innerHTML=h.join('');$('vBtn').textContent=sel.selectedIndex>=0?sel.options[sel.selectedIndex].textContent:'—'}
+$('vBtn').onclick=function(e){e.stopPropagation();var l=$('vList');l.style.display=l.style.display==='none'?'block':'none';if(l.style.display==='block'){var on=l.querySelector('.on');if(on)l.scrollTop=on.offsetTop-60}};
+$('vList').onclick=function(e){e.stopPropagation();var d=e.target.closest('[data-v]');if(!d)return;$('voice').value=d.dataset.v;$('vList').style.display='none';$('voice').onchange();pick()};
+document.addEventListener('click',function(){$('vList').style.display='none'});
 $('voice').onchange=function(){$('voiceId').value=$('voice').value;save();toast('Голос: '+$('voice').options[$('voice').selectedIndex].textContent+' ✓','ok')};
 $('pin').onchange=function(){try{localStorage.setItem('st_pin',$('pin').value)}catch(e){}};
 function save(){try{localStorage.setItem('st_set',JSON.stringify(set()))}catch(e){}}
