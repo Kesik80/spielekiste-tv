@@ -91,7 +91,7 @@ function tick(){
  for(var key in xt){xt[key].t--;if(xt[key].t<=0){var rr=Math.floor(key/COLS),cc=key%COLS;if(G[rr][cc]==='x')G[rr][cc]=xt[key].dia?'d':' ';delete xt[key]}}}
 function update(d){
  if(msgT>0)msgT-=d;
- if(state==='menu'||state==='pause'||state==='over')return;
+ if(state==='over')tm+=d;if(state==='menu'||state==='pause'||state==='over')return;
  tm+=d;
  if(state==='ready'){stT-=d;if(stT<=0)state='play';return}
  if(state==='won'){stT-=d;if(stT<=0){level++;newLevel()}return}

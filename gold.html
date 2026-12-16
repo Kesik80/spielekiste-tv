@@ -120,7 +120,7 @@ function respawn(q){
 function die(){if(state!=='play'||god)return;state='dying';stT=1.1;lives--;msg=''}
 function update(d){
  if(msgT>0)msgT-=d;
- if(state==='menu'||state==='pause'||state==='over')return;
+ if(state==='over')tm+=d;if(state==='menu'||state==='pause'||state==='over')return;
  tm+=d;
  if(state==='ready'){stT-=d;if(stT<=0){state='play'}return}
  if(state==='dying'){stT-=d;if(stT<=0){if(lives<=0){state='over';tm=0;if(score>best){best=score;try{localStorage.setItem('gg_best',best)}catch(e){}}}else loadLevel()}return}
