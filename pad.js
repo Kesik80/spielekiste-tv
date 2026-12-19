@@ -44,3 +44,32 @@
  window.addEventListener('gamepaddisconnected',function(){P.on=false;showBadge('Gamepad getrennt')});
  requestAnimationFrame(poll);
 })();
+
+/* Touch-Steuerung für Tests im Handy-Browser (nicht auf dem TV) */
+(function(){
+ if(window.__touchpad)return;window.__touchpad=1;
+ var q=location.search,isTV=!!window.tizen||/Tizen|SMART-TV|SmartTV/i.test(navigator.userAgent);
+ var want=/[?&]touch=1/.test(q)?true:/[?&]touch=0/.test(q)?false:(!isTV&&('ontouchstart' in window||navigator.maxTouchPoints>0));
+ if(!want)return;
+ function emit(type,code,rep){
+  var ev;try{ev=new KeyboardEvent(type,{bubbles:true,cancelable:true,repeat:!!rep})}catch(e){ev=document.createEvent('Event');ev.initEvent(type,true,true)}
+  ['keyCode','which'].forEach(function(k){try{Object.defineProperty(ev,k,{get:function(){return code}})}catch(e){}});
+  document.dispatchEvent(ev)}
+ function init(){
+  var css=document.createElement('style');
+  css.textContent='.tp{position:fixed;z-index:99999;width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.45);color:#fff;font:bold 22px sans-serif;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.tp.on{background:rgba(255,224,102,.55)}.tp.s{width:48px;height:48px;font-size:14px;border-radius:12px}.tp.big{width:84px;height:84px;font-size:26px;background:rgba(80,200,120,.3)}#tpt{position:fixed;z-index:99999;right:6px;top:6px;width:34px;height:34px;border-radius:8px;background:rgba(0,0,0,.4);color:#fff;font:16px sans-serif;display:flex;align-items:center;justify-content:center;touch-action:none}';
+  document.head.appendChild(css);
+  var wrap=document.createElement('div');document.body.appendChild(wrap);
+  var B=[['▲',38,'left:78px;bottom:140px',1,''],['▼',40,'left:78px;bottom:14px',1,''],['◀',37,'left:14px;bottom:77px',1,''],['▶',37+2,'left:142px;bottom:77px',1,''],
+   ['OK',13,'right:20px;bottom:40px',0,'big'],['Zurück',10009,'right:116px;bottom:14px',0,'s'],['⏸',415,'right:116px;bottom:70px',0,'s'],['CH∧',428,'right:20px;bottom:140px',0,'s'],['CH∨',427,'right:76px;bottom:140px',0,'s'],['X',405,'right:172px;bottom:14px',0,'s'],['Y',406,'right:172px;bottom:70px',0,'s']];
+  B.forEach(function(b){
+   var el=document.createElement('div');el.className='tp '+b[4];el.textContent=b[0];el.style.cssText=b[2];wrap.appendChild(el);
+   var timer=null,rep=null;
+   function down(e){e.preventDefault();if(el.on)return;el.on=1;el.classList.add('on');emit('keydown',b[1],false);
+    if(b[3]){timer=setTimeout(function(){rep=setInterval(function(){emit('keydown',b[1],true)},85)},320)}}
+   function up(e){if(e)e.preventDefault();if(!el.on)return;el.on=0;el.classList.remove('on');clearTimeout(timer);clearInterval(rep);emit('keyup',b[1])}
+   el.addEventListener('pointerdown',function(e){try{el.setPointerCapture(e.pointerId)}catch(x){}down(e)});
+   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('contextmenu',function(e){e.preventDefault()})});
+  var t=document.createElement('div');t.id='tpt';t.textContent='🎮';t.addEventListener('click',function(){wrap.style.display=wrap.style.display==='none'?'block':'none'});document.body.appendChild(t)}
+ if(document.body)init();else document.addEventListener('DOMContentLoaded',init)
+})();
