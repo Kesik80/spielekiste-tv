@@ -61,7 +61,7 @@
   document.head.appendChild(css);
   var wrap=document.createElement('div');document.body.appendChild(wrap);
   var B=[['▲',38,'left:78px;bottom:140px',1,''],['▼',40,'left:78px;bottom:14px',1,''],['◀',37,'left:14px;bottom:77px',1,''],['▶',37+2,'left:142px;bottom:77px',1,''],
-   ['OK',13,'right:20px;bottom:40px',0,'big'],['Zurück',10009,'right:116px;bottom:14px',0,'s'],['⏸',415,'right:116px;bottom:70px',0,'s'],['CH∧',428,'right:20px;bottom:140px',0,'s'],['CH∨',427,'right:76px;bottom:140px',0,'s'],['X',405,'right:172px;bottom:14px',0,'s'],['Y',406,'right:172px;bottom:70px',0,'s']];
+   ['OK',13,'right:20px;bottom:40px',0,'big'],['Zurück',10009,'right:116px;bottom:14px',0,'s'],['⏸',415,'right:116px;bottom:70px',0,'s'],['CH∧',427,'right:20px;bottom:140px',0,'s'],['CH∨',428,'right:76px;bottom:140px',0,'s'],['X',405,'right:172px;bottom:14px',0,'s'],['Y',406,'right:172px;bottom:70px',0,'s']];
   B.forEach(function(b){
    var el=document.createElement('div');el.className='tp '+b[4];el.textContent=b[0];el.style.cssText=b[2];wrap.appendChild(el);
    var timer=null,rep=null;

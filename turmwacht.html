@@ -203,7 +203,7 @@ document.addEventListener('keydown',function(e){var k=e.keyCode;
   return}
  if(k===13||k===32){e.preventDefault();if(e.repeat)return;
   if(state==='menu')startGame();else if(state==='pause')state='play';else if(state==='over'&&tm>.6)startGame();else if(state==='won'&&tm>.6)state='menu';else if(state==='play')ok();return}
- if(k===405||k===428)callWave();if(k===406||k===427)fast=!fast;
+ if(k===405||k===427)callWave();if(k===406||k===428)fast=!fast;
  if(k===10252||k===415||k===19||k===80){if(state==='play')state='pause';else if(state==='pause')state='play'}
  if(k===10009||k===27){e.preventDefault();if(state==='play'){if(pop)pop=null;else state='pause'}else if(state==='pause'||state==='over'||state==='won')state='menu';else location.href='index.html'}});
 document.addEventListener('visibilitychange',function(){if(document.hidden&&state==='play')state='pause'});
