@@ -1201,6 +1201,26 @@
   "de_nochmal": {
    "text": "Versuch es noch einmal!",
    "game": "ABC · Deutsch · Lob"
+  },
+  "fang": {
+   "text": "Fang das Obst! So viele brauchen wir:",
+   "game": "Zahlenbauer · Spiele"
+  },
+  "zug": {
+   "text": "Alle einsteigen! So viele fahren mit:",
+   "game": "Zahlenbauer · Spiele"
+  },
+  "ballon": {
+   "text": "Triff den Ballon mit der Zahl:",
+   "game": "Zahlenbauer · Spiele"
+  },
+  "raupe": {
+   "text": "Welche Zahl fehlt hier?",
+   "game": "Zahlenbauer · Spiele"
+  },
+  "wiel_t": {
+   "text": "Wie viele siehst du?",
+   "game": "Zahlenbauer · Spiele"
   }
  }
 }

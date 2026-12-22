@@ -3,9 +3,14 @@
 <title>Sternenbrecher</title>
 <style>html,body{margin:0;height:100%;background:#05060f;overflow:hidden}canvas{display:block;width:100vw;height:100vh;object-fit:contain}</style></head>
 <body><canvas id="c" width="1280" height="720"></canvas>
+<script src="stimme.js"></script>
+<script src="kit.js"></script>
 <script>
+KIT.init('brecher');KIT.loadVoice();
+function text(s,x,y,z,c,a){KIT.text(g,s,x,y,z,c,a,1)}
 var cv=document.getElementById('c'),g=cv.getContext('2d'),W=1280,H=720,PY=665;
 var COL=['#6be06b','#4cc9f0','#c98cff','#ff9a4a','#ff5d6c'];
+var BW=['nacht','wasser','suess','wiese','winter','dschungel','strand'],pals=[];
 var held={},state='menu',P,balls,bricks,items,parts,shots,boss,score,lives,level,combo,fx,msg,msgT=0,time=0,best=0,last=0,stars=[];
 try{best=+localStorage.getItem('sb_best')||0}catch(e){}
 try{['MediaPlayPause','MediaPlay','MediaPause'].forEach(function(k){tizen.tvinputdevice.registerKey(k)})}catch(e){}
@@ -14,26 +19,27 @@ function say(s){msg=s;msgT=1.8}
 function newBall(){return{x:P.x,y:PY-20,vx:0,vy:0,stuck:true,t:0}}
 function start(){score=0;lives=3;level=1;P={x:W/2,w:170};build();state='play'}
 function build(){
- bricks=[];items=[];parts=[];shots=[];boss=null;combo=0;fx={wide:0,laser:0,fire:0,slow:0,cool:0};
- if(level%3===0){var hp=18+level*3;boss={x:W/2,y:150,hp:hp,max:hp,t:0,f:2};say('BOSS!')}
+ bricks=[];items=[];parts=[];shots=[];boss=null;pals=[];KIT.clear();combo=0;fx={wide:0,laser:0,fire:0,slow:0,cool:0};
+ if(level%3===0){var hp=KIT.kids?8+level:18+level*3;boss={x:W/2,y:150,hp:hp,max:hp,t:0,f:2};say('BOSS!')}
  else{
-  var rows=Math.min(7,3+level),kind=(level-1)%4;
+  var rows=Math.min(KIT.kids?5:7,(KIT.kids?2:3)+level),kind=(level-1)%4;
   for(var r=0;r<rows;r++)for(var c=0;c<12;c++){
-   if(kind===1&&(r+c)%2)continue;
+   if(kind===1&&(KIT.kids?(r+c/2)%2:(r+c)%2))continue;
    if(kind===2&&Math.abs(c-5.5)>r+1)continue;
-   if(kind===3&&c%4===3)continue;
+   if(kind===3&&!KIT.kids&&c%4===3)continue;
    var hard=Math.random()<Math.min(.4,level*.05)?2:1;
-   bricks.push({x:46+c*100,y:90+r*38,w:88,h:28,hp:hard,c:COL[r%5]});
+   if(KIT.kids&&c%2)continue;
+   bricks.push(KIT.kids?{x:46+c*100,y:92+r*62,w:188,h:52,hp:1,c:COL[(r+c/2)%5],p:Math.random()<.35?KIT.ANIMALS[Math.floor(Math.random()*15)]:null}:{x:46+c*100,y:90+r*38,w:88,h:28,hp:hard,c:COL[r%5]});
   }
   say('LEVEL '+level);
  }
  balls=[newBall()];
 }
 function boom(x,y,c,n){for(var i=0;i<n;i++){var a=Math.random()*6.28,v=Math.random()*240+40;parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.5,c:c})}}
-function speed(){return(430+Math.min(level,10)*22)*(fx.slow>0?.7:1)}
-function launch(){balls.forEach(function(b){if(b.stuck){b.stuck=false;var a=(Math.random()-.5)*.8;b.vx=Math.sin(a);b.vy=-Math.cos(a)}})}
+function speed(){return KIT.kids?(330+Math.min(level,8)*12)*(fx.slow>0?.75:1):(430+Math.min(level,10)*22)*(fx.slow>0?.7:1)}
+function launch(){KIT.sfx('jump');balls.forEach(function(b){if(b.stuck){b.stuck=false;var a=(Math.random()-.5)*.8;b.vx=Math.sin(a);b.vy=-Math.cos(a)}})}
 function drop(x,y,force){if(!force&&Math.random()>.16)return;var k='BMLFS'[Math.floor(Math.random()*5)];if(Math.random()<.05)k='+';items.push({x:x,y:y,k:k})}
-function take(k){
+function take(k){KIT.sfx('power');KIT.stars(P.x,PY-20,7);
  if(k==='B'){fx.wide=15;say('BREITER SCHLÄGER')}
  if(k==='M'){var add=[];balls.slice(0,3).forEach(function(b){[-.6,.6].forEach(function(o){if(balls.length+add.length<9){var a=Math.atan2(b.vx,-(b.vy||-1))+o;add.push({x:b.x,y:b.y,vx:Math.sin(a),vy:-Math.cos(a),stuck:false,t:0})}})});balls=balls.concat(add);launch();say('MULTIBALL')}
  if(k==='L'){fx.laser=10;say('LASER')}
@@ -41,10 +47,10 @@ function take(k){
  if(k==='S'){fx.slow=12;say('ZEITLUPE')}
  if(k==='+'){lives=Math.min(6,lives+1);say('EXTRA LEBEN')}
 }
-function hit(br,dmg){br.hp-=dmg;combo++;var m=Math.min(5,1+Math.floor(combo/5));score+=10*m;boom(br.x+br.w/2,br.y+br.h/2,br.c,br.hp>0?4:14);if(br.hp<=0)drop(br.x+br.w/2,br.y)}
-function hitBoss(){boss.hp--;combo++;score+=50;boom(boss.x,boss.y+40,'#f6f',8);if(boss.hp%6===0&&boss.hp>0)drop(boss.x,boss.y+60,true)}
+function hit(br,dmg){br.hp-=dmg;combo++;var m=Math.min(5,1+Math.floor(combo/5));score+=10*m;KIT.sfx('hit',combo%12);KIT.puff(br.x+br.w/2,br.y+br.h/2,br.c,br.hp>0?4:12,220);if(br.hp<=0&&br.p){pals.push({p:br.p,x:br.x+br.w/2,y:br.y,vy:-160,t:0});KIT.sfx('coin',pals.length);if(KIT.kids)KIT.count(pals.length)}if(br.hp<=0)drop(br.x+br.w/2,br.y)}
+function hitBoss(){boss.hp--;KIT.sfx('hit',8);combo++;score+=50;boom(boss.x,boss.y+40,'#f6f',8);if(boss.hp%6===0&&boss.hp>0)drop(boss.x,boss.y+60,true)}
 function over(){state='over';time=0;if(score>best){best=score;try{localStorage.setItem('sb_best',best)}catch(e){}}}
-function lose(){lives--;combo=0;fx.wide=fx.laser=fx.fire=fx.slow=0;items=[];shots=[];if(lives<=0)over();else balls=[newBall()]}
+function lose(){KIT.sfx('ouch');lives--;combo=0;fx.wide=fx.laser=fx.fire=fx.slow=0;items=[];shots=[];if(lives<=0)over();else balls=[newBall()]}
 /* Mirror reflection off an axis-aligned rectangle: angle in = angle out. */
 function bounce(b,rx,ry,rw,rh){
  var R=10,cx=Math.max(rx,Math.min(rx+rw,b.x)),cy=Math.max(ry,Math.min(ry+rh,b.y)),dx=b.x-cx,dy=b.y-cy,vert;
@@ -65,7 +71,7 @@ function paddleHit(b){
  b.vx+=off*.4+(P.vx||0)*.25;
  norm(b);
  if(-b.vy<.35){b.vy=-.35;b.vx=(b.vx<0?-1:1)*Math.sqrt(1-.35*.35)}
- b.y=PY-18.5;combo=0;
+ b.y=PY-18.5;combo=0;KIT.sfx('place');
 }
 function moveBall(b,d){
  if(b.stuck){b.x=P.x;b.y=PY-20;b.t+=d;if(b.t>4)launch();return}
@@ -79,6 +85,7 @@ function moveBall(b,d){
    if(fx.fire>0){if(b.x>r.x-10&&b.x<r.x+r.w+10&&b.y>r.y-10&&b.y<r.y+r.h+10)hit(r,9)}
    else if(bounce(b,r.x,r.y,r.w,r.h)){hit(r,1);break}}
   if(boss&&bounce(b,boss.x-120,boss.y-42,240,64))hitBoss();
+  if(KIT.kids&&b.vy>0&&b.y>H-22){b.y=H-22;b.vy=-Math.max(.5,Math.abs(b.vy));KIT.sfx('boing');KIT.puff(b.x,H-14,'#fff',8,140)}
   if(b.y>H+20){b.dead=true;return}
  }
  norm(b);
@@ -88,12 +95,12 @@ function update(d){
  if(state==='over')time+=d;
  if(state!=='play')return;
  msgT-=d;['wide','laser','fire','slow','cool'].forEach(function(k){fx[k]-=d});
- P.w=fx.wide>0?270:170;
+ P.w=(fx.wide>0?270:170)*(KIT.kids?1.45:1);pals.forEach(function(p){p.t+=d;p.y+=p.vy*d;p.vy+=260*d;p.x+=Math.sin(p.t*3)*50*d});
  var ox0=P.x;P.x+=((held[39]?1:0)-(held[37]?1:0))*820*d;P.x=Math.max(P.w/2,Math.min(W-P.w/2,P.x));P.vx=d>0?(P.x-ox0)/d/820:0;
  if(fx.laser>0&&fx.cool<=0){fx.cool=.3;shots.push({x:P.x-P.w/2+14,y:PY-20},{x:P.x+P.w/2-14,y:PY-20})}
  balls.forEach(function(b){moveBall(b,d)});
  shots.forEach(function(s){s.y-=900*d;bricks.forEach(function(r){if(!s.dead&&r.hp>0&&s.x>r.x&&s.x<r.x+r.w&&s.y<r.y+r.h&&s.y>r.y){s.dead=true;hit(r,1)}});if(boss&&!s.dead&&Math.abs(s.x-boss.x)<120&&Math.abs(s.y-boss.y)<50){s.dead=true;hitBoss()}});
- if(boss){boss.t+=d;boss.x=W/2+Math.sin(boss.t*.8)*440;boss.y=170+Math.sin(boss.t*1.7)*50;boss.f-=d;if(boss.f<=0){boss.f=Math.max(1,2.4-level*.1);items.push({x:boss.x,y:boss.y+60,k:'X'})}}
+ if(boss){boss.t+=d;boss.x=W/2+Math.sin(boss.t*.8)*440;boss.y=170+Math.sin(boss.t*1.7)*50;boss.f-=d;if(boss.f<=0&&!KIT.kids){boss.f=Math.max(1,2.4-level*.1);items.push({x:boss.x,y:boss.y+60,k:'X'})}}
  items.forEach(function(it){it.y+=(it.k==='X'?330:170)*d;if(!it.dead&&it.y>PY-22&&it.y<PY+24&&Math.abs(it.x-P.x)<P.w/2+18){it.dead=true;if(it.k==='X'){boom(it.x,PY,'#f55',30);lose()}else take(it.k)}});
  parts.forEach(function(p){p.x+=p.vx*d;p.y+=p.vy*d;p.l-=d});
  parts=parts.filter(function(p){return p.l>0});
@@ -103,37 +110,35 @@ function update(d){
  items=items.filter(function(i){return !i.dead&&i.y<H+30});
  balls=balls.filter(function(b){return !b.dead});
  if(!balls.length)lose();
- if(state==='play'&&(boss?boss.hp<=0:!bricks.length)){if(boss){score+=1000;lives=Math.min(6,lives+1)}score+=200*level;level++;build()}
+ if(state==='play'&&(boss?boss.hp<=0:!bricks.length)){if(boss){score+=1000;lives=Math.min(6,lives+1)}score+=200*level;level++;KIT.sfx('win');build();KIT.confetti(640,320,120);if(KIT.kids)KIT.lob()}
 }
-function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
-function dot(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,6.29);g.fill()}
-function text(s,x,y,z,c,a){g.font='bold '+z+'px sans-serif';g.fillStyle=c;g.textAlign=a||'center';g.fillText(s,x,y)}
-function draw(){
- box(0,0,W,H,'#05060f');stars.forEach(function(s){box(s.x,s.y,s.s,s.s,'#789')});
- if(state==='menu'){text('STERNENBRECHER',W/2,230,90,'#ffd24a');text('← → Schläger bewegen   •   OK: Ball starten',W/2,330,32,'#cde');text('B breit  •  M Multiball  •  L Laser  •  F Feuerball  •  S Zeitlupe',W/2,385,28,'#9bd');text('Jedes dritte Level: Boss. Rote Bomben ausweichen!',W/2,435,28,'#f99');text('OK drücken zum Starten',W/2,540,40,'#4cf');text('Rekord: '+best,W/2,610,28,'#ffd24a');return}
- bricks.forEach(function(r){box(r.x,r.y,r.w,r.h,r.c);box(r.x,r.y,r.w,5,'rgba(255,255,255,.4)');if(r.hp>1){g.strokeStyle='#fff';g.lineWidth=3;g.strokeRect(r.x+5,r.y+7,r.w-10,r.h-12)}});
- if(boss){g.fillStyle='#7b3bd6';g.beginPath();g.ellipse(boss.x,boss.y+10,120,38,0,0,6.29);g.fill();dot(boss.x,boss.y-14,46,'#c98cff');dot(boss.x,boss.y-18,18,'#ffd24a');for(var i=-3;i<=3;i++)dot(boss.x+i*32,boss.y+20,7,'#fff');box(340,66,600*Math.max(0,boss.hp)/boss.max,12,'#f4a')}
- shots.forEach(function(s){box(s.x-3,s.y-9,6,18,'#6ff')});
- items.forEach(function(i){if(i.k==='X'){dot(i.x,i.y,16,'#ff3b30');dot(i.x,i.y,6,'#ffd24a')}else{dot(i.x,i.y,20,'#1fa87a');text(i.k,i.x,i.y+9,26,'#fff')}});
- parts.forEach(function(p){g.globalAlpha=Math.max(0,p.l/.5);box(p.x,p.y,5,5,p.c)});g.globalAlpha=1;
- box(P.x-P.w/2,PY-8,P.w,18,fx.laser>0?'#6ff':'#7fe3ff');box(P.x-P.w/2,PY-8,16,18,'#ff9a4a');box(P.x+P.w/2-16,PY-8,16,18,'#ff9a4a');
- balls.forEach(function(b){if(fx.fire>0)dot(b.x-b.vx*12,b.y-b.vy*12,9,'#f52');dot(b.x,b.y,10,fx.fire>0?'#ffb02e':'#fff')});
- var m=Math.min(5,1+Math.floor(combo/5));
- text('Punkte: '+score+(m>1?'  ×'+m:''),30,42,28,'#fff','left');text('Level '+level,W/2,42,28,'#ffd24a');text('Leben: '+lives,W-30,42,28,'#fff','right');
- if(msgT>0&&state==='play')text(msg,W/2,500,44,'#ffd24a');
- if(state==='play'&&balls.some(function(b){return b.stuck}))text('OK: Ball starten',W/2,560,28,'#9bd');
- if(state==='pause'){box(0,0,W,H,'rgba(0,0,0,.6)');text('PAUSE',W/2,350,80,'#fff');text('OK: weiter   •   Zurück: Menü',W/2,430,32,'#cde')}
- if(state==='over'){box(0,0,W,H,'rgba(0,0,0,.65)');text('SPIEL VORBEI',W/2,300,80,'#ff5d6c');text('Punkte: '+score+'   Rekord: '+best,W/2,390,36,'#fff');text('OK: neu starten   •   Zurück: Menü',W/2,470,32,'#4cf')}
-}
+var IC={B:'1f349',M:'1f347',L:'1f680',S:'1f422','+':'2764'};IC.F='1f353';['1f349','1f347','1f680','1f422','2764','1f353','1f6f8','1f47e'].forEach(function(c){if(c!=='1f47e')KIT.pic(c)});
+function draw(){var t=Date.now()/1000,n=BW[((level||1)-1)%BW.length];
+ if(state==='menu'){KIT.menu(g,{title:'STERNENBRECHER',size:80,world:'nacht',sub:'Befreie die Tiere aus den Blöcken!',subN:'Triff alle Blöcke – jedes dritte Level ein Boss!',best:best,kids:['◀ ▶ bewegen   •   OK: Ball starten'],norm:['◀ ▶ bewegen   •   OK: Ball starten   •   Bomben ausweichen']});return}
+ g.drawImage(KIT.scene(n,690),0,0);
+ if(KIT.kids){for(var q=0;q<16;q++)KIT.dot(g,q*86+20,H+6,46,q%2?'rgba(255,255,255,.95)':'rgba(230,242,255,.95)')}
+ bricks.forEach(function(r){var R=KIT.kids?18:9;KIT.rr(g,r.x,r.y+4,r.w,r.h,R,'rgba(0,0,0,.28)');KIT.rr(g,r.x,r.y,r.w,r.h,R,r.c);KIT.rr(g,r.x+6,r.y+4,r.w-12,r.h*.28,R*.6,'rgba(255,255,255,.5)');if(r.p)KIT.em(g,r.p,r.x+r.w/2,r.y+r.h/2,KIT.kids?46:26);else if(KIT.kids)KIT.em(g,'2b50',r.x+r.w/2,r.y+r.h/2+3,28);if(r.hp>1){g.strokeStyle='#fff';g.lineWidth=4;KIT.rr(g,r.x+3,r.y+3,r.w-6,r.h-6,7);g.stroke()}});
+ pals.forEach(function(p){if(p.y>H+60)return;KIT.em(g,p.p,p.x,p.y,70,Math.sin(p.t*4)*.25);var w=46;g.fillStyle='#ff7eb6';g.beginPath();g.arc(p.x,p.y-52,w,Math.PI,0);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(p.x,p.y-52,w*.4,Math.PI,0);g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(p.x-w,p.y-52);g.lineTo(p.x-16,p.y-22);g.moveTo(p.x+w,p.y-52);g.lineTo(p.x+16,p.y-22);g.stroke()});
+ if(boss){KIT.em(g,'1f6f8',boss.x,boss.y,230,Math.sin(t*2)*.08);KIT.em(g,'1f47d',boss.x,boss.y-62,66);KIT.rr(g,340,64,600,20,10,'rgba(20,30,80,.6)');KIT.rr(g,343,67,Math.max(14,594*Math.max(0,boss.hp)/boss.max),14,7,'#ff5d8f')}
+ shots.forEach(function(s){KIT.rr(g,s.x-4,s.y-12,8,24,4,'#fff');KIT.rr(g,s.x-3,s.y-11,6,22,3,'#4cc3ff')});
+ items.forEach(function(i){if(i.k==='X'){KIT.dot(g,i.x,i.y,17,'#23263a');KIT.dot(g,i.x-5,i.y-6,5,'#7a80a0');KIT.dot(g,i.x+8,i.y-16,6+Math.sin(t*20)*2,'#ffb02e')}else{KIT.dot(g,i.x,i.y,30,'rgba(255,255,255,.85)');KIT.em(g,IC[i.k],i.x,i.y,44,Math.sin(t*4)*.2)}});
+ var x=P.x-P.w/2,c=fx.laser>0?'#4cc3ff':'#ff7043';KIT.rr(g,x,PY-8,P.w,26,13,'rgba(0,0,0,.3)');KIT.rr(g,x,PY-12,P.w,26,13,c);KIT.rr(g,x+12,PY-9,P.w-24,7,3.5,'rgba(255,255,255,.55)');KIT.dot(g,x+14,PY+1,12,'#ffe14d');KIT.dot(g,x+P.w-14,PY+1,12,'#ffe14d');KIT.em(g,KIT.HEROES[KIT.heroI].p,P.x,PY+22,58,(P.vx||0)*.25);
+ balls.forEach(function(b){var f=fx.fire>0;for(var i=1;i<5;i++)if(!b.stuck){g.globalAlpha=.3-i*.06;KIT.dot(g,b.x-b.vx*i*11,b.y-b.vy*i*11,10-i,f?'#ff5a1a':'#fff')}g.globalAlpha=1;KIT.dot(g,b.x,b.y,KIT.kids?14:11,'#1b2a5a');KIT.dot(g,b.x,b.y,KIT.kids?12:9.5,f?'#ffb02e':'#fff');KIT.dot(g,b.x-3,b.y-3,3.5,f?'#fff':'#bfe0ff')});
+ KIT.fx(g);var m=Math.min(5,1+Math.floor(combo/5));
+ text('Level '+level,30,44,32,'#ffe14d','left');text(KIT.kids?'Befreit: '+pals.length:'Punkte '+score+(m>1?'  ×'+m:''),640,44,32,'#fff');if(!KIT.kids)for(var l=0;l<lives;l++)KIT.em(g,'2764',1240-l*42,34,36);
+ if(msgT>0&&state==='play')text(msg,W/2,520,64,'#ffe14d');
+ if(state==='play'&&balls.some(function(b){return b.stuck}))text(KIT.ok()+': Ball starten',W/2,600,34,'#fff');
+ if(state==='pause')KIT.pause(g);if(state==='over')KIT.over(g,'Punkte: '+score+'   Rekord: '+best)}
 function pause(){if(state==='play'){state='pause';held={}}else if(state==='pause')state='play'}
 document.addEventListener('keydown',function(e){var k=e.keyCode;
+ if(state==='menu'&&KIT.menuKey(k)){e.preventDefault();return}
  if(k===37||k===39){held[k]=true;e.preventDefault()}
  if((k===13||k===32)&&!e.repeat){e.preventDefault();if(state==='play')launch();else if(state==='pause')state='play';else if(state==='menu'||time>1)start()}
  if(k===10252||k===415||k===19||k===80)pause();
  if(k===10009||k===27){e.preventDefault();if(state==='play')pause();else location.href='index.html'}});
 document.addEventListener('keyup',function(e){delete held[e.keyCode]});
 document.addEventListener('visibilitychange',function(){if(document.hidden&&state==='play')pause()});
-function loop(n){var d=Math.min(.033,(n-last)/1000||0);last=n;update(d);draw();requestAnimationFrame(loop)}
+function loop(n){var d=Math.min(.033,(n-last)/1000||0);last=n;requestAnimationFrame(loop);KIT.upd(d);update(d);draw()}
 requestAnimationFrame(loop);
 </script>
 <script src="pad.js"></script>

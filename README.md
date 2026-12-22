@@ -3,4 +3,4 @@
 
 
 ## Bildnachweis
-Bilder in `abc/`: Twemoji (c) Twitter, Inc. und Mitwirkende, Lizenz CC-BY 4.0 (https://github.com/jdecked/twemoji).
+Bilder in `abc/` und `bilder/`: Twemoji (c) Twitter, Inc. und Mitwirkende, Lizenz CC-BY 4.0 (https://github.com/jdecked/twemoji).
