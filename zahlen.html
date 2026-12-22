@@ -15,7 +15,7 @@ var LV={1:{max:5,m:['turm','fang','zug','ballon']},2:{max:10,m:['turm','fang','z
 var BG=['wiese','strand','dschungel','suess','winter','wasser','nacht'];
 var state='menu',level=1,wins=0,stars=0,R=null,rid=0,later=[],t=0,last=0,idle=0,sT=0,lastMode='',lastN=0,gsel=0,held={},world='wiese',rounds=0,intro=true;
 try{level=Math.min(4,Math.max(1,+localStorage.getItem('zb_level')||1));stars=+localStorage.getItem('zb_stars')||0}catch(e){}
-function ids(){var a=['hilfe_ok','stufe','und','nochmal','zus','hase_intro','fang','zug','ballon','raupe','wiel_t'],i;for(i=1;i<=20;i++)a.push('z'+i,'baue_'+i,'das_'+i);return a}
+function ids(){var a=['hilfe_ok','stufe','nochmal','hase_intro','fang','zug','ballon','raupe','wiel_t'],i;for(i=1;i<=20;i++)a.push('z'+i,'baue_'+i,'das_'+i);return a}
 KIT.loadVoice(ids());['1f682','1f683','1f388','1f41b','1f9fa','1f3b2','1f680'].concat(KIT.ANIMALS,KIT.FRUIT).forEach(KIT.pic);
 function say(id,done){var q=rid;KIT.say(id,function(){if(q===rid&&done)done()})}
 function sayList(a,done){var i=0,q=rid;(function nx(){if(q!==rid)return;if(i>=a.length){if(done)done();return}say(a[i++],nx)})()}
@@ -120,18 +120,18 @@ M.zaehl={
  draw:function(){KIT.rr(g,170,310,960,360,50,'rgba(255,255,255,.72)');text('Wie viele?',640,70,50,'#fff');if(state!=='show'&&state!=='cele')drawChoices(200);if(state==='cele')text(''+R.N,640,260,200,'#ffe14d');for(var i=0;i<R.n;i++){var p=R.s[i],h=R.go===i+1&&state==='wait'?44:state==='cele'?Math.abs(Math.sin(t*6+i))*30:Math.sin(t*3+i)*4;KIT.ell(g,p.x,p.y+44,34,8,'rgba(0,0,0,.18)');KIT.em(g,R.p,p.x,p.y-h,92);if(R.go>i&&(state==='wait'||state==='cele'))text(''+(i+1),p.x+34,p.y-h-26,38,'#ffe14d')}}};
 /* Zusammenzählen */
 M.plus={
- init:function(L){var m=L.max>10?8:5;R.a=rnd(1,m);R.b=rnd(1,Math.min(m,L.max-R.a,10));R.N=R.a+R.b;R.p=KIT.FRUIT[rnd(0,6)];R.sT=0;state='show'},
+ init:function(L){var m=L.max>10?10:5;R.a=rnd(1,m);R.b=rnd(1,Math.min(m,L.max-R.a,10));R.N=R.a+R.b;R.p=KIT.FRUIT[rnd(0,6)];R.sT=0;R.q='p_'+R.a+'_'+R.b;if(KIT.voice)Stimme.load([R.q,'z'+R.N]);state='show'},
  say:null,ok:function(){},
- upd:function(d){if(state==='show'){R.sT+=d;if(R.n<R.N&&R.sT>(R.n===R.a?.9:.35)){R.sT=0;R.n++;KIT.sfx('pop')}else if(R.n>=R.N&&R.sT>.5){state='wait';sayList(['z'+R.a,'und','z'+R.b],function(){choices(R.N,Math.max(R.N,LV[level].max));say('zus')})}}R.m=(R.m||0)+((R.right?1:0)-(R.m||0))*Math.min(1,d*4)},
- right:function(){state='wait';(function f(i){if(i>R.N){win();return}R.go=i;KIT.tone(KIT.note(i-1),.3,'triangle',.2);say('z'+i,function(){f(i+1)})})(1)},
- draw:function(){var i,s=86,m=(R.m||0)*110;if(R.ch&&state!=='cele')drawChoices(180);KIT.text(g,'',0,0,1,'#fff');
+ upd:function(d){if(state==='show'){R.sT+=d;if(R.n<R.N&&R.sT>(R.n===R.a?.9:.35)){R.sT=0;R.n++;KIT.sfx('pop')}else if(R.n>=R.N&&R.sT>.5){state='wait';say(R.q,function(){choices(R.N,Math.max(R.N,LV[level].max))})}}R.m=(R.m||0)+((R.right?1:0)-(R.m||0))*Math.min(1,d*4)},
+ right:function(){state='wait';function eq(){R.go=0;R.eq=1;sayList([R.q,'z'+R.N],function(){win()})}if(!R.wrong.length){eq();return}(function f(i){if(i>R.N){eq();return}R.go=i;KIT.tone(KIT.note(i-1),.3,'triangle',.2);say('z'+i,function(){f(i+1)})})(1)},
+ draw:function(){var i,s=86,m=(R.m||0)*110;if(R.ch&&state!=='cele')drawChoices(205);KIT.text(g,'',0,0,1,'#fff');
   [[380+m,R.a,0],[900-m,R.b,R.a]].forEach(function(q,k){KIT.rr(g,q[0]-215,330,430,270,40,k?'rgba(80,170,255,.85)':'rgba(255,110,130,.85)');KIT.rr(g,q[0]-203,342,406,246,32,'rgba(255,255,255,.9)');for(i=0;i<q[1];i++){if(q[2]+i>=R.n)break;var id=q[2]+i+1,cols=q[1]>8?5:4,x=q[0]+((i%cols)-(Math.min(cols,q[1])-1)/2)*(cols>4?76:92),y=(q[1]>cols?410:462)+Math.floor(i/cols)*96-(R.go===id&&state==='wait'?26:0);KIT.em(g,R.p,x,y,s);if(R.go>=id)text(''+id,x+26,y-18,34,'#ffe14d')}
-   text(''+q[1],q[0],660,72,k?'#8fd0ff':'#ff9aa8')});text('+',640,500,130*(1-(R.m||0))+.1,'#fff');if(state==='cele'){text(R.a+' + '+R.b+' = '+R.N,640,230,130,'#ffe14d')}}};
+   text(''+q[1],q[0],660,72,k?'#8fd0ff':'#ff9aa8')});if((R.m||0)<.6)text('+',640,500,130*(1-(R.m||0)),'#fff');if(state!=='cele'){if(R.eq)text(R.a+' + '+R.b+' = '+R.N,640,75,72,'#ffe14d');else text(R.a+' + '+R.b+' = ?',640,75,64,'#fff')}if(state==='cele'){text(R.a+' + '+R.b+' = '+R.N,640,230,130,'#ffe14d')}}};
 /* ---------- Haupt ---------- */
 function update(d){t+=d;KIT.upd(d);if(!R)return;sT+=d;if(R.shake>0)R.shake-=d;
  for(var i=later.length-1;i>=0;i--){if(!later[i])continue;later[i].t-=d;if(later[i].t<=0){var f=later[i].fn;later.splice(i,1);f()}}
  if(state==='menu'||state==='lvl')return;if(state==='cele'&&Math.random()<d*2.5)KIT.confetti(rnd(250,1050),240,18);
- M[R.mode].upd(d);if(state==='play'||state==='choose'){idle+=d;if(held[37]||held[39])idle=0;if(idle>12){idle=0;if(state==='choose')say(R.mode==='plus'?'zus':R.mode==='raupe'?'raupe':'wiel_t');else speak()}}}
+ M[R.mode].upd(d);if(state==='play'||state==='choose'){idle+=d;if(held[37]||held[39])idle=0;if(idle>12){idle=0;if(state==='choose')say(R.mode==='plus'?R.q:R.mode==='raupe'?'raupe':'wiel_t');else speak()}}}
 function menu(){g.drawImage(KIT.scene('wiese'),0,0);text('ZAHLENBAUER',640,112,92,'#ffe14d');
  GM.forEach(function(m,i){var x=235+(i%4)*270,y=250+Math.floor(i/4)*200,on=i===gsel,s=on?1.12+Math.sin(t*5)*.02:1;g.save();g.translate(x,y);g.scale(s,s);KIT.rr(g,-108,-82,216,172,34,on?'#c9481f':'rgba(30,60,130,.3)');KIT.rr(g,-108,-90,216,172,34,on?'#fff':'rgba(255,255,255,.85)');if(on){g.strokeStyle='#ff7043';g.lineWidth=8;KIT.rr(g,-108,-90,216,172,34);g.stroke()}KIT.em(g,m[2],0,-24,96,on?Math.sin(t*5)*.12:0);KIT.text(g,m[1],0,62,34,COL[i]);g.restore()});
  var got=Math.min(15,Math.floor(stars/2));for(var i=0;i<15;i++){var x=122+i*74;KIT.dot(g,x,610,33,i<got?'#fff':'rgba(255,255,255,.45)');if(i<got)KIT.em(g,KIT.ANIMALS[i],x,610+Math.sin(t*4+i)*3,52);else KIT.text(g,'?',x,621,32,'#6f8fb0')}
@@ -148,7 +148,7 @@ document.addEventListener('keydown',function(e){var k=e.keyCode;
  if(state==='menu'){if(e.repeat)return;gsel=k===37?(gsel+7)%8:k===39?(gsel+1)%8:(gsel+4)%8;KIT.sfx('click');return}
  held[k]=1;if(e.repeat)return;
  if(k===37||k===39){if(state==='choose')moveSel(k===39?1:-1);else if(state==='play'&&M[R.mode].move)M[R.mode].move(k===39?1:-1)}
- if(k===38){if(state==='play')speak();else if(state==='choose')say(R.mode==='plus'?'zus':R.mode==='raupe'?'raupe':'wiel_t')}
+ if(k===38){if(state==='play')speak();else if(state==='choose')say(R.mode==='plus'?R.q:R.mode==='raupe'?'raupe':'wiel_t')}
  if(k===40&&state==='play'&&M[R.mode].undo)M[R.mode].undo()});
 document.addEventListener('keyup',function(e){delete held[e.keyCode]});
 document.addEventListener('visibilitychange',function(){if(document.hidden)stopV()});

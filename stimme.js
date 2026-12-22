@@ -5,7 +5,9 @@
   function sets(id) { var p = S.data.phrases[id], set = {}, k; for (k in S.data.settings) set[k] = S.data.settings[k]; for (k in (p.settings || {})) set[k] = p.settings[k]; return [p.text, set]; }
   S.key = function (id) { return h(JSON.stringify(sets(id))); };
   S.apiUrl = function (id) { return 'api/stimme?id=' + encodeURIComponent(id) + '&v=' + S.key(id); };
-  function url(id) { if (S.idx && S.idx[id] === S.key(id)) return 'stimmen/' + encodeURIComponent(id) + '.mp3?v=' + S.key(id); return S.apiUrl(id); }
+  function url(id) { if (S.idx && S.idx[id]) return 'stimmen/' + encodeURIComponent(id) + '.mp3?v=' + S.idx[id]; // auch ältere Aufnahme, bis neu vertont ist
+    return S.apiUrl(id); }
+  S.url = url;
   S.init = function (cb) {
     try {
       var x = new XMLHttpRequest(); x.open('GET', 'stimmen.json?t=' + Date.now());
