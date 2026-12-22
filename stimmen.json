@@ -594,7 +594,14 @@
   },
   "lob_1": {
    "text": "Super!",
-   "game": "Zahlenbauer · Lob"
+   "game": "Zahlenbauer · Lob",
+   "settings": {
+    "lead": "Das war ja",
+    "stability": 0.9,
+    "similarity_boost": 0.15,
+    "style": 0.75,
+    "speed": 1.2
+   }
   },
   "lob_2": {
    "text": "Toll gemacht!",
