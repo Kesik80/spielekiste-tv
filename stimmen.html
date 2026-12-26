@@ -150,9 +150,12 @@ function ov(id){var p=DB.phrases[id],o=Object.assign({},p.settings||{}),r=$('phr
 /* st = was gespeichert wird (nur Abweichungen von stimmen.json), eff = was gesprochen wird */
 function plan(id){var text=$('phr').querySelector('textarea[data-id="'+id+'"]').value.trim(),top=set(),base=Stimme.data.settings,st={},o;
  VKEYS.forEach(function(k){var a=top[k]===undefined?'':top[k],b=base[k]===undefined?'':base[k];if(String(a)!==String(b))st[k]=a});
- if(isUk(id)&&st.tags)st.tags=st.tags.replace(/\[strong German accent\]\s*/,'');
+ if(isUk(id)){st.lang='uk';if(tagM(top.model_id))st.tags=[UA].concat((String(top.tags||'').match(/\[[^\]]+\]/g)||[]).filter(function(t){return!/ accent\]$/.test(t)})).slice(0,4).join(' ')}
  o=ov(id);if(o.lang)st.lang=o.lang;if(o.lead){st.lead=o.lead;st.lead_all=1}else if(base.lead)st.lead='';
  return{id:id,text:text,st:st,eff:Object.assign({},base,st)}}
+var UA='[strong Ukrainian accent]';
+/* Buchstaben, die es im Ukrainischen nicht gibt: damit wechselt die Stimme ins Russische */
+function notUk(t){return(String(t).match(/[ыэъёa-zäöüß]/gi)||[]).join(' ')}
 function isUk(id){return /Україн/.test(DB.phrases[id].game||'')}
 function cost(e,t){return t.length+(e.tags?e.tags.length+1:0)+(e.lead&&(e.lead_all||t.trim().split(/\s+/).length<=2)?e.lead.length+1:0)}
 var META={},LM={},IDX={};
@@ -173,7 +176,7 @@ function loadMeta(){post('meta').then(function(d){META=d.meta||{}}).catch(functi
 var DR={};
 function sig(id){var t=$('phr').querySelector('textarea[data-id="'+id+'"]').value.trim();var p=plan(id);return JSON.stringify([t,p.eff])}
 function mark(id,on){if(DR[id])DR[id].on=on;showMeta(id);var b=$('phr').querySelector('[data-v="'+id+'"]'),r=$('phr').querySelector('[data-p="'+id+'"]');if(b)b.classList[on?'add':'remove']('rdy');if(r)r.classList[on?'add':'remove']('dr')}
-function draft(id,btn){if(!Stimme.ready)return toast('Подожди, stimmen.json грузится','er');var text=$('phr').querySelector('textarea[data-id="'+id+'"]').value.trim();if(!text)return toast('Пустой текст','er');var sg=sig(id),eff=plan(id).eff;busy(btn,1);toast('⏳ Озвучиваю '+id+'…',null,0);
+function draft(id,btn){if(!Stimme.ready)return toast('Подожди, stimmen.json грузится','er');var text=$('phr').querySelector('textarea[data-id="'+id+'"]').value.trim();if(!text)return toast('Пустой текст','er');if(isUk(id)&&notUk(text))log('⚠ '+id+': в тексте не украинские буквы: '+notUk(text)+'. Голос может перейти на русский','er');var sg=sig(id),eff=plan(id).eff;busy(btn,1);toast('⏳ Озвучиваю '+id+'…',null,0);
  fetch('api/stimme?'+qs(eff,text)+'&_='+Date.now()).then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error('ElevenLabs '+r.status+' '+t.slice(0,120))});return r.arrayBuffer()}).then(function(buf){busy(btn,0);if(DR[id]&&DR[id].url)URL.revokeObjectURL(DR[id].url);var u=URL.createObjectURL(new Blob([buf],{type:'audio/mpeg'}));DR[id]={sig:sg,buf:buf,url:u,meta:metaOf(id,eff,text)};mark(id,true);var lw=$('phr').querySelector('[data-lw="'+id+'"]');if(lw)lw.style.display='block';toast('Дубль готов ▶ — если нравится, жми ⬆','ok',5000);au.src=u;var p=au.play();if(p&&p.catch)p.catch(function(){})}).catch(function(e){busy(btn,0);toast(e.message,'er',9000)})}
 function saveOne(id){var d=DR[id];if(!d||!d.on)return toast(d?'Текст или начало изменились: нажми ↻ ещё раз и послушай':'Сначала ↻ и послушай, потом ⬆','er',6000);saveDrafts([id])}
 function ask(title,text,ok){return new Promise(function(res){var m=document.createElement('div');m.className='mdl';m.innerHTML='<div class="mbx"><h3></h3><p></p><div class="mr"><button class="s" data-n="1">Отмена</button><button class="o" data-y="1"></button></div></div>';m.querySelector('h3').textContent=title;m.querySelector('p').textContent=text;m.querySelector('[data-y]').textContent=ok||'OK';function done(v){m.remove();res(v)}m.onclick=function(e){if(e.target===m||e.target.dataset.n)done(false);else if(e.target.dataset.y)done(true)};document.body.appendChild(m)})}

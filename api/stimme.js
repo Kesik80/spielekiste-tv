@@ -110,11 +110,17 @@ async function tts(text, s) {
   var sd = parseInt(s.seed, 10);
   if (isFinite(sd) && sd >= 0) body.seed = Math.min(4294967295, sd);
   if (LANG_MODELS.indexOf(model) >= 0) body.language_code = /^[a-z]{2}$/.test(String(s.lang || '')) ? s.lang : 'de';
+  else if (v4 && /^[a-z]{2}$/.test(String(s.lang || ''))) body.language_code = s.lang; // Ukrainisch ausdrücklich ansagen, sonst rät v4 bei kurzen Wörtern Russisch; Deutsch bleibt wie in YEVA ohne Angabe
   var voice = String(s.voice_id || '').replace(/[^A-Za-z0-9]/g, '');
   if (!voice) return { ok: false, status: 400, body: 'voice_id fehlt' };
   return withKeys(async function (key) {
     var go = function () { return fetch(API + '/text-to-speech/' + voice + (useLead ? '/with-timestamps' : '') + '?output_format=mp3_44100_128', { method: 'POST', headers: { 'xi-api-key': key, 'Content-Type': 'application/json', Accept: useLead ? 'application/json' : 'audio/mpeg' }, body: JSON.stringify(body) }); };
     var r = await go();
+    if (!r.ok && body.language_code && v4 && (r.status === 400 || r.status === 422)) { // falls das Modell die Sprachangabe doch ablehnt
+      var why = await r.text();
+      if (!/language/i.test(why)) return { ok: false, status: r.status, body: why.slice(0, 300) };
+      delete body.language_code; r = await go();
+    }
     if (!r.ok) return { ok: false, status: r.status, body: (await r.text()).slice(0, 300) };
     if (!useLead) return { ok: true, buf: Buffer.from(await r.arrayBuffer()) };
     var j = await r.json();
