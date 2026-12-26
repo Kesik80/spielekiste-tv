@@ -853,80 +853,199 @@
    }
   },
   "lob_1": {
-   "text": "Super!",
+   "text": "Zuper!",
    "game": "Zahlenbauer · Lob",
    "settings": {
-    "lead": "Das war ja",
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
     "stability": 0.9,
-    "similarity_boost": 0.15,
-    "style": 0.75,
-    "speed": 1.2
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "lob_2": {
    "text": "Toll gemacht!",
-   "game": "Zahlenbauer · Lob"
+   "game": "Zahlenbauer · Lob",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "lob_3": {
    "text": "Prima!",
-   "game": "Zahlenbauer · Lob"
+   "game": "Zahlenbauer · Lob",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "lob_4": {
    "text": "Bravo!",
-   "game": "Zahlenbauer · Lob"
+   "game": "Zahlenbauer · Lob",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "lob_5": {
    "text": "Das hast du fein gemacht!",
-   "game": "Zahlenbauer · Lob"
+   "game": "Zahlenbauer · Lob",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "hilfe_ok": {
    "text": "Drück auf den Knopf, dann kommt ein Würfel!",
-   "game": "Zahlenbauer · Hilfe"
+   "game": "Zahlenbauer · Hilfe",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "stufe": {
    "text": "Wow! Jetzt wird es ein bisschen schwerer!",
-   "game": "Zahlenbauer · Hilfe"
+   "game": "Zahlenbauer · Hilfe",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "und": {
-   "text": "und",
+   "text": "und.",
    "game": "Zahlenbauer · Hase",
    "settings": {
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
     "stability": 0.9,
-    "similarity_boost": 0.8,
-    "style": 0.85
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "sind": {
-   "text": "sind",
-   "game": "Zahlenbauer · Hase"
+   "text": "sind.",
+   "game": "Zahlenbauer · Hase",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "wiel": {
    "text": "Wie viele Würfel siehst du?",
-   "game": "Zahlenbauer · Hase"
+   "game": "Zahlenbauer · Hase",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "nochmal": {
    "text": "Zähl noch einmal!",
-   "game": "Zahlenbauer · Hase"
+   "game": "Zahlenbauer · Hase",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "zus": {
    "text": "Wie viele sind das zusammen?",
-   "game": "Zahlenbauer · Hase"
+   "game": "Zahlenbauer · Hase",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "hase_intro": {
    "text": "Der Hase möchte die Karotte holen. Baue ihm eine Treppe aus Würfeln!",
-   "game": "Zahlenbauer · Hase"
+   "game": "Zahlenbauer · Hase",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "de_00": {
-   "text": "Aa, wie Apfel!",
+   "text": "A, wie Apfel!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
     "stability": 0.9,
-    "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_00": {
@@ -937,12 +1056,14 @@
    "text": "B, wie Banane!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
     "stability": 0.9,
-    "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_01": {
@@ -953,12 +1074,14 @@
    "text": "Ce, wie Clown!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
     "stability": 0.9,
-    "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_02": {
@@ -969,8 +1092,14 @@
    "text": "D, wie Dino!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_03": {
@@ -981,12 +1110,14 @@
    "text": "E, wie Elefant!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
-    "stability": 0.85,
-    "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_04": {
@@ -997,8 +1128,14 @@
    "text": "F, wie Fisch!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_05": {
@@ -1009,12 +1146,14 @@
    "text": "G, wie Giraffee!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
-    "stability": 0.85,
-    "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_06": {
@@ -1025,12 +1164,14 @@
    "text": "Ha, wie Hase!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
     "stability": 0.9,
-    "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_07": {
@@ -1038,15 +1179,17 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_08": {
-   "text": "I, wie Igel!",
+   "text": "И, wie Igel!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
     "stability": 0.9,
-    "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_08": {
@@ -1057,8 +1200,14 @@
    "text": "Jot, wie Jacke!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_09": {
@@ -1069,12 +1218,14 @@
    "text": "K, wie Katze!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
-    "stability": 0.85,
-    "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_10": {
@@ -1085,8 +1236,14 @@
    "text": "L, wie Löwe!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_11": {
@@ -1097,8 +1254,14 @@
    "text": "M, wie Maus!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_12": {
@@ -1109,8 +1272,14 @@
    "text": "N, wie Nase!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_13": {
@@ -1121,8 +1290,14 @@
    "text": "O, wie Oma!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_14": {
@@ -1133,12 +1308,14 @@
    "text": "P, wie Pilz!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
-    "stability": 0.85,
-    "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_15": {
@@ -1146,11 +1323,17 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_16": {
-   "text": "Ku, wie Qualle!",
+   "text": "Q, wie Qualle!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_16": {
