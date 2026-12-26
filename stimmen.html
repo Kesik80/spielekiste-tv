@@ -66,7 +66,7 @@ button:active{transform:scale(.94);filter:brightness(1.5)}button.busy{opacity:.6
 </div>
 <div class="card">
 <h2 style="margin-top:0">Проверка и кэш</h2>
-<div><button class="g" id="bCheck">🔍 Проверить</button><button class="o" id="bGitMiss">🎙 Озвучить недостающие</button></div>
+<div><button class="g" id="bCheck">🔍 Проверить</button><button class="o" id="bGitMiss">🎙 Озвучить недостающие</button><button class="s" id="bHist" onclick="findDrafts()">♻️ Потерянные дубли из истории</button></div>
 <div id="chk" class="log"></div>
 <div style="margin-top:6px"><button id="bCopyS">Копировать настройки</button><button id="bCopyP">Копировать фразы</button><button class="s" id="bReset">Сброс</button></div>
 <details style="margin-top:8px"><summary style="color:#9fb0ff">Ещё</summary><button class="o" id="bZipMiss">⬇ Недостающие (zip)</button><button class="o" id="bZipAll">⬇ Все (zip)</button><button class="g" id="bGitAll">⬆ Озвучить заново ВСЕ (тратит баллы)</button></details>
@@ -287,6 +287,6 @@ $('bCheck').onclick=function(){check()};
 $('bZipAll').onclick=function(){makeZip(true)};$('bZipMiss').onclick=function(){makeZip(false)};$('bGitAll').onclick=function(){makeZip(true,true)};$('bGitMiss').onclick=function(){makeZip(false,true)};
 Stimme.init(function(){});
 </script>
-<script src="dubli.js"></script>
+<script src="dubli.js?2"></script>
 <script src="console.js"></script>
 </body></html>

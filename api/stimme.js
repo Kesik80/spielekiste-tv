@@ -165,8 +165,30 @@ module.exports = async function (req, res) {
         out.push(row);
       }
       // Übergang: eine noch offene ältere Werkstatt (ohne v=2) bekommt die Sammel-Speicherung dubli.js nachgeladen, damit Dubletten nicht verloren gehen
-      if (q.v !== '2') out.push({ key: '<img src="stimmen-192.png" style="display:none" onload="if(!window.DUB){var s=document.createElement(\'script\');s.src=\'dubli.js\';document.body.appendChild(s)}">', status: 200, used: 0, limit: 0, left: 0 });
+      if (q.v !== '2') out.push({ key: '<img src="stimmen-192.png" style="display:none" onload="if(window.DUB!==2){var s=document.createElement(\'script\');s.src=\'dubli.js?2\';document.body.appendChild(s)}">', status: 200, used: 0, limit: 0, left: 0 });
       return json(res, 200, { keys: out });
+    }
+    // Verlauf von ElevenLabs: schon bezahlte Aufnahmen zurückholen, kostet keine Zeichen
+    if (q.hist || q.hist_id) {
+      if (!pinOk(q)) return json(res, 401, { error: 'PIN falsch oder STIMME_PIN nicht gesetzt' });
+      var hk = keys();
+      if (q.hist_id) {
+        var ki = parseInt(q.k, 10), hid = String(q.hist_id).replace(/[^A-Za-z0-9_-]/g, '');
+        if (!hk[ki] || !hid) return json(res, 400, { error: 'hist_id/k fehlt' });
+        var ha = await fetch(API + '/history/' + hid + '/audio', { headers: { 'xi-api-key': hk[ki] } });
+        if (!ha.ok) return json(res, 502, { error: 'ElevenLabs ' + ha.status, detail: (await ha.text()).slice(0, 200) });
+        res.statusCode = 200; res.setHeader('Content-Type', 'audio/mpeg'); res.setHeader('Cache-Control', 'no-store');
+        return res.end(Buffer.from(await ha.arrayBuffer()));
+      }
+      var since = Math.floor(num(q.since, Date.now() / 1000 - 172800, 0, 4e9)), errs3 = [];
+      var parts = await Promise.all(hk.map(async function (key, k) {
+        try {
+          var hr = await fetch(API + '/history?page_size=1000&date_after_unix=' + since, { headers: { 'xi-api-key': key } });
+          if (!hr.ok) { errs3.push('…' + key.slice(-4) + ': ' + hr.status); return []; }
+          return ((await hr.json()).history || []).filter(function (x) { return x.text && x.date_unix >= since; }).map(function (x) { return { id: x.history_item_id, k: k, t: x.date_unix, voice_id: x.voice_id, voice: x.voice_name, model_id: x.model_id, settings: x.settings || {}, text: x.text }; });
+        } catch (e) { errs3.push('…' + key.slice(-4) + ': ' + e.message); return []; }
+      }));
+      return json(res, 200, { items: [].concat.apply([], parts), errors: errs3, keys: hk.length });
     }
     var text, s, preview = false;
     if (q.text) {
