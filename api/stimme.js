@@ -85,7 +85,7 @@ function mp3Cut(buf, cutSec, padSec, fromSec) {
 }
 
 var LANG_MODELS = ['eleven_v3', 'eleven_flash_v2_5', 'eleven_turbo_v2_5'];
-var PREMADE = [['CwhRBWXzGAHq8TQ4Fs17','Roger'],['FGY2WhTYpPnrIDTdsKH5','Laura'],['TX3LPaxmHKxFdv7VOQHJ','Liam'],['XrExE9yKIg1WjnnlVkGX','Matilda'],['bIHbv24MWmeRgasZH58o','Will'],['cgSgspJ2msm6clMCkdW9','Jessica'],['cjVigY5qzO86Huf0OWal','Eric'],['nPczCjzI2devNBz1zQrb','Brian'],['onwK4e9ZLuTAKqWW03F9','Daniel'],['pFZP5JQG7iQjIQuC4Bku','Lily'],['pqHfZKP75CvOlQylNhV4','Bill']];
+var PREMADE = [['Xb7hH8MSUJpSbSDYk0k2','Alice'],['hpp4J3VqNfWAUOO0d1Us','Bella'],['CwhRBWXzGAHq8TQ4Fs17','Roger'],['FGY2WhTYpPnrIDTdsKH5','Laura'],['TX3LPaxmHKxFdv7VOQHJ','Liam'],['XrExE9yKIg1WjnnlVkGX','Matilda'],['bIHbv24MWmeRgasZH58o','Will'],['cgSgspJ2msm6clMCkdW9','Jessica'],['cjVigY5qzO86Huf0OWal','Eric'],['nPczCjzI2devNBz1zQrb','Brian'],['onwK4e9ZLuTAKqWW03F9','Daniel'],['pFZP5JQG7iQjIQuC4Bku','Lily'],['pqHfZKP75CvOlQylNhV4','Bill']];
 
 async function tts(text, s) {
   var model = String(s.model_id || 'eleven_multilingual_v2').replace(/[^a-z0-9_]/g, '');
@@ -97,20 +97,24 @@ async function tts(text, s) {
   // Kurze Wörter ("elf") liest das Modell sonst englisch: ein deutsches Vorwort wird mitgesprochen und danach aus dem MP3 geschnitten (wie in YEVA)
   var led = String(s.lead || '').replace(/[^\p{L}\p{M} -]/gu, '').trim().slice(0, 30);
   var plain = String(text).replace(/[^\p{L}\p{M}]+/gu, ' ').trim();
+  // Stimmungs-Hinweise wie in YEVA, z. B. "[cheerful] [friendly]": nur v3/v4 verstehen sie, laut gelesen werden sie nicht
+  var tags = (v3 || v4) ? (String(s.tags || '').match(/\[[\p{L} ]{1,40}\]/gu) || []).slice(0, 4).join(' ') : '';
   var useLead = !!led && (plain.split(' ').length <= 2 || String(s.lead_all) === '1' || s.lead_all === true);
   if (useLead) led = led.charAt(0).toUpperCase() + led.slice(1);
   var head = String(text);
-  var body = { text: useLead ? led + ' ' + head : head, model_id: model, voice_settings: vs };
+  if (String(s.raw) === '1') { // ohne Schlusspunkt, Zahlwort klein: genau so schickt es YEVA
+    head = head.replace(/\s*[.…]+\s*$/, '');
+    if (/^(null|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|\p{L}+zehn|zwanzig)(\s|$)/iu.test(head)) head = head.charAt(0).toLowerCase() + head.slice(1);
+  }
+  var body = { text: (tags ? tags + ' ' : '') + (useLead ? led + ' ' + head : head), model_id: model, voice_settings: vs };
   var sd = parseInt(s.seed, 10);
   if (isFinite(sd) && sd >= 0) body.seed = Math.min(4294967295, sd);
-  var langTry = LANG_MODELS.indexOf(model) >= 0 || v4; // v4: language_code wird versucht, bei 400 ohne wiederholt
-  if (langTry) body.language_code = /^[a-z]{2}$/.test(String(s.lang || '')) ? s.lang : 'de';
+  if (LANG_MODELS.indexOf(model) >= 0) body.language_code = /^[a-z]{2}$/.test(String(s.lang || '')) ? s.lang : 'de';
   var voice = String(s.voice_id || '').replace(/[^A-Za-z0-9]/g, '');
   if (!voice) return { ok: false, status: 400, body: 'voice_id fehlt' };
   return withKeys(async function (key) {
     var go = function () { return fetch(API + '/text-to-speech/' + voice + (useLead ? '/with-timestamps' : '') + '?output_format=mp3_44100_128', { method: 'POST', headers: { 'xi-api-key': key, 'Content-Type': 'application/json', Accept: useLead ? 'application/json' : 'audio/mpeg' }, body: JSON.stringify(body) }); };
     var r = await go();
-    if (r.status === 400 && v4 && body.language_code) { delete body.language_code; r = await go(); }
     if (!r.ok) return { ok: false, status: r.status, body: (await r.text()).slice(0, 300) };
     if (!useLead) return { ok: true, buf: Buffer.from(await r.arrayBuffer()) };
     var j = await r.json();

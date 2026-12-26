@@ -42,10 +42,11 @@ module.exports = async function (req, res) {
         mpk.forEach(function (id) {
           if (!/^[A-Za-z0-9_]+$/.test(id) || !mp[id] || typeof mp[id] !== 'object') return;
           var m = {}, src = mp[id];
-          ['text', 'voice', 'voice_id', 'model_id', 'lead', 'lang', 'at'].forEach(function (k) { if (typeof src[k] === 'string') m[k] = src[k].slice(0, k === 'text' ? 300 : 100); });
+          ['text', 'voice', 'voice_id', 'model_id', 'lead', 'lang', 'tags', 'at'].forEach(function (k) { if (typeof src[k] === 'string') m[k] = src[k].slice(0, k === 'text' ? 300 : k === 'tags' ? 200 : 100); });
           ['stability', 'similarity_boost', 'style', 'speed'].forEach(function (k) { if (typeof src[k] === 'number' && isFinite(src[k])) m[k] = src[k]; });
           if (typeof src.use_speaker_boost === 'boolean') m.use_speaker_boost = src.use_speaker_boost;
           if (typeof src.lead_all === 'boolean') m.lead_all = src.lead_all;
+          if (src.raw) m.raw = 1;
           if (src.seed !== undefined && src.seed !== null && src.seed !== '') m.seed = String(src.seed).slice(0, 20);
           meta[id] = m;
         });

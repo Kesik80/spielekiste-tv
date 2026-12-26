@@ -21,6 +21,9 @@ button.g{background:#2e7d32}button.o{background:#ef6c00}button.s{background:#374
 .log{font:12px/1.4 monospace;white-space:pre-wrap;color:#b9c4ff;max-height:200px;overflow:auto}
 .ok{color:#6ee07a}.er{color:#ff7b7b}
 .v{float:right;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 8px}.chips button{margin:0;background:#141a33;border:2px solid #39426e;font-weight:normal;font-size:15px;padding:8px 12px;border-radius:20px;color:#b9c4ff}.chips button.on{background:#2a3f8c;border-color:#7fb0ff;color:#fff;font-weight:bold}
+.hn{font-size:12.5px;color:#9fb0ff;line-height:1.45;margin-top:5px}.lb{display:flex;justify-content:space-between;font-size:15px;color:#e8ecff;margin:12px 0 2px}.lb b{color:#7fd0ff}.lb i{font-style:normal;color:#8f9cd8;font-size:12px;flex:1;padding-left:8px}
+.yv{background:#141a33;border:1px solid #39426e;border-radius:12px;padding:10px;margin-top:8px}.yv.on{border-color:#6ee07a}.yv b{font-size:16px}.yv .hn{margin:2px 0 4px}.rc{background:#141a33;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:13.5px;line-height:1.5;color:#c9d2ff}.rc b{color:#fff}.rc button{margin:6px 0 0;padding:7px 12px;font-size:13px}.rc div+div{border-top:1px solid #2c3560;margin-top:8px;padding-top:8px}
 button:active{transform:scale(.94);filter:brightness(1.5)}button.busy{opacity:.6;pointer-events:none}
 #toast{position:fixed;left:10px;right:10px;bottom:14px;z-index:50;padding:12px 14px;border-radius:12px;background:#2b3466;color:#fff;font-weight:bold;box-shadow:0 6px 20px #0008;display:none}#toast.ok{background:#2e7d32}#toast.er{background:#c62828}
 </style></head><body>
@@ -35,25 +38,36 @@ button:active{transform:scale(.94);filter:brightness(1.5)}button.busy{opacity:.6
 </div>
 
 <div class="card">
-<h2 style="margin-top:0">Голос и настройки</h2>
-<label>Голос (стандартные)</label><select id="voice" style="display:none"></select><button type="button" id="vBtn" class="vb"></button><div id="vList" class="vl" style="display:none"></div><input id="voiceId" type="hidden">
-<label>Модель</label>
-<select id="model"><option value="eleven_flash_v2_5">Flash v2.5 — дёшево, немецкий жёстко</option><option value="eleven_multilingual_v2">Multilingual v2 — ровная</option><option value="eleven_turbo_v2_5">Turbo v2.5 — живее</option><option value="eleven_v3">v3 — эмоции (ровность 0/0.5/1)</option><option value="eleven_v4">v4 — новая (только ровность и похожесть)</option><option value="eleven_v4_turbo">v4 Turbo — быстрая</option></select>
-<details id="par" style="margin-top:10px"><summary id="parS" style="color:#9fb0ff;font-size:14px"></summary>
-<label>Stability <span class="v" id="vs"></span></label><input type="range" id="stability" min="0" max="1" step="0.05">
-<label>Similarity <span class="v" id="vsi"></span></label><input type="range" id="similarity_boost" min="0" max="1" step="0.05">
-<label>Style <span class="v" id="vst"></span></label><input type="range" id="style" min="0" max="1" step="0.05">
-<label>Speed <span class="v" id="vsp"></span></label><input type="range" id="speed" min="0.7" max="1.2" step="0.05">
-<label><input type="checkbox" id="boost" style="width:auto"> Speaker boost</label>
-</details>
-<label style="display:flex;gap:8px;align-items:center;color:#e8ecff;font-size:15px"><input type="checkbox" id="seedOn" style="width:auto"> Одно зерно на всю запись <span style="color:#9fb0ff;font-size:12px">повтор звучит так же</span></label>
-<div class="row"><input id="seed" inputmode="numeric" placeholder="число"><button class="s" id="seedRoll">🎲</button><button class="s" id="seedTest">Проверить</button></div>
-<label>Невидимое начало по умолчанию (говорится и вырезается; лечит «elf» по-английски). Включено само для фраз из 1–2 слов; у любой фразы в ⋯ можно включить или выключить галочкой</label><input id="lead" placeholder="sieben, пусто = выкл">
+<h2 style="margin-top:0">Голоса как в YEVA</h2>
+<div class="hn">Одно нажатие ставит голос и все настройки ровно как в YEVA. «Образец» играет запись из YEVA (бесплатно), «Проба» читает то же самое здесь: сравни на слух.</div>
+<div id="yv"></div>
 </div>
 
 <div class="card">
+<h2 style="margin-top:0">Голос и настройки</h2>
+<label>Голос (стандартные)</label><select id="voice" style="display:none"></select><button type="button" id="vBtn" class="vb"></button><div id="vList" class="vl" style="display:none"></div><input id="voiceId" type="hidden">
+<label>Модель</label>
+<select id="model"><option value="eleven_v4">v4 — новая (понимает настроение)</option><option value="eleven_v4_turbo">v4 Turbo — быстрая (понимает настроение)</option><option value="eleven_v3">v3 — эмоции (понимает настроение)</option><option value="eleven_flash_v2_5">Flash v2.5 — дёшево, немецкий жёстко</option><option value="eleven_turbo_v2_5">Turbo v2.5 — живее</option><option value="eleven_multilingual_v2">Multilingual v2 — ровная</option></select>
+<div id="moodBox"><div class="lb"><span>Настроение</span><i>можно несколько, до 4</i></div><div class="chips" id="mood"></div><input id="tags" placeholder="[cheerful] [friendly]" autocomplete="off"><div class="hn">Подсказка идёт перед фразой и вслух не читается, но её знаки тоже списываются. Можно дописать свою, например [proudly].</div></div>
+<div class="lb" style="margin-top:14px"><span>Как читать</span></div><div class="chips"><button data-ps="flat">😌 Ровно</button><button data-ps="live">🎭 Живо</button></div>
+<div class="lb"><span>Ровность</span><i>выше — меньше эмоций и разброса</i><b id="vs"></b></div><input type="range" id="stability" min="0" max="1" step="0.05">
+<div class="lb"><span>Похожесть на голос</span><i></i><b id="vsi"></b></div><input type="range" id="similarity_boost" min="0" max="1" step="0.05">
+<div id="oldPar"><div class="lb"><span>Артистичность</span><i></i><b id="vst"></b></div><input type="range" id="style" min="0" max="1" step="0.05">
+<div class="lb"><span>Скорость</span><i></i><b id="vsp"></b></div><input type="range" id="speed" min="0.7" max="1.2" step="0.05">
+<label class="lc"><input type="checkbox" id="boost"> усиление голоса (speaker boost)</label></div>
+<div class="hn" id="parN">Артистичность и скорость модель v4 не понимает, поэтому они скрыты.</div>
+<label class="lc" style="margin-top:12px"><input type="checkbox" id="raw"> Без точки в конце <span style="color:#9fb0ff;font-size:12px">«vier», а не «vier.»: так шлёт YEVA</span></label>
+<label class="lc"><input type="checkbox" id="seedOn"> Одно зерно на всю запись <span style="color:#9fb0ff;font-size:12px">повтор звучит так же</span></label>
+<div class="row"><input id="seed" inputmode="numeric" placeholder="число"><button class="s" id="seedRoll">🎲</button><button class="s" id="seedTest">Проверить</button></div>
+<label class="lc" style="margin-top:12px"><input type="checkbox" id="leadOn"> Невидимое немецкое начало <span style="color:#9fb0ff;font-size:12px">говорится и вырезается</span></label>
+<input id="lead" placeholder="sieben">
+<div class="hn">Помогает от «elf» по-английски, но меняет интонацию. С «Немецким акцентом» обычно не нужно, в голосах YEVA выключено. Включено: действует на фразы из 1–2 слов и на те, у которых своё начало задано в ⋯.</div>
+<div class="row" style="margin-top:12px"><input id="free" value="Das sind sieben Würfel!"><button class="o" id="bFree">▶ Проба</button></div>
+<button class="o" id="bAll" style="width:100%;margin-top:12px">🎙 Озвучить ВСЕ немецкие фразы этим голосом</button>
+<div class="hn">Одинаковый голос во всех играх. Уже записанное с теми же настройками пропускается, сохраняется по частям: если прервётся, нажми ещё раз.</div>
+</div>
+<div class="card">
 <h2 style="margin-top:0">Проверка и кэш</h2>
-<div class="row"><input id="free" value="Das sind sieben Würfel!"><button class="o" id="bFree">▶</button></div>
 <div><button class="g" id="bCheck">🔍 Проверить</button><button class="o" id="bGitMiss">🎙 Озвучить недостающие</button></div>
 <div id="chk" class="log"></div>
 <div style="margin-top:6px"><button id="bCopyS">Копировать настройки</button><button id="bCopyP">Копировать фразы</button><button class="s" id="bReset">Сброс</button></div>
@@ -65,23 +79,44 @@ button:active{transform:scale(.94);filter:brightness(1.5)}button.busy{opacity:.6
 <audio id="au"></audio><div id="toast"></div>
 <script>
 var $=function(i){return document.getElementById(i)},DB=null,au=$('au');
-var DEF={voice_id:"CwhRBWXzGAHq8TQ4Fs17",model_id:"eleven_flash_v2_5",stability:.5,similarity_boost:.75,style:.3,speed:.9,use_speaker_boost:true,lead:"sieben"};
+var DEF={voice_id:"CwhRBWXzGAHq8TQ4Fs17",model_id:"eleven_flash_v2_5",stability:.5,similarity_boost:.75,style:.3,speed:.9,use_speaker_boost:true,lead:"sieben",tags:"",raw:""};
+var VKEYS=['voice_id','model_id','stability','similarity_boost','style','speed','use_speaker_boost','seed','tags','raw'];
+/* Einstellungen aus YEVA: v4, ruhig 0.90, Ähnlichkeit 0.75, ohne Punkt, ohne Vorwort */
+var YT='[strong German accent] [cheerful] [friendly] [playfully]',YB={model_id:'eleven_v4',stability:.9,similarity_boost:.75,style:0,speed:1,use_speaker_boost:true,seed:'63016823',raw:1,leadOn:false};
+var YV=[{n:'Alice',e:'👩‍🏫',id:'Xb7hH8MSUJpSbSDYk0k2',w:'в YEVA слова с der',t:YT,f:'hund',x:'der Hund'},{n:'Matilda',e:'👩',id:'XrExE9yKIg1WjnnlVkGX',w:'в YEVA слова с die',t:YT,f:'katze',x:'die Katze'},{n:'Daniel',e:'👨',id:'onwK4e9ZLuTAKqWW03F9',w:'в YEVA числа и примеры',t:YT,f:'sieben',x:'sieben'}];
+var NM={};YV.forEach(function(v){NM[v.id]=v.n});NM.hpp4J3VqNfWAUOO0d1Us='Bella';function vname(id){return vnames()[id]||NM[id]||id}
+function tagM(m){return m==='eleven_v3'||String(m).indexOf('eleven_v4')===0}
 function pin(){return encodeURIComponent($('pin').value)}
 var tt=null;function toast(m,c,ms){var t=$('toast');t.textContent=m;t.className=c||'';t.style.display='block';clearTimeout(tt);if(ms!==0)tt=setTimeout(function(){t.style.display='none'},ms||2500)}
 function busy(b,on){if(b)b.classList[on?'add':'remove']('busy')}
 function log(m,c){toast(String(m).slice(0,120),c,c==='er'?6000:2500);var l=$('log');l.innerHTML+='<div class="'+(c||'')+'">'+String(m).replace(/</g,'&lt;')+'</div>';l.scrollTop=1e9}
-function set(){var o={voice_id:$('voiceId').value.trim()||DEF.voice_id,lead:$('lead').value.trim(),seed:$('seedOn').checked?$('seed').value.trim():'',model_id:$('model').value,stability:+$('stability').value,similarity_boost:+$('similarity_boost').value,style:+$('style').value,speed:+$('speed').value,use_speaker_boost:$('boost').checked};return o}
-function apply(s){s=Object.assign({},DEF,s||{});$('voiceId').value=s.voice_id;$('model').value=s.model_id;$('stability').value=s.stability;$('similarity_boost').value=s.similarity_boost;$('style').value=s.style;$('speed').value=s.speed;$('boost').checked=!!s.use_speaker_boost;$('lead').value=s.lead||'';$('seedOn').checked=s.seed!==''&&s.seed!=null&&!isNaN(+s.seed);$('seed').value=$('seedOn').checked?s.seed:($('seed').value||'');labels();marks();mpick()}
-function labels(){$('parS').textContent='Параметры: стаб '+$('stability').value+' · сходство '+$('similarity_boost').value+' · стиль '+$('style').value+' · скорость '+$('speed').value+' · boost '+($('boost').checked?'да':'нет');$('vs').textContent=$('stability').value;$('vsi').textContent=$('similarity_boost').value;$('vst').textContent=$('style').value;$('vsp').textContent=$('speed').value}
+function set(){var o={voice_id:$('voiceId').value.trim()||DEF.voice_id,lead:$('lead').value.trim(),seed:$('seedOn').checked?$('seed').value.trim():'',model_id:$('model').value,stability:+$('stability').value,similarity_boost:+$('similarity_boost').value,style:+$('style').value,speed:+$('speed').value,use_speaker_boost:$('boost').checked,tags:tagM($('model').value)?tagL().join(' '):'',raw:$('raw').checked?1:'',leadOn:$('leadOn').checked};if(!o.leadOn)o.lead='';return o}
+function apply(s){s=Object.assign({},DEF,s||{});$('voiceId').value=s.voice_id;$('model').value=s.model_id;$('stability').value=s.stability;$('similarity_boost').value=s.similarity_boost;$('style').value=s.style;$('speed').value=s.speed;$('boost').checked=!!s.use_speaker_boost;$('lead').value=s.lead||$('lead').value||'sieben';$('leadOn').checked=s.leadOn===undefined?!!s.lead:!!s.leadOn;$('raw').checked=String(s.raw)==='1';$('tags').value=s.tags||'';$('seedOn').checked=s.seed!==''&&s.seed!=null&&!isNaN(+s.seed);$('seed').value=$('seedOn').checked?s.seed:($('seed').value||'');labels();marks();mpick();paintMood()}
+function n2(v){return(+v).toFixed(2)}
+function labels(){var m=$('model').value,v4=m.indexOf('eleven_v4')===0;$('moodBox').style.display=tagM(m)?'':'none';$('oldPar').style.display=v4?'none':'';$('parN').style.display=v4?'':'none';$('vs').textContent=n2($('stability').value);$('vsi').textContent=n2($('similarity_boost').value);$('vst').textContent=n2($('style').value);$('vsp').textContent=n2($('speed').value);paintY()}
+/* Stimmung */
+var MOODS=[['[cheerful]','😊 Весело'],['[friendly]','🙂 Дружелюбно'],['[warmly]','🤗 Тепло'],['[calm]','😌 Спокойно'],['[playfully]','😜 Игриво'],['[curious]','🤔 С интересом'],['[excited]','🤩 Восторженно'],['[softly]','🪶 Мягко'],['[strong German accent]','🇩🇪 Немецкий акцент']];
+function tagL(){return($('tags').value.match(/\[[^\]]+\]/g)||[]).slice(0,4)}
+function paintMood(){var h=tagL();$('mood').innerHTML=MOODS.map(function(m){return'<button type="button" data-tag="'+m[0]+'"'+(h.indexOf(m[0])>=0?' class="on"':'')+'>'+m[1]+'</button>'}).join('');paintY()}
+$('mood').onclick=function(e){var c=e.target.dataset.tag;if(!c)return;var h=tagL(),i=h.indexOf(c);if(i>=0)h.splice(i,1);else{if(h.length>=4)return toast('Не больше четырёх подсказок','er');if(c.indexOf('German')>0)h.unshift(c);else h.push(c)}$('tags').value=h.join(' ');paintMood();save()};
+$('tags').oninput=function(){paintMood();save()};
+document.querySelectorAll('[data-ps]').forEach(function(b){b.onclick=function(){var f=b.dataset.ps==='flat';$('stability').value=f?.9:.5;$('similarity_boost').value=.75;$('style').value=0;$('speed').value=f?.95:1;labels();save();toast(f?'Ровно: 0.90 / 0.75':'Живо: 0.50 / 0.75','ok')}});
+/* Karten "wie in YEVA" */
+function yset(v){return Object.assign({},YB,{voice_id:v.id,tags:v.t})}
+function isY(v){var a=set(),b=yset(v);return a.voice_id===b.voice_id&&a.model_id===b.model_id&&a.stability===b.stability&&a.similarity_boost===b.similarity_boost&&a.tags===b.tags&&String(a.seed)===b.seed&&String(a.raw)==='1'&&!a.leadOn}
+function paintY(){$('yv').innerHTML=YV.map(function(v,i){var on=isY(v);return'<div class="yv'+(on?' on':'')+'"><b>'+v.e+' '+v.n+'</b> '+(on?'<span class="ok">✓ выбран</span>':'')+'<div class="hn">'+v.w+'</div><button class="g" data-ys="'+i+'">Выбрать</button><button class="s" data-yo="'+i+'">▶ Образец</button><button class="o" data-yp="'+i+'">▶ Проба</button></div>'}).join('')}
+$('yv').onclick=function(e){var d=e.target.dataset,v;if(d.ys!==undefined){v=YV[d.ys];apply(yset(v));save();toast(v.n+': настройки YEVA включены ✓','ok')}
+ if(d.yo!==undefined){v=YV[d.yo];play('https://yevaspiele.vercel.app/voice/de/'+v.f+'.mp3')}
+ if(d.yp!==undefined){v=YV[d.yp];play('api/stimme?'+qs(Object.assign(yset(v),{lead:''}),v.x)+'&_='+Date.now())}};
 ['stability','similarity_boost','style','speed'].forEach(function(i){$(i).oninput=function(){labels();save()}});
-$('boost').addEventListener('change',labels);$('model').onchange=$('boost').onchange=$('lead').onchange=$('seedOn').onchange=$('seed').onchange=save;
+$('model').addEventListener('change',labels);['raw','leadOn'].forEach(function(i){$(i).addEventListener('change',function(){labels();save()})});$('model').onchange=$('boost').onchange=$('lead').onchange=$('seedOn').onchange=$('seed').onchange=save;
 $('seedRoll').onclick=function(){$('seed').value=Math.floor(Math.random()*90000000)+10000000;$('seedOn').checked=true;save();toast('Новое зерно '+$('seed').value,'ok')};
 $('seedTest').onclick=function(){var s=set();if(!s.seed){$('seed').value=$('seed').value||String(Math.floor(Math.random()*90000000)+10000000);$('seedOn').checked=true;s=set();save()}var u='api/stimme?'+qs(s,$('free').value);toast('⏳ Проверка зерна '+s.seed+'…',null,0);Promise.all([fetch(u+'&_=1'),fetch(u+'&_=2')]).then(function(rs){if(!rs[0].ok||!rs[1].ok)throw new Error('API '+rs[0].status+'/'+rs[1].status);return Promise.all(rs.map(function(r){return r.arrayBuffer()}))}).then(function(b){var x=new Uint8Array(b[0]),y=new Uint8Array(b[1]),same=x.length===y.length;for(var i=0;same&&i<x.length;i++)if(x[i]!==y[i])same=false;log(same?'✓ два дубля совпали байт в байт — зерно работает':'✗ дубли разные — модель не держит зерно ('+x.length+' и '+y.length+' байт)',same?'ok':'er')}).catch(function(e){log(e.message,'er')})};
 function vtags(){try{return JSON.parse(localStorage.getItem('st_vtag'))||{}}catch(e){return{}}}
 function vnames(){try{return JSON.parse(localStorage.getItem('st_vnames'))||{}}catch(e){return{}}}
 function fillVoices(list){var sel=$('voice');sel.innerHTML='';list.forEach(function(v){var o=document.createElement('option');o.value=v.id;o.textContent=v.name+(v.de?' (de)':'');sel.appendChild(o)});marks()}
 function marks(){var sel=$('voice'),id=$('voiceId').value,i,f=false;for(i=0;i<sel.options.length;i++)if(sel.options[i].value===id)f=true;
- if(!f&&id){var o=document.createElement('option');o.value=id;o.textContent=(vnames()[id]||id)+(vtags()[id]?' (de)':'');sel.insertBefore(o,sel.firstChild)}sel.value=id;pick()}
+ if(!f&&id){var o=document.createElement('option');o.value=id;o.textContent=vname(id)+(vtags()[id]?' (de)':'');sel.insertBefore(o,sel.firstChild)}sel.value=id;pick()}
 function pick(){var sel=$('voice'),h=[],i;for(i=0;i<sel.options.length;i++)h.push('<div data-v="'+sel.options[i].value+'"'+(sel.options[i].value===sel.value?' class="on"':'')+'>'+sel.options[i].textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>');$('vList').innerHTML=h.join('');$('vBtn').textContent=sel.selectedIndex>=0?sel.options[sel.selectedIndex].textContent:'—'}
 var mSel=$('model'),mB=document.createElement('button'),mL=document.createElement('div');mB.type='button';mB.className='vb';mL.className='vl';mL.style.display='none';mSel.style.display='none';mSel.parentNode.insertBefore(mB,mSel.nextSibling);mB.parentNode.insertBefore(mL,mB.nextSibling);
 function mpick(){var h=[],i;for(i=0;i<mSel.options.length;i++)h.push('<div data-m="'+i+'"'+(i===mSel.selectedIndex?' class="on"':'')+'>'+mSel.options[i].textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>');mL.innerHTML=h.join('');mB.textContent=mSel.selectedIndex>=0?mSel.options[mSel.selectedIndex].textContent:'—'}
@@ -93,12 +128,12 @@ $('vList').onclick=function(e){e.stopPropagation();var d=e.target.closest('[data
 document.addEventListener('click',function(){$('vList').style.display='none'});
 $('voice').onchange=function(){$('voiceId').value=$('voice').value;save();toast('Голос: '+$('voice').options[$('voice').selectedIndex].textContent+' ✓','ok')};
 $('pin').onchange=function(){try{localStorage.setItem('st_pin',$('pin').value)}catch(e){}};
-function save(){try{localStorage.setItem('st_set',JSON.stringify(set()))}catch(e){}}
-function qs(s,text){var q='text='+encodeURIComponent(text)+'&pin='+pin();for(var k in s)q+='&'+k+'='+encodeURIComponent(s[k]);return q}
+function save(){try{localStorage.setItem('st_set',JSON.stringify(set()))}catch(e){}paintY()}
+function qs(s,text){var q='text='+encodeURIComponent(text)+'&pin='+pin();for(var k in s)if(k!=='leadOn')q+='&'+k+'='+encodeURIComponent(s[k]);return q}
 au.onplaying=function(){toast('▶ играет','ok',1500)};au.onended=function(){toast('Готово',null,1000)};au.onwaiting=function(){};
 function play(url){toast('⏳ Загружаю звук…',null,0);au.src=url;var p=au.play();if(p&&p.catch)p.catch(function(e){log('play: '+e.message,'er')})}
 function preview(text,over){play('api/stimme?'+qs(Object.assign(set(),over||{}),text)+'&_='+Date.now())}
-au.onerror=function(){fetch(au.src).then(function(r){return r.text()}).then(function(t){log('Ошибка: '+t.slice(0,200),'er')}).catch(function(){})};
+au.onerror=function(){if(/^https:\/\/yeva/.test(au.src)&&au.src.indexOf(location.host)<0)return log('Образец из YEVA не загрузился','er');fetch(au.src).then(function(r){return r.text()}).then(function(t){log('Ошибка: '+t.slice(0,200),'er')}).catch(function(){})};
 $('bFree').onclick=function(){preview($('free').value)};
 function j(url,cb){fetch(url).then(function(r){return r.text().then(function(t){var d;try{d=JSON.parse(t)}catch(e){d=t}cb(r.ok,d,r.status)})}).catch(function(e){cb(false,e.message,0)})}
 function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')}
@@ -115,25 +150,38 @@ function ov(id){var p=DB.phrases[id],o=Object.assign({},p.settings||{}),r=$('phr
  if(cb.checked===d.on&&(!cb.checked||wd===d.word||!wd))return o;
  if(cb.checked){o.lead=wd||d.word||$('lead').value.trim()||'sieben';if(txt.split(/\s+/).length>2||o.lead_all)o.lead_all=1}else{o.lead='';delete o.lead_all}
  return o}
-var META={},LM={};
-function metaOf(id,eff,text){var vn=vnames()[eff.voice_id]||'',m={text:text,voice:vn,voice_id:eff.voice_id,model_id:eff.model_id,stability:+eff.stability,similarity_boost:+eff.similarity_boost,style:+eff.style,speed:+eff.speed,use_speaker_boost:eff.use_speaker_boost===true||eff.use_speaker_boost==='true'||eff.use_speaker_boost===1,at:new Date().toISOString()};
- if(eff.seed!==undefined&&eff.seed!==null&&eff.seed!=='')m.seed=String(eff.seed);if(eff.lead)m.lead=eff.lead;if(eff.lead_all)m.lead_all=true;if(eff.lang)m.lang=eff.lang;return m}
+/* st = was gespeichert wird (nur Abweichungen von stimmen.json), eff = was gesprochen wird */
+function plan(id){var text=$('phr').querySelector('textarea[data-id="'+id+'"]').value.trim(),top=set(),base=Stimme.data.settings,st={},o;
+ VKEYS.forEach(function(k){var a=top[k]===undefined?'':top[k],b=base[k]===undefined?'':base[k];if(String(a)!==String(b))st[k]=a});
+ if(isUk(id)&&st.tags)st.tags=st.tags.replace(/\[strong German accent\]\s*/,'');
+ o=ov(id);if(o.lang)st.lang=o.lang;if(top.leadOn){if('lead' in o)st.lead=o.lead;else if(top.lead!==base.lead)st.lead=top.lead;if(o.lead_all)st.lead_all=1}else if(base.lead)st.lead='';
+ return{id:id,text:text,st:st,eff:Object.assign({},base,st)}}
+function isUk(id){return /Україн/.test(DB.phrases[id].game||'')}
+function cost(e,t){return t.length+(e.tags?e.tags.length+1:0)+(e.lead&&(e.lead_all||t.trim().split(/\s+/).length<=2)?e.lead.length+1:0)}
+var META={},LM={},IDX={};
+function metaOf(id,eff,text){var vn=vname(eff.voice_id),m={text:text,voice:vn,voice_id:eff.voice_id,model_id:eff.model_id,stability:+eff.stability,similarity_boost:+eff.similarity_boost,style:+eff.style,speed:+eff.speed,use_speaker_boost:eff.use_speaker_boost===true||eff.use_speaker_boost==='true'||eff.use_speaker_boost===1,at:new Date().toISOString()};
+ if(eff.seed!==undefined&&eff.seed!==null&&eff.seed!=='')m.seed=String(eff.seed);if(eff.lead)m.lead=eff.lead;if(eff.lead_all)m.lead_all=true;if(eff.lang)m.lang=eff.lang;if(eff.tags)m.tags=eff.tags;if(String(eff.raw)==='1')m.raw=1;return m}
 function effOf(id){return Object.assign({},Stimme.data.settings,Stimme.data.phrases[id].settings)}
 function metaLine(m){if(!m)return'Нет данных: озвучена до появления этой записи. Нажми ↻, послушай, затем ⬆ — данные запишутся.';if(m.model_id==='-')return'Готовая запись, взята из проекта YEVA. Если озвучить заново, голос может отличаться от остальных примеров.';var d=m.at?new Date(m.at):null,ds=d&&!isNaN(d)?pad2(d.getDate())+'.'+pad2(d.getMonth()+1)+'.'+String(d.getFullYear()).slice(2)+' '+pad2(d.getHours())+':'+pad2(d.getMinutes()):'';
- return (m.voice||m.voice_id)+' · '+m.model_id+' · стаб '+m.stability+' · сходство '+m.similarity_boost+' · стиль '+m.style+' · скорость '+m.speed+' · boost '+(m.use_speaker_boost?'да':'нет')+' · зерно '+(m.seed||'нет')+(m.lead?' · начало «'+m.lead+'»'+(m.lead_all?' (для всех)':' (коротким)'):'')+(m.lang?' · язык '+m.lang:'')+(ds?' · '+ds:'')}
+ return recipe(m)+(ds?' · '+ds:'')}
+function recipe(m){var v4=String(m.model_id).indexOf('eleven_v4')===0;return(m.voice||vname(m.voice_id))+' · '+String(m.model_id).replace('eleven_','')+' · ровность '+n2(m.stability)+' · похожесть '+n2(m.similarity_boost)+(v4?'':' · артистичность '+n2(m.style)+' · скорость '+n2(m.speed))+' · зерно '+(m.seed||'нет')+(m.tags?' · '+m.tags:'')+(m.raw?' · без точки':'')+(m.lead?' · начало «'+m.lead+'»':'')+(m.lang?' · язык '+m.lang:'')}
+/* womit ist die Gruppe gerade vertont? */
+function paintRecipes(){if(!DB)return;var by=groupsOf();Object.keys(by).forEach(function(g,gi){var el=document.querySelector('[data-rc="'+gi+'"]');if(!el)return;var c={},no=0;by[g].forEach(function(id){var m=META[id];if(!m)return no++;var k=m.model_id==='-'?'Готовые записи из YEVA':recipe(m);(c[k]=c[k]||{n:0,id:id,at:'',y:m.model_id==='-'}).n++;if((m.at||'')>c[k].at)c[k].at=m.at||''});
+ var ks=Object.keys(c).sort(function(a,b){return c[b].n-c[a].n}),h=ks.slice(0,3).map(function(k){var d=c[k].at?new Date(c[k].at):null,p=k.split(' · ');return'<div>сейчас записано: <b>'+c[k].n+' из '+by[g].length+'</b>'+(d&&!isNaN(d)?', '+pad2(d.getDate())+'.'+pad2(d.getMonth()+1)+' '+pad2(d.getHours())+':'+pad2(d.getMinutes()):'')+'<br><b>'+esc(p[0])+'</b>'+(p.length>1?' · '+esc(p.slice(1).join(' · ')):'')+(c[k].y?'':'<br><button class="s" data-u="'+c[k].id+'">Вернуть эти настройки</button>')+'</div>'}).join('');
+ if(ks.length>3)h+='<div>и ещё вариантов: '+(ks.length-3)+'</div>';if(no)h+='<div>'+no+' из '+by[g].length+': записаны раньше, настройки не сохранились</div>';el.innerHTML=h+(ks.length+(no?1:0)>1?'<div style="color:#ffb74d">⚠ В группе разные голоса или настройки</div>':'')})}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function pad2(n){return n<10?'0'+n:''+n}
 function showMeta(id){var el=document.querySelector('[data-m="'+id+'"]');if(!el)return;var d=DR[id],t=metaLine(META[id]);if(d&&d.on)t='Дубль (ещё не в репозитории):\n'+metaLine(d.meta)+'\n\nВ репозитории сейчас:\n'+t;el.textContent=t}
-function loadMeta(){post('meta').then(function(d){META=d.meta||{}}).catch(function(){return fetch('stimmen/meta.json?t='+Date.now()).then(function(r){return r.ok?r.json():{}}).then(function(o){META=o}).catch(function(){})}).then(function(){for(var k in LM)if(!META[k]||(META[k].at||'')<(LM[k].at||''))META[k]=LM[k];Object.keys(Stimme.data.phrases).forEach(showMeta)})}
+function loadMeta(){post('meta').then(function(d){META=d.meta||{}}).catch(function(){return fetch('stimmen/meta.json?t='+Date.now()).then(function(r){return r.ok?r.json():{}}).then(function(o){META=o}).catch(function(){})}).then(function(){for(var k in LM)if(!META[k]||(META[k].at||'')<(LM[k].at||''))META[k]=LM[k];Object.keys(Stimme.data.phrases).forEach(showMeta);paintRecipes()})}
 var DR={};
-function sig(id){var t=$('phr').querySelector('textarea[data-id="'+id+'"]').value.trim();return JSON.stringify([t,Object.assign({},set(),ov(id))])}
+function sig(id){var t=$('phr').querySelector('textarea[data-id="'+id+'"]').value.trim();var p=plan(id);return JSON.stringify([t,p.eff])}
 function mark(id,on){if(DR[id])DR[id].on=on;showMeta(id);var b=$('phr').querySelector('[data-v="'+id+'"]'),r=$('phr').querySelector('[data-p="'+id+'"]');if(b)b.classList[on?'add':'remove']('rdy');if(r)r.classList[on?'add':'remove']('dr')}
-function draft(id,btn){var text=$('phr').querySelector('textarea[data-id="'+id+'"]').value.trim();if(!text)return toast('Пустой текст','er');var sg=sig(id),eff=Object.assign({},set(),ov(id));busy(btn,1);toast('⏳ Озвучиваю '+id+'…',null,0);
+function draft(id,btn){if(!Stimme.ready)return toast('Подожди, stimmen.json грузится','er');var text=$('phr').querySelector('textarea[data-id="'+id+'"]').value.trim();if(!text)return toast('Пустой текст','er');var sg=sig(id),eff=plan(id).eff;busy(btn,1);toast('⏳ Озвучиваю '+id+'…',null,0);
  fetch('api/stimme?'+qs(eff,text)+'&_='+Date.now()).then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error('ElevenLabs '+r.status+' '+t.slice(0,120))});return r.arrayBuffer()}).then(function(buf){busy(btn,0);if(DR[id]&&DR[id].url)URL.revokeObjectURL(DR[id].url);var u=URL.createObjectURL(new Blob([buf],{type:'audio/mpeg'}));DR[id]={sig:sg,buf:buf,url:u,meta:metaOf(id,eff,text)};mark(id,true);var lw=$('phr').querySelector('[data-lw="'+id+'"]');if(lw)lw.style.display='block';toast('Дубль готов ▶ — если нравится, жми ⬆','ok',5000);au.src=u;var p=au.play();if(p&&p.catch)p.catch(function(){})}).catch(function(e){busy(btn,0);toast(e.message,'er',9000)})}
 function saveOne(id,btn){
  if(!Stimme.ready)return toast('Подожди, stimmen.json грузится','er');
  var p=DB.phrases[id],text=$('phr').querySelector('textarea[data-id="'+id+'"]').value.trim();if(!text)return toast('Пустой текст','er');
- var o=ov(id),eff=Object.assign({},set(),o),base=Stimme.data.settings,stored=Object.assign({},o);
- ['voice_id','model_id','stability','similarity_boost','style','speed','use_speaker_boost','lead','seed'].forEach(function(k){if(!(k in stored)&&String(eff[k]===undefined?'':eff[k])!==String(base[k]===undefined?'':base[k]))stored[k]=eff[k]});
+ var stored=plan(id).st;
  var dr=DR[id],mm=dr&&dr.meta,mpatch;if(!dr||dr.sig!==sig(id))return toast(dr?'Текст или настройки изменились — нажми ↻ ещё раз и послушай':'Сначала ↻ — послушай, потом ⬆','er',6000);
  busy(btn,1);toast('⏳ Отправляю '+id+'…',null,0);
  Promise.resolve(dr.buf).then(function(buf){
@@ -141,43 +189,46 @@ function saveOne(id,btn){
   return post('blob',{b64:b64(new Uint8Array(buf))})}).then(function(bl){
   var old=Stimme.data.phrases[id];Stimme.data.phrases[id]={text:text,game:p.game,settings:stored};var key=Stimme.key(id),patch={};patch[id]=key;var pp={};pp[id]={text:text,settings:stored};mpatch={};mpatch[id]=mm;
   return post('commit',{files:[{path:'stimmen/'+id+'.mp3',sha:bl.sha}],idxPatch:patch,phrasePatch:pp,metaPatch:mpatch,message:'Озвучка: '+id+' переозвучена'}).catch(function(e){Stimme.data.phrases[id]=old;throw e})}).then(function(d){
-  p.text=text;p.settings=stored;META[id]=LM[id]=mm;delete DR[id];mark(id,false);busy(btn,0);toast('✓ '+id+' сохранена, коммит '+d.commit.slice(0,7),'ok',6000);setTimeout(function(){check(true)},1500)}).catch(function(e){busy(btn,0);toast(e.message,'er',9000)})}
+  p.text=text;p.settings=stored;META[id]=LM[id]=mm;IDX[id]=Stimme.key(id);paintRecipes();delete DR[id];mark(id,false);busy(btn,0);toast('✓ '+id+' сохранена, коммит '+d.commit.slice(0,7),'ok',6000);setTimeout(function(){check(true)},1500)}).catch(function(e){busy(btn,0);toast(e.message,'er',9000)})}
 function ask(title,text,ok){return new Promise(function(res){var m=document.createElement('div');m.className='mdl';m.innerHTML='<div class="mbx"><h3></h3><p></p><div class="mr"><button class="s" data-n="1">Отмена</button><button class="o" data-y="1"></button></div></div>';m.querySelector('h3').textContent=title;m.querySelector('p').textContent=text;m.querySelector('[data-y]').textContent=ok||'OK';function done(v){m.remove();res(v)}m.onclick=function(e){if(e.target===m||e.target.dataset.n)done(false);else if(e.target.dataset.y)done(true)};document.body.appendChild(m)})}
 var GA={};
-/* ganze Gruppe mit den Einstellungen von oben neu vertonen; fertige Aufnahmen gehen auch bei Abbruch ins Repo */
-function voiceGroup(gi,btn){
+/* Gruppe oder alles mit den Einstellungen von oben vertonen; alle 30 Aufnahmen ein Commit, damit nichts verloren geht */
+function voiceGroup(gi,btn){var by=groupsOf(),g=Object.keys(by)[gi];voiceIds('группа '+g,by[g],btn)}
+$('bAll').onclick=function(){if(DB)voiceIds('все немецкие фразы',Object.keys(DB.phrases).filter(function(id){return!isUk(id)}),$('bAll'))};
+function voiceIds(name,ids,btn){
  if(!Stimme.ready)return toast('Подожди, stimmen.json грузится','er');
- var by=groupsOf(),g=Object.keys(by)[gi],ids=by[g],top=set(),base=Stimme.data.settings,chars=0,jobs;
- jobs=ids.map(function(id){var text=$('phr').querySelector('textarea[data-id="'+id+'"]').value.trim(),o=ov(id),st={},eff;['lead','lead_all','lang'].forEach(function(k){if(k in o)st[k]=o[k]});
-  ['voice_id','model_id','stability','similarity_boost','style','speed','use_speaker_boost','seed'].forEach(function(k){if(String(top[k]===undefined?'':top[k])!==String(base[k]===undefined?'':base[k]))st[k]=top[k]});
-  if(!('lead' in st)&&top.lead!==base.lead)st.lead=top.lead;eff=Object.assign({},base,st);chars+=text.length+(eff.lead&&(eff.lead_all||text.split(/\s+/).length<=2)?eff.lead.length+1:0);return{id:id,text:text,st:st,eff:eff}}).filter(function(x){return x.text});
- ask('Озвучить группу','«'+g+'»: '+jobs.length+' фраз (≈'+chars+' знаков). Голос: '+$('vBtn').textContent+', модель: '+top.model_id+'. Все записи группы заменятся.','Озвучить').then(function(yes){
-  if(!yes)return toast('Отменено');busy(btn,1);var i=0,files=[],patch={},pp={},mp={},oldP={},err='',tries=0;
-  function finish(){
-   if(!files.length){busy(btn,0);return toast('Ничего не озвучено: '+err,'er',9000)}
-   toast('⏳ Создаю коммит…',null,0);jobs.forEach(function(x){if(mp[x.id]){oldP[x.id]=Stimme.data.phrases[x.id];Stimme.data.phrases[x.id]={text:x.text,game:g,settings:x.st};patch[x.id]=Stimme.key(x.id);pp[x.id]={text:x.text,settings:x.st}}});
-   post('commit',{files:files,idxPatch:patch,phrasePatch:pp,metaPatch:mp,message:'Озвучка: группа '+g+' ('+files.length+')'}).then(function(d){for(var k in mp){META[k]=LM[k]=mp[k];DB.phrases[k].text=pp[k].text;DB.phrases[k].settings=pp[k].settings;delete DR[k];mark(k,false)}busy(btn,0);if(err)log('Группа '+g+': сохранено '+files.length+' из '+jobs.length+'. '+err,'er');toast((err?'Сохранено '+files.length+' из '+jobs.length+', дальше ошибка: '+err:'✓ Группа озвучена: '+files.length)+', коммит '+d.commit.slice(0,7),err?'er':'ok',12000);setTimeout(function(){check(true)},1500)}).catch(function(e){for(var k in oldP)Stimme.data.phrases[k]=oldP[k];busy(btn,0);toast(e.message,'er',9000)})}
-  (function nx(){if(i>=jobs.length)return finish();var x=jobs[i];toast('⏳ '+(i+1)+' / '+jobs.length+' · '+x.id,null,0);
-   fetch('api/stimme?'+qs(x.eff,x.text)+'&_='+Date.now()).then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error(r.status+' '+t.slice(0,100))});return r.arrayBuffer()}).then(function(b){return post('blob',{b64:b64(new Uint8Array(b))})}).then(function(d){files.push({path:'stimmen/'+x.id+'.mp3',sha:d.sha});mp[x.id]=metaOf(x.id,x.eff,x.text);i++;tries=0;nx()}).catch(function(e){if(tries++<2){setTimeout(nx,1500*tries);return}err=x.id+': '+e.message;finish()})})()})}
+ busy(btn,1);toast('⏳ Смотрю, что уже записано…',null,0);
+ post('index').then(function(d){IDX=d.idx||{}}).then(function(){busy(btn,0);
+  var all=ids.map(plan).filter(function(x){return x.text}),jobs=all.filter(function(x){var o=Stimme.data.phrases[x.id],k;Stimme.data.phrases[x.id]={text:x.text,settings:x.st};k=Stimme.key(x.id);Stimme.data.phrases[x.id]=o;x.key=k;return !(set().seed&&IDX[x.id]===k)}),chars=0;
+  if(!jobs.length)return toast('Всё уже записано с этими настройками ✓','ok',5000);jobs.forEach(function(x){chars+=cost(x.eff,x.text)});
+  return ask('Озвучить: '+name,jobs.length+' фраз, ≈'+fmt(chars)+' знаков'+(all.length>jobs.length?' ('+(all.length-jobs.length)+' уже готовы)':'')+'. '+recipe(metaOf('',jobs[0].eff,''))+'. Старые записи заменятся.','Озвучить').then(function(yes){
+   if(!yes)return toast('Отменено');busy(btn,1);var lock=null,i=0,done=0,part=[],tries=0;try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){lock=l}).catch(function(){})}catch(e){}
+   function end(err){busy(btn,0);try{if(lock)lock.release()}catch(e){}if(err)log('Сохранено '+done+' из '+jobs.length+'. '+err,'er');toast(err?'Сохранено '+done+' из '+jobs.length+'. '+err:'✓ Озвучено: '+done+'. На сайте через минуту',err?'er':'ok',12000);paintRecipes();setTimeout(function(){check(true)},4000)}
+   function flush(next){if(!part.length)return next();var ps=part,files=[],ip={},pp={},mp={};part=[];ps.forEach(function(x){files.push({path:'stimmen/'+x.id+'.mp3',sha:x.sha});ip[x.id]=x.key;pp[x.id]={text:x.text,settings:x.st};mp[x.id]=metaOf(x.id,x.eff,x.text)});toast('⏳ Сохраняю '+(done+ps.length)+' из '+jobs.length+'…',null,0);
+    var go=function(n){return post('commit',{files:files,idxPatch:ip,phrasePatch:pp,metaPatch:mp,message:'Озвучка: '+name+' ('+ps.length+')'}).catch(function(e){if(n>0)return new Promise(function(r){setTimeout(r,2500)}).then(function(){return go(n-1)});throw e})};
+    go(2).then(function(){ps.forEach(function(x){var g=DB.phrases[x.id].game;Stimme.data.phrases[x.id]={text:x.text,game:g,settings:x.st};DB.phrases[x.id].text=x.text;DB.phrases[x.id].settings=x.st;IDX[x.id]=x.key;META[x.id]=LM[x.id]=mp[x.id];delete DR[x.id];mark(x.id,false)});done+=ps.length;next()}).catch(function(e){end('GitHub: '+e.message)})}
+   (function nx(){if(i>=jobs.length)return flush(function(){end('')});if(part.length>=30)return flush(nx);var x=jobs[i];toast('⏳ '+(i+1)+' / '+jobs.length+' · '+x.id,null,0);
+    fetch('api/stimme?'+qs(x.eff,x.text)+'&_='+Date.now()).then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error(r.status+' '+t.slice(0,140))});return r.arrayBuffer()}).then(function(b){return post('blob',{b64:b64(new Uint8Array(b))})}).then(function(d){x.sha=d.sha;part.push(x);i++;tries=0;nx()}).catch(function(e){if(tries++<3){setTimeout(nx,2000*tries);return}var m=x.id+': '+e.message;flush(function(){end(m)})})})()})
+ }).catch(function(e){busy(btn,0);toast(e.message,'er',9000)})}
 function groupLead(gi,on,cb){var by=groupsOf(),g=Object.keys(by)[gi],ids=by[g],inp=$('phr').querySelector('[data-gw="'+gi+'"]'),wd=inp.value.trim();
  if(on&&!wd){cb.checked=false;return toast('Впиши слово или фразу','er')}
  var old=GA[gi]||wd,pp={},ns={};
  ids.forEach(function(id){var sp=Stimme.data.phrases[id],st=Object.assign({},sp.settings||{});if(on){st.lead=wd;st.lead_all=1}else if(st.lead_all&&st.lead===old){delete st.lead;delete st.lead_all}ns[id]=st;pp[id]={text:sp.text,settings:st}});
  cb.disabled=true;toast('⏳ Записываю в репозиторий…',null,0);
  post('commit',{files:[],phrasePatch:pp,message:on?'Озвучка: начало «'+wd+'» для группы '+g:'Озвучка: начало снято у группы '+g}).then(function(d){ids.forEach(function(id){Stimme.data.phrases[id].settings=ns[id];DB.phrases[id].settings=ns[id];var r=$('phr'),ld=leadDef(id);r.querySelector('[data-l="'+id+'"]').value=ld.word||wd;r.querySelector('[data-lc="'+id+'"]').checked=ld.on});GA[gi]=on?wd:'';cb.disabled=false;toast((on?'✓ Включено для группы':'✓ Выключено для группы')+', коммит '+d.commit.slice(0,7)+'. Звук не менялся — теперь «Проверить» и «Озвучить недостающие»','ok',8000);setTimeout(function(){check(true)},1500)}).catch(function(e){cb.disabled=false;cb.checked=!on;toast(e.message,'er',9000)})}
-function costOf(id){var e=effOf(id),t=Stimme.data.phrases[id].text;return t.length+(e.lead&&(e.lead_all||t.trim().split(/\s+/).length<=2)?e.lead.length+1:0)}
+function costOf(id){return cost(effOf(id),Stimme.data.phrases[id].text)}
 function groupsOf(){var by={};Object.keys(DB.phrases).forEach(function(id){var g=DB.phrases[id].game||'Прочее';(by[g]=by[g]||[]).push(id)});return by}
 function build(){
  var by={},ids=Object.keys(DB.phrases),h='';
  ids.forEach(function(id){var g=DB.phrases[id].game||'Прочее';(by[g]=by[g]||[]).push(id)});
- var gs=Object.keys(by);gs.forEach(function(g,gi){var dw=/Deutsch · Buchstabe/.test(g)?'Der deutsche Buchstabe':/Українська · Буква/.test(g)?'Українська літера':'';h+='<details class="card"><summary style="color:#9fb0ff;font-size:17px;font-weight:bold">'+g.replace(/</g,'&lt;')+' ('+by[g].length+')</summary><details class="gl"><summary>невидимое начало для всей группы</summary><label class="lc"><input type="checkbox" data-gc="'+gi+'"> включить для всех фраз группы</label><div class="row"><input data-gw="'+gi+'" value="'+dw+'" placeholder="слово или фраза (говорится и вырезается)"></div><div class="mt" style="margin-bottom:6px">Галочка записывает начало в настройки всех фраз группы, снятие возвращает как было. Звук не меняется, пока не озвучишь.</div></details><button class="o" data-gv="'+gi+'">🎙 Озвучить группу голосом и настройками сверху</button>';
+ var gs=Object.keys(by);gs.forEach(function(g,gi){var dw=/Deutsch · Buchstabe/.test(g)?'Der deutsche Buchstabe':/Українська · Буква/.test(g)?'Українська літера':'';h+='<details class="card"><summary style="color:#9fb0ff;font-size:17px;font-weight:bold">'+g.replace(/</g,'&lt;')+' ('+by[g].length+')</summary><div class="rc" data-rc="'+gi+'"></div><button class="o" data-gv="'+gi+'">🎙 Озвучить группу голосом и настройками сверху</button><details class="gl" style="margin-top:8px"><summary>невидимое начало для всей группы</summary><label class="lc"><input type="checkbox" data-gc="'+gi+'"> включить для всех фраз группы</label><div class="row"><input data-gw="'+gi+'" value="'+dw+'" placeholder="слово или фраза (говорится и вырезается)"></div><div class="mt" style="margin-bottom:6px">Галочка записывает начало в настройки всех фраз группы, снятие возвращает как было. Звук не меняется, пока не озвучишь.</div></details>';
   by[g].forEach(function(id){h+='<div class="ph"><div class="id" data-s="'+id+'">'+id+'</div><div class="row"><textarea data-id="'+id+'" rows="1"></textarea><button class="ib g" data-g="'+id+'" title="как в игре"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" stroke="none" style="pointer-events:none;display:block;margin:auto"><path d="M8 5v14l11-7z"/></svg></button><button class="ib" data-p="'+id+'" title="пробный дубль с текущими настройками"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none;display:block;margin:auto"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg></button><button class="ib o" data-v="'+id+'" title="озвучить и сохранить в репозиторий"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></button><button class="ib s" data-t="'+id+'" title="невидимое начало"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" stroke="none" style="pointer-events:none;display:block;margin:auto"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div><div data-lw="'+id+'" style="margin-top:4px;display:none"><label class="lc"><input type="checkbox" data-lc="'+id+'"> невидимое начало</label><div class="row"><input data-l="'+id+'" placeholder="слово (говорится и вырезается)"></div><div class="mt"><span data-m="'+id+'"></span> <button class="s mb" data-u="'+id+'">в настройки</button></div></div></div>'});h+='</details>'});
  $('phr').innerHTML=h;
  ids.forEach(function(id){var p=DB.phrases[id],r=$('phr');r.querySelector('textarea[data-id="'+id+'"]').value=p.text;var s=p.settings||{};var ld=leadDef(id);r.querySelector('[data-l="'+id+'"]').value=ld.word;r.querySelector('[data-lc="'+id+'"]').checked=ld.on});
  Object.keys(groupsOf()).forEach(function(g,gi){var ids=groupsOf()[g],inp=$('phr').querySelector('[data-gw="'+gi+'"]'),c=$('phr').querySelector('[data-gc="'+gi+'"]'),w=inp.value.trim(),sets=ids.map(function(id){return DB.phrases[id].settings||{}}),all=ids.length&&sets.every(function(x){return x.lead_all&&x.lead===w});if(!all){var l0=sets[0]&&sets[0].lead_all?sets[0].lead:'';if(l0&&sets.every(function(x){return x.lead_all&&x.lead===l0})){inp.value=l0;w=l0;all=true}}c.checked=!!(w&&all);if(c.checked)GA[gi]=w});
  $('phr').onchange=function(e){var t=e.target,id=t.dataset.lc;if(id&&DR[id])mark(id,false);if(t.dataset.gc!==undefined)groupLead(+t.dataset.gc,t.checked,t);if(t.dataset.gw!==undefined){var c=$('phr').querySelector('[data-gc="'+t.dataset.gw+'"]');if(c&&c.checked)groupLead(+t.dataset.gw,true,c)}};
  $('phr').oninput=function(e){var id=e.target.dataset.id||e.target.dataset.l;if(id&&DR[id])mark(id,false)};
- $('phr').onclick=function(e){var b=e.target;if(b.dataset.gv!==undefined)return voiceGroup(+b.dataset.gv,b);if(b.dataset.p)draft(b.dataset.p,b);if(b.dataset.g){play(Stimme.ready?Stimme.url(b.dataset.g):'api/stimme?id='+b.dataset.g+'&v='+Date.now())}if(b.dataset.v)saveOne(b.dataset.v,b);if(b.dataset.u){var mu=META[b.dataset.u];if(!mu||mu.model_id==='-')return toast('Нет сохранённых настроек для этой фразы','er');apply({voice_id:mu.voice_id,model_id:mu.model_id,stability:mu.stability,similarity_boost:mu.similarity_boost,style:mu.style,speed:mu.speed,use_speaker_boost:mu.use_speaker_boost,lead:mu.lead||'',seed:mu.seed||''});save();toast('Настройки фразы '+b.dataset.u+' перенесены наверх ✓','ok')}if(b.dataset.t){var w=$('phr').querySelector('[data-lw="'+b.dataset.t+'"]');w.style.display=w.style.display==='none'?'block':'none'}};
+ $('phr').onclick=function(e){var b=e.target;if(b.dataset.gv!==undefined)return voiceGroup(+b.dataset.gv,b);if(b.dataset.p)draft(b.dataset.p,b);if(b.dataset.g){play(Stimme.ready?Stimme.url(b.dataset.g):'api/stimme?id='+b.dataset.g+'&v='+Date.now())}if(b.dataset.v)saveOne(b.dataset.v,b);if(b.dataset.u){var mu=META[b.dataset.u];if(!mu||mu.model_id==='-')return toast('Нет сохранённых настроек для этой фразы','er');apply({voice_id:mu.voice_id,model_id:mu.model_id,stability:mu.stability,similarity_boost:mu.similarity_boost,style:mu.style,speed:mu.speed,use_speaker_boost:mu.use_speaker_boost,lead:mu.lead||'',leadOn:!!mu.lead,tags:mu.tags||'',raw:mu.raw||'',seed:mu.seed||''});window.scrollTo({top:$('voiceId').parentNode.offsetTop-10,behavior:'smooth'});save();toast('Настройки фразы '+b.dataset.u+' перенесены наверх ✓','ok')}if(b.dataset.t){var w=$('phr').querySelector('[data-lw="'+b.dataset.t+'"]');w.style.display=w.style.display==='none'?'block':'none'}};
  $('phr').oninput=function(e){var t=e.target,id=t.dataset.id||t.dataset.l;if(t.dataset.id)DB.phrases[t.dataset.id].text=t.value;if(id&&DR[id])mark(id,false)}}
 (function init(){
  try{$('pin').value=localStorage.getItem('st_pin')||''}catch(e){}
@@ -240,7 +291,7 @@ function makeZip(all,git){
 function check(quiet){
  if(!Stimme.ready){toast('Подожди, stimmen.json ещё грузится','er');return}
  var b=$('bCheck');busy(b,1);if(!quiet)toast('⏳ Смотрю репозиторий…',null,0);loadMeta();
- post('index').then(function(d){return d.idx||{}}).catch(function(e){log('GitHub: '+e.message+' — смотрю опубликованный сайт','er');return fetch('stimmen/index.json?t='+Date.now()).then(function(r){return r.ok?r.json():{}}).catch(function(){return{}})}).then(function(idx){
+ post('index').then(function(d){return d.idx||{}}).catch(function(e){log('GitHub: '+e.message+' — смотрю опубликованный сайт','er');return fetch('stimmen/index.json?t='+Date.now()).then(function(r){return r.ok?r.json():{}}).catch(function(){return{}})}).then(function(idx){IDX=idx;
   busy(b,0);var ids=Object.keys(Stimme.data.phrases),ok=0,old=[],nw=[],chars=0,groups={};
   ids.forEach(function(id){var st=idx[id]===Stimme.key(id)?'ok':idx[id]?'old':'new';if(st==='ok')ok++;else{(st==='old'?old:nw).push(id);chars+=costOf(id);var g=Stimme.data.phrases[id].game||'Прочее';groups[g]=(groups[g]||0)+1}
    var el=document.querySelector('.ph .id[data-s="'+id+'"]');if(el)el.innerHTML=id+' <b style="color:'+(st==='ok'?'#6ee07a':st==='old'?'#ffb74d':'#ff7b7b')+'">'+(st==='ok'?'✓ в репозитории':st==='old'?'⟳ изменена':'✗ нет')+'</b>'});
