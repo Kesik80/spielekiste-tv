@@ -434,123 +434,423 @@
   },
   "baue_11": {
    "text": "Baue die Zahl elf!",
-   "game": "Zahlenbauer · Aufgabe"
+   "game": "Zahlenbauer · Aufgabe",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "baue_12": {
    "text": "Baue die Zahl zwölf!",
-   "game": "Zahlenbauer · Aufgabe"
+   "game": "Zahlenbauer · Aufgabe",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "baue_13": {
    "text": "Baue die Zahl dreizehn!",
-   "game": "Zahlenbauer · Aufgabe"
+   "game": "Zahlenbauer · Aufgabe",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "baue_14": {
    "text": "Baue die Zahl vierzehn!",
-   "game": "Zahlenbauer · Aufgabe"
+   "game": "Zahlenbauer · Aufgabe",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "baue_15": {
    "text": "Baue die Zahl fünfzehn!",
-   "game": "Zahlenbauer · Aufgabe"
+   "game": "Zahlenbauer · Aufgabe",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "baue_16": {
    "text": "Baue die Zahl sechzehn!",
-   "game": "Zahlenbauer · Aufgabe"
+   "game": "Zahlenbauer · Aufgabe",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "baue_17": {
    "text": "Baue die Zahl siebzehn!",
-   "game": "Zahlenbauer · Aufgabe"
+   "game": "Zahlenbauer · Aufgabe",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "baue_18": {
    "text": "Baue die Zahl achtzehn!",
-   "game": "Zahlenbauer · Aufgabe"
+   "game": "Zahlenbauer · Aufgabe",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "baue_19": {
    "text": "Baue die Zahl neunzehn!",
-   "game": "Zahlenbauer · Aufgabe"
+   "game": "Zahlenbauer · Aufgabe",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "baue_20": {
    "text": "Baue die Zahl zwanzig!",
-   "game": "Zahlenbauer · Aufgabe"
+   "game": "Zahlenbauer · Aufgabe",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "das_1": {
    "text": "Das ist ein Würfel!",
-   "game": "Zahlenbauer · Ergebnis"
+   "game": "Zahlenbauer · Ergebnis",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "das_2": {
    "text": "Das sind zwei Würfel!",
-   "game": "Zahlenbauer · Ergebnis"
+   "game": "Zahlenbauer · Ergebnis",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "das_3": {
    "text": "Das sind drei Würfel!",
-   "game": "Zahlenbauer · Ergebnis"
+   "game": "Zahlenbauer · Ergebnis",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "das_4": {
    "text": "Das sind vier Würfel!",
-   "game": "Zahlenbauer · Ergebnis"
+   "game": "Zahlenbauer · Ergebnis",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "das_5": {
    "text": "Das sind fünf Würfel!",
-   "game": "Zahlenbauer · Ergebnis"
+   "game": "Zahlenbauer · Ergebnis",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "das_6": {
    "text": "Das sind sechs Würfel!",
-   "game": "Zahlenbauer · Ergebnis"
+   "game": "Zahlenbauer · Ergebnis",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "das_7": {
    "text": "Das sind sieben Würfel!",
-   "game": "Zahlenbauer · Ergebnis"
+   "game": "Zahlenbauer · Ergebnis",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "das_8": {
    "text": "Das sind acht Würfel!",
-   "game": "Zahlenbauer · Ergebnis"
+   "game": "Zahlenbauer · Ergebnis",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "das_9": {
    "text": "Das sind neun Würfel!",
-   "game": "Zahlenbauer · Ergebnis"
+   "game": "Zahlenbauer · Ergebnis",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "das_10": {
    "text": "Das sind zehn Würfel!",
-   "game": "Zahlenbauer · Ergebnis"
+   "game": "Zahlenbauer · Ergebnis",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "das_11": {
    "text": "Das sind elf Würfel!",
-   "game": "Zahlenbauer · Ergebnis"
+   "game": "Zahlenbauer · Ergebnis",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "das_12": {
    "text": "Das sind zwölf Würfel!",
-   "game": "Zahlenbauer · Ergebnis"
+   "game": "Zahlenbauer · Ergebnis",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "das_13": {
    "text": "Das sind dreizehn Würfel!",
-   "game": "Zahlenbauer · Ergebnis"
+   "game": "Zahlenbauer · Ergebnis",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "das_14": {
    "text": "Das sind vierzehn Würfel!",
-   "game": "Zahlenbauer · Ergebnis"
+   "game": "Zahlenbauer · Ergebnis",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "das_15": {
    "text": "Das sind fünfzehn Würfel!",
-   "game": "Zahlenbauer · Ergebnis"
+   "game": "Zahlenbauer · Ergebnis",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "das_16": {
    "text": "Das sind sechzehn Würfel!",
-   "game": "Zahlenbauer · Ergebnis"
+   "game": "Zahlenbauer · Ergebnis",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "das_17": {
    "text": "Das sind siebzehn Würfel!",
-   "game": "Zahlenbauer · Ergebnis"
+   "game": "Zahlenbauer · Ergebnis",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "das_18": {
    "text": "Das sind achtzehn Würfel!",
-   "game": "Zahlenbauer · Ergebnis"
+   "game": "Zahlenbauer · Ergebnis",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "das_19": {
    "text": "Das sind neunzehn Würfel!",
-   "game": "Zahlenbauer · Ergebnis"
+   "game": "Zahlenbauer · Ergebnis",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "das_20": {
    "text": "Das sind zwanzig Würfel!",
-   "game": "Zahlenbauer · Ergebnis"
+   "game": "Zahlenbauer · Ergebnis",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "lob_1": {
    "text": "Super!",
