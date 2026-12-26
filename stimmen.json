@@ -773,7 +773,9 @@
    "text": "А, як Апельсин!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk"
+    "lang": "uk",
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_00": {
@@ -791,7 +793,9 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85
+    "style": 0.85,
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_01": {
@@ -805,7 +809,9 @@
    "text": "В, як Ведмідь!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk"
+    "lang": "uk",
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_02": {
@@ -823,7 +829,9 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85
+    "style": 0.85,
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_03": {
@@ -841,7 +849,9 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85
+    "style": 0.85,
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_04": {
@@ -859,7 +869,9 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85
+    "style": 0.85,
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_05": {
@@ -873,7 +885,9 @@
    "text": "Е, як Ескімо!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk"
+    "lang": "uk",
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_06": {
@@ -887,7 +901,9 @@
    "text": "Є, як Єнот!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk"
+    "lang": "uk",
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_07": {
@@ -901,7 +917,9 @@
    "text": "Ж, як Жаба!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk"
+    "lang": "uk",
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_08": {
@@ -915,7 +933,9 @@
    "text": "З, як Зебра!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk"
+    "lang": "uk",
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_09": {
@@ -933,7 +953,9 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85
+    "style": 0.85,
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_10": {
@@ -951,7 +973,9 @@
    "text": "І, як Індик!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk"
+    "lang": "uk",
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_11": {
@@ -965,7 +989,9 @@
    "text": "Ї, як Їжак!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk"
+    "lang": "uk",
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_12": {
@@ -983,7 +1009,9 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85
+    "style": 0.85,
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_13": {
@@ -1001,7 +1029,9 @@
    "text": "К, як Крокодил!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk"
+    "lang": "uk",
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_14": {
@@ -1019,7 +1049,9 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85
+    "style": 0.85,
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_15": {
@@ -1037,7 +1069,9 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85
+    "style": 0.85,
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_16": {
@@ -1055,7 +1089,9 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85
+    "style": 0.85,
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_17": {
@@ -1069,7 +1105,9 @@
    "text": "О, як Олівець!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk"
+    "lang": "uk",
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_18": {
@@ -1083,7 +1121,9 @@
    "text": "П, як Папуга!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk"
+    "lang": "uk",
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_19": {
@@ -1101,7 +1141,9 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85
+    "style": 0.85,
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_20": {
@@ -1119,7 +1161,9 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85
+    "style": 0.85,
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_21": {
@@ -1133,7 +1177,9 @@
    "text": "Т, як Тигр!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk"
+    "lang": "uk",
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_22": {
@@ -1147,7 +1193,9 @@
    "text": "У, як Усмішка!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk"
+    "lang": "uk",
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_23": {
@@ -1165,7 +1213,9 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85
+    "style": 0.85,
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_24": {
@@ -1183,7 +1233,9 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85
+    "style": 0.85,
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_25": {
@@ -1201,7 +1253,9 @@
    "text": "Ц, як Цибуля!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk"
+    "lang": "uk",
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_26": {
@@ -1219,7 +1273,9 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85
+    "style": 0.85,
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_27": {
@@ -1237,7 +1293,9 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85
+    "style": 0.85,
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_28": {
@@ -1255,7 +1313,9 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85
+    "style": 0.85,
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_29": {
@@ -1273,7 +1333,9 @@
     "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
     "stability": 0.9,
     "similarity_boost": 0.8,
-    "style": 0.85
+    "style": 0.85,
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_30": {
@@ -1287,7 +1349,9 @@
    "text": "Я, як Яблуко!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk"
+    "lang": "uk",
+    "lead": "Українська літера",
+    "lead_all": 1
    }
   },
   "ukF_31": {
