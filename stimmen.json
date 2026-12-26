@@ -2375,7 +2375,15 @@
    "text": "Де літера Н?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_18": {
@@ -2397,7 +2405,15 @@
    "text": "Де літера О?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_19": {
@@ -2419,7 +2435,15 @@
    "text": "Де літера П?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_20": {
@@ -2441,7 +2465,15 @@
    "text": "Де літера Р?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_21": {
@@ -2463,7 +2495,15 @@
    "text": "Де літера С?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_22": {
@@ -2485,7 +2525,15 @@
    "text": "Де літера Т?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_23": {
@@ -2507,7 +2555,15 @@
    "text": "Де літера У?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_24": {
@@ -2529,7 +2585,15 @@
    "text": "Де літера Ф?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_25": {
@@ -2548,14 +2612,18 @@
    }
   },
   "ukF_25": {
-   "text": "Де літера Ха?",
+   "text": "Де літера Х?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk",
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
     "stability": 0.9,
-    "similarity_boost": 0.8,
-    "style": 0.85
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_26": {
@@ -2577,7 +2645,15 @@
    "text": "Де літера Ц?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_27": {
@@ -2599,7 +2675,15 @@
    "text": "Де літера Ч?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_28": {
@@ -2621,7 +2705,15 @@
    "text": "Де літера Ш?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_29": {
@@ -2643,7 +2735,15 @@
    "text": "Де літера Щ?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_30": {
@@ -2665,7 +2765,15 @@
    "text": "Де літера Ю?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_31": {
@@ -2687,86 +2795,190 @@
    "text": "Де літера Я?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_lob_1": {
-   "text": "Молодець!",
+   "text": "Ти Молодець!",
    "game": "ABC · Українська · Похвала",
    "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
     "lang": "uk",
-    "lead": "українською мовою звучить:",
-    "lead_all": 1
+    "lead": ""
    }
   },
   "uk_lob_2": {
    "text": "Чудово!",
    "game": "ABC · Українська · Похвала",
    "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
     "lang": "uk",
-    "lead": "українською мовою звучить:",
-    "lead_all": 1
+    "lead": ""
    }
   },
   "uk_lob_3": {
-   "text": "Гарна робота!",
+   "text": "Чудова робота!",
    "game": "ABC · Українська · Похвала",
    "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
     "lang": "uk",
-    "lead": "українською мовою звучить:",
-    "lead_all": 1
+    "lead": ""
    }
   },
   "uk_lob_4": {
    "text": "Браво!",
    "game": "ABC · Українська · Похвала",
    "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
     "lang": "uk",
-    "lead": "українською мовою звучить:",
-    "lead_all": 1
+    "lead": ""
    }
   },
   "uk_lob_5": {
    "text": "Ти вмієш!",
    "game": "ABC · Українська · Похвала",
    "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
     "lang": "uk",
-    "lead": "українською мовою звучить:",
-    "lead_all": 1
+    "lead": ""
    }
   },
   "uk_nochmal": {
    "text": "Спробуй ще раз!",
    "game": "ABC · Українська · Похвала",
    "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
     "lang": "uk",
-    "lead": "українською мовою звучить:",
-    "lead_all": 1
+    "lead": ""
    }
   },
   "de_nochmal": {
    "text": "Versuch es noch einmal!",
-   "game": "ABC · Deutsch · Lob"
+   "game": "ABC · Deutsch · Lob",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "fang": {
    "text": "Fang das Obst! So viele brauchen wir:",
-   "game": "Zahlenbauer · Spiele"
+   "game": "Zahlenbauer · Spiele",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "zug": {
    "text": "Alle einsteigen! So viele fahren mit:",
-   "game": "Zahlenbauer · Spiele"
+   "game": "Zahlenbauer · Spiele",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "ballon": {
    "text": "Triff den Ballon mit der Zahl:",
-   "game": "Zahlenbauer · Spiele"
+   "game": "Zahlenbauer · Spiele",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "raupe": {
    "text": "Welche Zahl fehlt hier?",
-   "game": "Zahlenbauer · Spiele"
+   "game": "Zahlenbauer · Spiele",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "wiel_t": {
    "text": "Wie viele siehst du?",
-   "game": "Zahlenbauer · Spiele"
+   "game": "Zahlenbauer · Spiele",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_1_1": {
    "text": "Eins plus eins, ist gleich?",
@@ -4170,15 +4382,45 @@
   },
   "lauf_rette": {
    "text": "Oh nein! Meine Freunde stecken in Seifenblasen fest. Hilfst du mir, sie zu befreien?",
-   "game": "Sternenlauf"
+   "game": "Sternenlauf",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "lauf_frei": {
    "text": "Juhu! Du hast einen Freund befreit!",
-   "game": "Sternenlauf"
+   "game": "Sternenlauf",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "lauf_fest": {
    "text": "Alle Freunde sind frei! Jetzt feiern wir ein großes Fest!",
-   "game": "Sternenlauf"
+   "game": "Sternenlauf",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   }
  }
 }
