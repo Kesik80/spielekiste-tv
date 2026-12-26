@@ -1050,7 +1050,17 @@
   },
   "deF_00": {
    "text": "Wo ist das A?",
-   "game": "ABC · Deutsch · Frage"
+   "game": "ABC · Deutsch · Frage",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "de_01": {
    "text": "B, wie Banane!",
@@ -1068,7 +1078,17 @@
   },
   "deF_01": {
    "text": "Wo ist das B?",
-   "game": "ABC · Deutsch · Frage"
+   "game": "ABC · Deutsch · Frage",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "de_02": {
    "text": "Ce, wie Clown!",
@@ -1086,7 +1106,17 @@
   },
   "deF_02": {
    "text": "Wo ist das Ze?",
-   "game": "ABC · Deutsch · Frage"
+   "game": "ABC · Deutsch · Frage",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "de_03": {
    "text": "D, wie Dino!",
@@ -1104,7 +1134,17 @@
   },
   "deF_03": {
    "text": "Wo ist das D?",
-   "game": "ABC · Deutsch · Frage"
+   "game": "ABC · Deutsch · Frage",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "de_04": {
    "text": "E, wie Elefant!",
@@ -1122,7 +1162,17 @@
   },
   "deF_04": {
    "text": "Wo ist das E?",
-   "game": "ABC · Deutsch · Frage"
+   "game": "ABC · Deutsch · Frage",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "de_05": {
    "text": "F, wie Fisch!",
@@ -1140,7 +1190,17 @@
   },
   "deF_05": {
    "text": "Wo ist das F?",
-   "game": "ABC · Deutsch · Frage"
+   "game": "ABC · Deutsch · Frage",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "de_06": {
    "text": "G, wie Giraffee!",
@@ -1158,7 +1218,17 @@
   },
   "deF_06": {
    "text": "Wo ist das G?",
-   "game": "ABC · Deutsch · Frage"
+   "game": "ABC · Deutsch · Frage",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "de_07": {
    "text": "Ha, wie Hase!",
@@ -1176,7 +1246,17 @@
   },
   "deF_07": {
    "text": "Wo ist das H?",
-   "game": "ABC · Deutsch · Frage"
+   "game": "ABC · Deutsch · Frage",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "de_08": {
    "text": "И, wie Igel!",
@@ -1194,7 +1274,17 @@
   },
   "deF_08": {
    "text": "Wo ist das I?",
-   "game": "ABC · Deutsch · Frage"
+   "game": "ABC · Deutsch · Frage",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "de_09": {
    "text": "Jot, wie Jacke!",
@@ -1212,7 +1302,17 @@
   },
   "deF_09": {
    "text": "Wo ist das Jot?",
-   "game": "ABC · Deutsch · Frage"
+   "game": "ABC · Deutsch · Frage",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "de_10": {
    "text": "K, wie Katze!",
@@ -1230,7 +1330,17 @@
   },
   "deF_10": {
    "text": "Wo ist das K?",
-   "game": "ABC · Deutsch · Frage"
+   "game": "ABC · Deutsch · Frage",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "de_11": {
    "text": "L, wie Löwe!",
@@ -1248,7 +1358,17 @@
   },
   "deF_11": {
    "text": "Wo ist das L?",
-   "game": "ABC · Deutsch · Frage"
+   "game": "ABC · Deutsch · Frage",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "de_12": {
    "text": "M, wie Maus!",
@@ -1266,7 +1386,17 @@
   },
   "deF_12": {
    "text": "Wo ist das M?",
-   "game": "ABC · Deutsch · Frage"
+   "game": "ABC · Deutsch · Frage",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "de_13": {
    "text": "N, wie Nase!",
@@ -1284,7 +1414,17 @@
   },
   "deF_13": {
    "text": "Wo ist das N?",
-   "game": "ABC · Deutsch · Frage"
+   "game": "ABC · Deutsch · Frage",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "de_14": {
    "text": "O, wie Oma!",
@@ -1302,7 +1442,17 @@
   },
   "deF_14": {
    "text": "Wo ist das O?",
-   "game": "ABC · Deutsch · Frage"
+   "game": "ABC · Deutsch · Frage",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "de_15": {
    "text": "P, wie Pilz!",
@@ -1320,7 +1470,17 @@
   },
   "deF_15": {
    "text": "Wo ist das P?",
-   "game": "ABC · Deutsch · Frage"
+   "game": "ABC · Deutsch · Frage",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "de_16": {
    "text": "Q, wie Qualle!",
@@ -1337,27 +1497,59 @@
    }
   },
   "deF_16": {
-   "text": "Wo ist das Ku?",
-   "game": "ABC · Deutsch · Frage"
+   "text": "Wo ist das Q?",
+   "game": "ABC · Deutsch · Frage",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "de_17": {
-   "text": "R, wie Rakete!",
+   "text": "R wie Rakete!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_17": {
    "text": "Wo ist das R?",
-   "game": "ABC · Deutsch · Frage"
+   "game": "ABC · Deutsch · Frage",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "de_18": {
    "text": "S, wie Sonne!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_18": {
@@ -1368,8 +1560,14 @@
    "text": "T, wie Tiger!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_19": {
@@ -1377,15 +1575,17 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_20": {
-   "text": "Уу, wie Uhr!",
+   "text": "U, wie Uhr!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
     "stability": 0.9,
-    "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_20": {
@@ -1393,11 +1593,17 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_21": {
-   "text": "Fau, wie Vogel!",
+   "text": "Фау, wie Vogel!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_21": {
@@ -1408,8 +1614,14 @@
    "text": "Weh, wie Wal!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_22": {
@@ -1420,8 +1632,14 @@
    "text": "Ix, wie Xylophon!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_23": {
@@ -1432,12 +1650,14 @@
    "text": "Ypsilon, wie Yoga!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
     "stability": 0.9,
-    "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_24": {
@@ -1448,8 +1668,14 @@
    "text": "Z, wie Zebra!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_25": {
@@ -1457,11 +1683,17 @@
    "game": "ABC · Deutsch · Frage"
   },
   "de_26": {
-   "text": "Ä, wie Ähre!",
+   "text": "E, wie Ähre!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_26": {
@@ -1472,8 +1704,14 @@
    "text": "Ö, wie Öl!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_27": {
@@ -1484,8 +1722,14 @@
    "text": "Ü, wie Überraschung!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "lead": "Der deutsche Buchstabe",
-    "lead_all": 1
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
    }
   },
   "deF_28": {
