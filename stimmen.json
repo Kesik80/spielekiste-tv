@@ -16,251 +16,166 @@
    "text": "eins.",
    "game": "Zahlenbauer · Zählen",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
-    "lead": "sieben"
+    "lead": "Die deutsche Zahl",
+    "lead_all": 1
    }
   },
   "z2": {
    "text": "zwei.",
    "game": "Zahlenbauer · Zählen",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
-    "lead": "sieben"
+    "lead": "Die deutsche Zahl",
+    "lead_all": 1
    }
   },
   "z3": {
    "text": "drei.",
    "game": "Zahlenbauer · Zählen",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
-    "lead": "sieben"
+    "lead": "Die deutsche Zahl",
+    "lead_all": 1
    }
   },
   "z4": {
    "text": "vier.",
    "game": "Zahlenbauer · Zählen",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
-    "lead": "sieben"
+    "lead": "Die deutsche Zahl",
+    "lead_all": 1
    }
   },
   "z5": {
    "text": "fünf.",
    "game": "Zahlenbauer · Zählen",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
-    "lead": "sieben"
+    "lead": "Die deutsche Zahl",
+    "lead_all": 1
    }
   },
   "z6": {
    "text": "sechs.",
    "game": "Zahlenbauer · Zählen",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
-    "lead": "sieben"
+    "lead": "Die deutsche Zahl",
+    "lead_all": 1
    }
   },
   "z7": {
    "text": "sieben.",
    "game": "Zahlenbauer · Zählen",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
-    "lead": "sieben"
+    "lead": "Die deutsche Zahl",
+    "lead_all": 1
    }
   },
   "z8": {
    "text": "acht.",
    "game": "Zahlenbauer · Zählen",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
-    "lead": "sieben"
+    "lead": "Die deutsche Zahl",
+    "lead_all": 1
    }
   },
   "z9": {
    "text": "neun.",
    "game": "Zahlenbauer · Zählen",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
-    "lead": "sieben"
+    "lead": "Die deutsche Zahl",
+    "lead_all": 1
    }
   },
   "z10": {
    "text": "zehn.",
    "game": "Zahlenbauer · Zählen",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
-    "lead": "sieben"
+    "lead": "Die deutsche Zahl",
+    "lead_all": 1
    }
   },
   "z11": {
    "text": "elf.",
    "game": "Zahlenbauer · Zählen",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
-    "lead": "sieben"
+    "lead": "Die deutsche Zahl",
+    "lead_all": 1
    }
   },
   "z12": {
    "text": "zwölf.",
    "game": "Zahlenbauer · Zählen",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
-    "lead": "sieben"
+    "lead": "Die deutsche Zahl",
+    "lead_all": 1
    }
   },
   "z13": {
    "text": "dreizehn.",
    "game": "Zahlenbauer · Zählen",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
-    "lead": "sieben"
+    "lead": "Die deutsche Zahl",
+    "lead_all": 1
    }
   },
   "z14": {
    "text": "vierzehn.",
    "game": "Zahlenbauer · Zählen",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
-    "lead": "sieben"
+    "lead": "Die deutsche Zahl",
+    "lead_all": 1
    }
   },
   "z15": {
    "text": "fünfzehn.",
    "game": "Zahlenbauer · Zählen",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
-    "lead": "sieben"
+    "lead": "Die deutsche Zahl",
+    "lead_all": 1
    }
   },
   "z16": {
    "text": "sechzehn.",
    "game": "Zahlenbauer · Zählen",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
-    "lead": "sieben"
+    "lead": "Die deutsche Zahl",
+    "lead_all": 1
    }
   },
   "z17": {
    "text": "siebzehn.",
    "game": "Zahlenbauer · Zählen",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
-    "lead": "sieben"
+    "lead": "Die deutsche Zahl",
+    "lead_all": 1
    }
   },
   "z18": {
    "text": "achtzehn.",
    "game": "Zahlenbauer · Zählen",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
-    "lead": "sieben"
+    "lead": "Die deutsche Zahl",
+    "lead_all": 1
    }
   },
   "z19": {
    "text": "neunzehn.",
    "game": "Zahlenbauer · Zählen",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
-    "lead": "sieben"
+    "lead": "Die deutsche Zahl",
+    "lead_all": 1
    }
   },
   "z20": {
    "text": "zwanzig.",
    "game": "Zahlenbauer · Zählen",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
-    "lead": "sieben"
+    "lead": "Die deutsche Zahl",
+    "lead_all": 1
    }
   },
   "baue_1": {
    "text": "Baue die Zahl eins!",
    "game": "Zahlenbauer · Aufgabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -269,11 +184,6 @@
    "text": "Baue die Zahl zwei!",
    "game": "Zahlenbauer · Aufgabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -282,11 +192,6 @@
    "text": "Baue die Zahl drei!",
    "game": "Zahlenbauer · Aufgabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -295,11 +200,6 @@
    "text": "Baue die Zahl vier!",
    "game": "Zahlenbauer · Aufgabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -308,11 +208,6 @@
    "text": "Baue die Zahl fünf!",
    "game": "Zahlenbauer · Aufgabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -321,11 +216,6 @@
    "text": "Baue die Zahl sechs!",
    "game": "Zahlenbauer · Aufgabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -334,11 +224,6 @@
    "text": "Baue die Zahl sieben!",
    "game": "Zahlenbauer · Aufgabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -347,11 +232,6 @@
    "text": "Baue die Zahl acht!",
    "game": "Zahlenbauer · Aufgabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -360,11 +240,6 @@
    "text": "Baue die Zahl neun!",
    "game": "Zahlenbauer · Aufgabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -373,11 +248,6 @@
    "text": "Baue die Zahl zehn!",
    "game": "Zahlenbauer · Aufgabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -386,11 +256,6 @@
    "text": "Baue die Zahl elf!",
    "game": "Zahlenbauer · Aufgabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -399,11 +264,6 @@
    "text": "Baue die Zahl zwölf!",
    "game": "Zahlenbauer · Aufgabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -412,11 +272,6 @@
    "text": "Baue die Zahl dreizehn!",
    "game": "Zahlenbauer · Aufgabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -425,11 +280,6 @@
    "text": "Baue die Zahl vierzehn!",
    "game": "Zahlenbauer · Aufgabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -438,11 +288,6 @@
    "text": "Baue die Zahl fünfzehn!",
    "game": "Zahlenbauer · Aufgabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -451,11 +296,6 @@
    "text": "Baue die Zahl sechzehn!",
    "game": "Zahlenbauer · Aufgabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -464,11 +304,6 @@
    "text": "Baue die Zahl siebzehn!",
    "game": "Zahlenbauer · Aufgabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -477,11 +312,6 @@
    "text": "Baue die Zahl achtzehn!",
    "game": "Zahlenbauer · Aufgabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -490,11 +320,6 @@
    "text": "Baue die Zahl neunzehn!",
    "game": "Zahlenbauer · Aufgabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -503,11 +328,6 @@
    "text": "Baue die Zahl zwanzig!",
    "game": "Zahlenbauer · Aufgabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -703,11 +523,6 @@
    "text": "D, wie Dino!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Der deutsche Buchstabe",
     "lead_all": 1
    }
@@ -734,11 +549,6 @@
    "text": "F, wie Fisch!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Der deutsche Buchstabe",
     "lead_all": 1
    }
@@ -793,11 +603,6 @@
    "text": "Jot, wie Jacke!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Der deutsche Buchstabe",
     "lead_all": 1
    }
@@ -824,11 +629,6 @@
    "text": "L, wie Löwe!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Der deutsche Buchstabe",
     "lead_all": 1
    }
@@ -841,11 +641,6 @@
    "text": "M, wie Maus!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Der deutsche Buchstabe",
     "lead_all": 1
    }
@@ -858,11 +653,6 @@
    "text": "N, wie Nase!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Der deutsche Buchstabe",
     "lead_all": 1
    }
@@ -875,11 +665,6 @@
    "text": "O, wie Oma!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Der deutsche Buchstabe",
     "lead_all": 1
    }
@@ -906,11 +691,6 @@
    "text": "Ku, wie Qualle!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Der deutsche Buchstabe",
     "lead_all": 1
    }
@@ -923,11 +703,6 @@
    "text": "R, wie Rakete!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Der deutsche Buchstabe",
     "lead_all": 1
    }
@@ -948,11 +723,6 @@
    "text": "T, wie Tiger!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Der deutsche Buchstabe",
     "lead_all": 1
    }
@@ -979,11 +749,6 @@
    "text": "Fau, wie Vogel!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Der deutsche Buchstabe",
     "lead_all": 1
    }
@@ -996,11 +761,6 @@
    "text": "Weh, wie Wal!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Der deutsche Buchstabe",
     "lead_all": 1
    }
@@ -1013,11 +773,6 @@
    "text": "Ix, wie Xylophon!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Der deutsche Buchstabe",
     "lead_all": 1
    }
@@ -1052,11 +807,6 @@
    "text": "Ä, wie Ähre!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Der deutsche Buchstabe",
     "lead_all": 1
    }
@@ -1069,11 +819,6 @@
    "text": "Ö, wie Öl!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Der deutsche Buchstabe",
     "lead_all": 1
    }
@@ -1086,11 +831,6 @@
    "text": "Ü, wie Überraschung!",
    "game": "ABC · Deutsch · Buchstabe",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Der deutsche Buchstabe",
     "lead_all": 1
    }
@@ -1683,11 +1423,6 @@
    "text": "Fang das Obst! So viele brauchen wir:",
    "game": "Zahlenbauer · Spiele",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -1696,11 +1431,6 @@
    "text": "Alle einsteigen! So viele fahren mit:",
    "game": "Zahlenbauer · Spiele",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -1709,11 +1439,6 @@
    "text": "Triff den Ballon mit der Zahl:",
    "game": "Zahlenbauer · Spiele",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -1722,11 +1447,6 @@
    "text": "Welche Zahl fehlt hier?",
    "game": "Zahlenbauer · Spiele",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -1735,11 +1455,6 @@
    "text": "Wie viele siehst du?",
    "game": "Zahlenbauer · Spiele",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95,
     "lead": "Das ist richtig",
     "lead_all": 1
    }
@@ -1748,1100 +1463,800 @@
    "text": "Eins plus eins ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_1_2": {
    "text": "Eins plus zwei ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_1_3": {
    "text": "Eins plus drei ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_1_4": {
    "text": "Eins plus vier ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_1_5": {
    "text": "Eins plus fünf ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_1_6": {
    "text": "Eins plus sechs ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_1_7": {
    "text": "Eins plus sieben ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_1_8": {
    "text": "Eins plus acht ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_1_9": {
    "text": "Eins plus neun ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_1_10": {
    "text": "Eins plus zehn ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_2_1": {
    "text": "Zwei plus eins ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_2_2": {
    "text": "Zwei plus zwei ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_2_3": {
    "text": "Zwei plus drei ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_2_4": {
    "text": "Zwei plus vier ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_2_5": {
    "text": "Zwei plus fünf ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_2_6": {
    "text": "Zwei plus sechs ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_2_7": {
    "text": "Zwei plus sieben ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_2_8": {
    "text": "Zwei plus acht ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_2_9": {
    "text": "Zwei plus neun ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_2_10": {
    "text": "Zwei plus zehn ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_3_1": {
    "text": "Drei plus eins ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_3_2": {
    "text": "Drei plus zwei ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_3_3": {
    "text": "Drei plus drei ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_3_4": {
    "text": "Drei plus vier ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_3_5": {
    "text": "Drei plus fünf ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_3_6": {
    "text": "Drei plus sechs ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_3_7": {
    "text": "Drei plus sieben ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_3_8": {
    "text": "Drei plus acht ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_3_9": {
    "text": "Drei plus neun ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_3_10": {
    "text": "Drei plus zehn ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_4_1": {
    "text": "Vier plus eins ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_4_2": {
    "text": "Vier plus zwei ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_4_3": {
    "text": "Vier plus drei ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_4_4": {
    "text": "Vier plus vier ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_4_5": {
    "text": "Vier plus fünf ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_4_6": {
    "text": "Vier plus sechs ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_4_7": {
    "text": "Vier plus sieben ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_4_8": {
    "text": "Vier plus acht ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_4_9": {
    "text": "Vier plus neun ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_4_10": {
    "text": "Vier plus zehn ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_5_1": {
    "text": "Fünf plus eins ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_5_2": {
    "text": "Fünf plus zwei ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_5_3": {
    "text": "Fünf plus drei ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_5_4": {
    "text": "Fünf plus vier ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_5_5": {
    "text": "Fünf plus fünf ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_5_6": {
    "text": "Fünf plus sechs ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_5_7": {
    "text": "Fünf plus sieben ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_5_8": {
    "text": "Fünf plus acht ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_5_9": {
    "text": "Fünf plus neun ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_5_10": {
    "text": "Fünf plus zehn ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_6_1": {
    "text": "Sechs plus eins ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_6_2": {
    "text": "Sechs plus zwei ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_6_3": {
    "text": "Sechs plus drei ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_6_4": {
    "text": "Sechs plus vier ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_6_5": {
    "text": "Sechs plus fünf ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_6_6": {
    "text": "Sechs plus sechs ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_6_7": {
    "text": "Sechs plus sieben ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_6_8": {
    "text": "Sechs plus acht ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_6_9": {
    "text": "Sechs plus neun ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_6_10": {
    "text": "Sechs plus zehn ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_7_1": {
    "text": "Sieben plus eins ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_7_2": {
    "text": "Sieben plus zwei ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_7_3": {
    "text": "Sieben plus drei ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_7_4": {
    "text": "Sieben plus vier ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_7_5": {
    "text": "Sieben plus fünf ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_7_6": {
    "text": "Sieben plus sechs ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_7_7": {
    "text": "Sieben plus sieben ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_7_8": {
    "text": "Sieben plus acht ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_7_9": {
    "text": "Sieben plus neun ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_7_10": {
    "text": "Sieben plus zehn ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_8_1": {
    "text": "Acht plus eins ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_8_2": {
    "text": "Acht plus zwei ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_8_3": {
    "text": "Acht plus drei ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_8_4": {
    "text": "Acht plus vier ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_8_5": {
    "text": "Acht plus fünf ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_8_6": {
    "text": "Acht plus sechs ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_8_7": {
    "text": "Acht plus sieben ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_8_8": {
    "text": "Acht plus acht ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_8_9": {
    "text": "Acht plus neun ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_8_10": {
    "text": "Acht plus zehn ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_9_1": {
    "text": "Neun plus eins ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_9_2": {
    "text": "Neun plus zwei ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_9_3": {
    "text": "Neun plus drei ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_9_4": {
    "text": "Neun plus vier ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_9_5": {
    "text": "Neun plus fünf ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_9_6": {
    "text": "Neun plus sechs ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_9_7": {
    "text": "Neun plus sieben ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_9_8": {
    "text": "Neun plus acht ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_9_9": {
    "text": "Neun plus neun ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_9_10": {
    "text": "Neun plus zehn ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_10_1": {
    "text": "Zehn plus eins ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_10_2": {
    "text": "Zehn plus zwei ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_10_3": {
    "text": "Zehn plus drei ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_10_4": {
    "text": "Zehn plus vier ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_10_5": {
    "text": "Zehn plus fünf ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_10_6": {
    "text": "Zehn plus sechs ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_10_7": {
    "text": "Zehn plus sieben ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_10_8": {
    "text": "Zehn plus acht ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_10_9": {
    "text": "Zehn plus neun ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   },
   "p_10_10": {
    "text": "Zehn plus zehn ist gleich …",
    "game": "Zahlenbauer · Plus-Aufgaben",
    "settings": {
-    "model_id": "eleven_flash_v2_5",
-    "stability": 0.6,
-    "similarity_boost": 0.75,
-    "style": 0,
-    "speed": 0.95
+    "lead": "Die deutsche Aufgabe",
+    "lead_all": 1
    }
   }
  }
