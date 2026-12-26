@@ -2701,43 +2701,143 @@
   },
   "p_10_1": {
    "text": "Zehn plus eins, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_10_2": {
    "text": "Zehn plus zwei, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_10_3": {
    "text": "Zehn plus drei, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_10_4": {
    "text": "Zehn plus vier, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_10_5": {
    "text": "Zehn plus fünf, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_10_6": {
    "text": "Zehn plus sechs, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_10_7": {
    "text": "Zehn plus sieben, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_10_8": {
    "text": "Zehn plus acht, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_10_9": {
    "text": "Zehn plus neun, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_10_10": {
    "text": "Zehn plus zehn, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "lauf_rette": {
    "text": "Oh nein! Meine Freunde stecken in Seifenblasen fest. Hilfst du mir, sie zu befreien?",
