@@ -1441,123 +1441,423 @@
   },
   "p_1_1": {
    "text": "Eins plus eins, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_1_2": {
    "text": "Eins plus zwei, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_1_3": {
    "text": "Eins plus drei, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_1_4": {
    "text": "Eins plus vier, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_1_5": {
    "text": "Eins plus fünf, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_1_6": {
    "text": "Eins plus sechs, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_1_7": {
    "text": "Eins plus sieben, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_1_8": {
    "text": "Eins plus acht, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_1_9": {
    "text": "Eins plus neun, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_1_10": {
    "text": "Eins plus zehn, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_2_1": {
    "text": "Zwei plus eins, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_2_2": {
    "text": "Zwei plus zwei, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_2_3": {
    "text": "Zwei plus drei, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_2_4": {
    "text": "Zwei plus vier, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_2_5": {
    "text": "Zwei plus fünf, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_2_6": {
    "text": "Zwei plus sechs, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_2_7": {
    "text": "Zwei plus sieben, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_2_8": {
    "text": "Zwei plus acht, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_2_9": {
    "text": "Zwei plus neun, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_2_10": {
    "text": "Zwei plus zehn, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_3_1": {
    "text": "Drei plus eins, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_3_2": {
    "text": "Drei plus zwei, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_3_3": {
    "text": "Drei plus drei, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_3_4": {
    "text": "Drei plus vier, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_3_5": {
    "text": "Drei plus fünf, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_3_6": {
    "text": "Drei plus sechs, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_3_7": {
    "text": "Drei plus sieben, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_3_8": {
    "text": "Drei plus acht, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_3_9": {
    "text": "Drei plus neun, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_3_10": {
    "text": "Drei plus zehn, ist gleich?",
-   "game": "Zahlenbauer · Plus-Aufgaben"
+   "game": "Zahlenbauer · Plus-Aufgaben",
+   "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[strong German accent] [cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lead": ""
+   }
   },
   "p_4_1": {
    "text": "Vier plus eins, ist gleich?",
