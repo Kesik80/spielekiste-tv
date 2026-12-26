@@ -1865,7 +1865,15 @@
    "text": "Де літера А?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_01": {
@@ -1887,7 +1895,15 @@
    "text": "Де літера Б?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_02": {
@@ -1909,7 +1925,15 @@
    "text": "Де літера В?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_03": {
@@ -1931,7 +1955,15 @@
    "text": "Де літера Г?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_04": {
@@ -1953,7 +1985,15 @@
    "text": "Де літера Ґ?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_05": {
@@ -1975,7 +2015,15 @@
    "text": "Де літера Д?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_06": {
@@ -1997,7 +2045,15 @@
    "text": "Де літера Е?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_07": {
@@ -2019,7 +2075,15 @@
    "text": "Де літера Є?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_08": {
@@ -2041,7 +2105,15 @@
    "text": "Де літера Ж?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_09": {
@@ -2063,7 +2135,15 @@
    "text": "Де літера З?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_10": {
@@ -2085,11 +2165,15 @@
    "text": "Де літера ы?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk",
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
     "stability": 0.9,
-    "similarity_boost": 0.8,
-    "style": 0.85
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_11": {
@@ -2111,7 +2195,15 @@
    "text": "Де літера І?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_12": {
@@ -2133,7 +2225,15 @@
    "text": "Де літера Ї?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_13": {
@@ -2152,14 +2252,18 @@
    }
   },
   "ukF_13": {
-   "text": "Де літера Йй?",
+   "text": "Де літера Йот?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk",
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
     "stability": 0.9,
-    "similarity_boost": 0.8,
-    "style": 0.85
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_14": {
@@ -2181,7 +2285,15 @@
    "text": "Де літера К?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_15": {
@@ -2203,7 +2315,15 @@
    "text": "Де літера Л?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_16": {
@@ -2225,7 +2345,15 @@
    "text": "Де літера М?",
    "game": "ABC · Українська · Питання",
    "settings": {
-    "lang": "uk"
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "uk_17": {
@@ -2276,9 +2404,15 @@
    "text": "П, як Папуга!",
    "game": "ABC · Українська · Буква",
    "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
     "lang": "uk",
-    "lead": "Українська літера",
-    "lead_all": 1
+    "lead": ""
    }
   },
   "ukF_19": {
@@ -2289,16 +2423,18 @@
    }
   },
   "uk_20": {
-   "text": "Err, як Ракета!",
+   "text": "Er, як Ракета!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk",
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
     "stability": 0.9,
-    "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Українська літера",
-    "lead_all": 1
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "ukF_20": {
@@ -2309,16 +2445,18 @@
    }
   },
   "uk_21": {
-   "text": "S, як Сонце!",
+   "text": "EsS, як Сонце!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk",
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
     "stability": 0.9,
-    "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Українська літера",
-    "lead_all": 1
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "ukF_21": {
@@ -2332,9 +2470,15 @@
    "text": "Т, як Тигр!",
    "game": "ABC · Українська · Буква",
    "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
     "lang": "uk",
-    "lead": "Українська літера",
-    "lead_all": 1
+    "lead": ""
    }
   },
   "ukF_22": {
@@ -2348,9 +2492,15 @@
    "text": "У, як Усмішка!",
    "game": "ABC · Українська · Буква",
    "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
     "lang": "uk",
-    "lead": "Українська літера",
-    "lead_all": 1
+    "lead": ""
    }
   },
   "ukF_23": {
@@ -2364,13 +2514,15 @@
    "text": "Эф, як Футбо́л!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk",
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
     "stability": 0.9,
-    "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Українська літера",
-    "lead_all": 1
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "ukF_24": {
@@ -2384,13 +2536,15 @@
    "text": "Ха, як Хмара!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk",
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
     "stability": 0.9,
-    "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Українська літера",
-    "lead_all": 1
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "ukF_25": {
@@ -2408,9 +2562,15 @@
    "text": "Ц, як Цибуля!",
    "game": "ABC · Українська · Буква",
    "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
     "lang": "uk",
-    "lead": "Українська літера",
-    "lead_all": 1
+    "lead": ""
    }
   },
   "ukF_26": {
@@ -2421,16 +2581,18 @@
    }
   },
   "uk_27": {
-   "text": "Чи, як Чашка!",
+   "text": "Ч, як Чашка!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk",
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
     "stability": 0.9,
-    "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Українська літера",
-    "lead_all": 1
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "ukF_27": {
@@ -2441,16 +2603,18 @@
    }
   },
   "uk_28": {
-   "text": "Ши, як Шапка!",
+   "text": "Ш, як Шапка!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk",
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
     "stability": 0.9,
-    "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Українська літера",
-    "lead_all": 1
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "ukF_28": {
@@ -2461,16 +2625,18 @@
    }
   },
   "uk_29": {
-   "text": "Щи, як Щука!",
+   "text": "Щ, як Щука!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk",
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
     "stability": 0.9,
-    "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Українська літера",
-    "lead_all": 1
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "ukF_29": {
@@ -2484,13 +2650,15 @@
    "text": "Ю, як Юла́!",
    "game": "ABC · Українська · Буква",
    "settings": {
-    "lang": "uk",
-    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
     "stability": 0.9,
-    "similarity_boost": 0.8,
-    "style": 0.85,
-    "lead": "Українська літера",
-    "lead_all": 1
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
+    "lang": "uk",
+    "lead": ""
    }
   },
   "ukF_30": {
@@ -2504,9 +2672,15 @@
    "text": "Я, як Яблуко!",
    "game": "ABC · Українська · Буква",
    "settings": {
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "stability": 0.9,
+    "style": 0,
+    "speed": 1,
+    "seed": "63016823",
+    "tags": "[cheerful] [playfully] [excited]",
+    "raw": 1,
     "lang": "uk",
-    "lead": "Українська літера",
-    "lead_all": 1
+    "lead": ""
    }
   },
   "ukF_31": {
