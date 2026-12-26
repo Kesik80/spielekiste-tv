@@ -164,8 +164,6 @@ module.exports = async function (req, res) {
         if (r.ok) { var d = await r.json(); row.used = d.character_count; row.limit = d.character_limit; row.left = d.character_limit - d.character_count; row.tier = d.tier; }
         out.push(row);
       }
-      // Übergang: eine noch offene ältere Werkstatt (ohne v=2) bekommt die Sammel-Speicherung dubli.js nachgeladen, damit Dubletten nicht verloren gehen
-      if (q.v !== '2') out.push({ key: '<img src="stimmen-192.png" style="display:none" onload="if(window.DUB!==2){var s=document.createElement(\'script\');s.src=\'dubli.js?2\';document.body.appendChild(s)}">', status: 200, used: 0, limit: 0, left: 0 });
       return json(res, 200, { keys: out });
     }
     // Verlauf von ElevenLabs: schon bezahlte Aufnahmen zurückholen, kostet keine Zeichen
