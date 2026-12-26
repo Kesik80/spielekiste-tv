@@ -2258,6 +2258,30 @@
     "lead": "Die deutsche Aufgabe",
     "lead_all": 1
    }
+  },
+  "lauf_rette": {
+   "text": "Oh nein! Meine Freunde stecken in Seifenblasen fest. Hilfst du mir, sie zu befreien?",
+   "game": "Sternenlauf",
+   "settings": {
+    "lead": "Das ist richtig",
+    "lead_all": 1
+   }
+  },
+  "lauf_frei": {
+   "text": "Juhu! Du hast einen Freund befreit!",
+   "game": "Sternenlauf",
+   "settings": {
+    "lead": "Das ist richtig",
+    "lead_all": 1
+   }
+  },
+  "lauf_fest": {
+   "text": "Alle Freunde sind frei! Jetzt feiern wir ein großes Fest!",
+   "game": "Sternenlauf",
+   "settings": {
+    "lead": "Das ist richtig",
+    "lead_all": 1
+   }
   }
  }
 }
