@@ -202,8 +202,10 @@ function look(d){var l=lst();sel=(sel+(d||1)+l.length)%l.length;target=l[sel];se
 /* 2 und 3: fragen */
 var AUA={kopf:1,ohren:1,nase:1,hals:1,arm:1,ellbogen:1,finger:1,bauch:1,knie:1,fuss:1,hand:1,bein:1};
 function scr(id){var v=kid.at(id).clone().project(cam);return[(v.x+1)*640,(1-v.y)*360]}
+/* Teile, die ineinander liegen, stehen nie zusammen zur Wahl (Arm und Hand, Bein und Knie) */
+var GRP={};PL.forEach(function(p){GRP[p[0]]=p[0]});['arm','ellbogen','hand','finger'].forEach(function(k){GRP[k]='arm'});['bein','knie','fuss','zehen'].forEach(function(k){GRP[k]='bein'});['kopf','haare','stirn'].forEach(function(k){GRP[k]='kopf'});
 function ask_(){if(qi>=qn)return done_();target=queue[qi%queue.length];wrong=0;hint=0;phase='frage';phT=0;kid.pf.visible=false;setAct(mode==='aua'?'aua':'denk');
- var v=vis(),a=[target];if(KIT.kids){var q=shuf(v),i,p0;kid.anim(1,MOVE.idle(0),t);cam.position.set(0,4.2,15.8);cam.lookAt(0,3.9,0);cam.updateMatrixWorld();for(i=0;i<q.length&&a.length<3;i++){p0=scr(q[i]);if(a.every(function(b){var p=scr(b);return b!==q[i]&&Math.hypot(p[0]-p0[0],p[1]-p0[1])>125}))a.push(q[i])}}else a=v;cand=a;sel=cand.indexOf(KIT.kids?shuf(a)[0]:'bauch');if(sel<0)sel=0;
+ var v=vis(),a=[target];if(KIT.kids){var q=shuf(v),i,p0;kid.anim(1,MOVE.idle(0),t);cam.position.set(0,4.2,15.8);cam.lookAt(0,3.9,0);cam.updateMatrixWorld();for(i=0;i<q.length&&a.length<3;i++){p0=scr(q[i]);if(a.every(function(b){var p=scr(b);return b!==q[i]&&GRP[b]!==GRP[q[i]]&&Math.hypot(p[0]-p0[0],p[1]-p0[1])>125}))a.push(q[i])}}else a=v;cand=a;sel=cand.indexOf(KIT.kids?shuf(a)[0]:'bauch');if(sel<0)sel=0;
  say((mode==='aua'?'k_aua_':'k_wo_')+target)}
 function nav(k){var p=scr(cand[sel]),b=-1,bs=1e9;cand.forEach(function(c,i){if(i===sel)return;var q=scr(c),x=q[0]-p[0],y=q[1]-p[1],f=k===37?-x:k===39?x:k===38?-y:y,s=Math.abs(k===37||k===39?y:x);if(f<8)return;var sc=f+s*2.2;if(sc<bs){bs=sc;b=i}});if(b<0&&KIT.kids)b=(sel+(k===37||k===38?cand.length-1:1))%cand.length;if(b>=0){sel=b;KIT.sfx('click')}}
 function choose(){if(phase!=='frage')return;var c=cand[sel],good=c===target;
